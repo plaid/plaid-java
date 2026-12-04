@@ -1,0 +1,3 @@
+rootProject.name = 'plaid-java'
+
+include 'sample-app'

@@ -1,0 +1,199 @@
+{
+  "accounts": [
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "balances": {
+        "available": 110.94,
+        "current": 110.94,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "0000",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Standard 0% Interest Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id"
+    }
+  ],
+  "transactions": [
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "amount": 28.34,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "date": "2023-09-28",
+      "location": {
+        "address": null,
+        "city": null,
+        "region": null,
+        "postal_code": null,
+        "country": null,
+        "lat": null,
+        "lon": null,
+        "store_number": null
+      },
+      "name": "Dd Doordash Burgerkin",
+      "merchant_name": "Burger King",
+      "original_description": "original_description",
+      "payment_meta": {
+        "reference_number": null,
+        "ppd_id": null,
+        "payee": null,
+        "by_order_of": null,
+        "payer": null,
+        "payment_method": null,
+        "payment_processor": null,
+        "reason": null
+      },
+      "pending": true,
+      "pending_transaction_id": null,
+      "account_owner": null,
+      "transaction_id": "yhnUVvtcGGcCKU0bcz8PDQr5ZUxUXebUvbKC0",
+      "logo_url": "https://plaid-merchant-logos.plaid.com/burger_king_155.png",
+      "website": "burgerking.com",
+      "authorized_date": "2023-09-27",
+      "authorized_datetime": "2023-09-27T08:01:58Z",
+      "datetime": "2023-09-28T15:10:09Z",
+      "payment_channel": "online",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_FAST_FOOD",
+        "confidence_level": "VERY_HIGH"
+      },
+      "business_finance_category": {
+        "primary": "primary",
+        "detailed": "detailed"
+      },
+      "transaction_code": null,
+      "personal_finance_category_icon_url": "https://plaid-category-icons.plaid.com/PFC_FOOD_AND_DRINK.png",
+      "counterparties": [
+        {
+          "name": "DoorDash",
+          "entity_id": "YNRJg5o2djJLv52nBA1Yn1KpL858egYVo4dpm",
+          "type": "marketplace",
+          "website": "doordash.com",
+          "logo_url": "https://plaid-counterparty-logos.plaid.com/doordash_1.png",
+          "confidence_level": "HIGH"
+        },
+        {
+          "name": "Burger King",
+          "entity_id": "mVrw538wamwdm22mK8jqpp7qd5br0eeV9o4a1",
+          "type": "merchant",
+          "website": "burgerking.com",
+          "logo_url": "https://plaid-merchant-logos.plaid.com/burger_king_155.png",
+          "confidence_level": "VERY_HIGH"
+        }
+      ],
+      "merchant_entity_id": "mVrw538wamwdm22mK8jqpp7qd5br0eeV9o4a1",
+      "merchant_category_code": "5814",
+      "running_balance": 1.1
+    },
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "amount": 72.1,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "date": "2023-09-24",
+      "location": {
+        "address": "13425 Community Rd",
+        "city": "Poway",
+        "region": "CA",
+        "postal_code": "92064",
+        "country": "US",
+        "lat": 32.959068,
+        "lon": -117.037666,
+        "store_number": "1700"
+      },
+      "name": "PURCHASE WM SUPERCENTER #1700",
+      "merchant_name": "Walmart",
+      "original_description": "original_description",
+      "payment_meta": {
+        "reference_number": null,
+        "ppd_id": null,
+        "payee": null,
+        "by_order_of": null,
+        "payer": null,
+        "payment_method": null,
+        "payment_processor": null,
+        "reason": null
+      },
+      "pending": false,
+      "pending_transaction_id": "no86Eox18VHMvaOVL7gPUM9ap3aR1LsAVZ5nc",
+      "account_owner": null,
+      "transaction_id": "lPNjeW1nR6CDn5okmGQ6hEpMo4lLNoSrzqDje",
+      "logo_url": "https://plaid-merchant-logos.plaid.com/walmart_1100.png",
+      "website": "walmart.com",
+      "authorized_date": "2023-09-22",
+      "authorized_datetime": "2023-09-22T10:34:50Z",
+      "datetime": "2023-09-24T11:01:01Z",
+      "payment_channel": "in store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "VERY_HIGH"
+      },
+      "business_finance_category": {
+        "primary": "primary",
+        "detailed": "detailed"
+      },
+      "transaction_code": null,
+      "personal_finance_category_icon_url": "https://plaid-category-icons.plaid.com/PFC_GENERAL_MERCHANDISE.png",
+      "counterparties": [
+        {
+          "name": "Walmart",
+          "entity_id": "O5W5j4dN9OR3E6ypQmjdkWZZRoXEzVMz2ByWM",
+          "type": "merchant",
+          "website": "walmart.com",
+          "logo_url": "https://plaid-merchant-logos.plaid.com/walmart_1100.png",
+          "confidence_level": "VERY_HIGH"
+        }
+      ],
+      "merchant_entity_id": "O5W5j4dN9OR3E6ypQmjdkWZZRoXEzVMz2ByWM",
+      "merchant_category_code": "5411",
+      "running_balance": 110.94
+    }
+  ],
+  "total_transactions": 2,
+  "item": {
+    "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+    "institution_id": "ins_56",
+    "institution_name": "Chase",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "balance",
+      "identity",
+      "investments"
+    ],
+    "billed_products": [
+      "assets",
+      "auth",
+      "liabilities",
+      "transactions"
+    ],
+    "products": [
+      "assets",
+      "auth",
+      "liabilities",
+      "transactions"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "request_id": "45QSn"
+}

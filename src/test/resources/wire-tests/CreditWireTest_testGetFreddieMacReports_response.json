@@ -1,0 +1,212 @@
+{
+  "DEAL": {
+    "LOANS": {
+      "LOAN": {
+        "LOAN_IDENTIFIERS": {
+          "LOAN_IDENTIFIER": [
+            {
+              "LoanIdentifier": "100016746",
+              "LoanIdentifierType": "LenderLoan"
+            }
+          ]
+        },
+        "LoanRoleType": "SubjectLoan"
+      }
+    },
+    "PARTIES": {
+      "PARTY": [
+        {
+          "INDIVIDUAL": {
+            "NAME": {
+              "FirstName": "John",
+              "LastName": "Deere",
+              "MiddleName": "S"
+            }
+          },
+          "ROLES": {
+            "ROLE": {
+              "ROLE_DETAIL": {
+                "PartyRoleType": "Borrower"
+              }
+            }
+          },
+          "TAXPAYER_IDENTIFIERS": {
+            "TAXPAYER_IDENTIFIER": {
+              "TaxpayerIdentifierType": "SocialSecurityNumber",
+              "TaxpayerIdentifierValue": "123-45-6789"
+            }
+          }
+        }
+      ]
+    },
+    "SERVICES": {
+      "SERVICE": {
+        "VERIFICATION_OF_ASSET": [
+          {
+            "REPORTING_INFORMATION": {
+              "ReportDateTime": "",
+              "ReportIdentifierType": "ReportID",
+              "ReportingInformationParentIdentifier": "a-prod-kol4xb5y4nf2zecqalb2d55mze",
+              "ReportingInformationIdentifier": "assets-prod-20746587-2ad7-407f-a201-0669e1368cf7"
+            },
+            "SERVICE_PRODUCT_FULFILLMENT": {
+              "SERVICE_PRODUCT_FULFILLMENT_DETAIL": {
+                "VendorOrderIdentifier": "PLAID",
+                "ServiceProductFulfillmentIdentifier": "VOE"
+              }
+            },
+            "VERIFICATION_OF_ASSET_RESPONSE": {
+              "ASSETS": {
+                "ASSET": [
+                  {
+                    "ASSET_DETAIL": {
+                      "AssetUniqueIdentifier": "c251a55e-c503-471b-a3b1-11a9243bc189",
+                      "AssetAccountIdentifier": "3847",
+                      "AssetAsOfDate": "2022-07-27",
+                      "AssetDescription": "Unlimited Cash Rewards Visa Signature",
+                      "AssetAvailableBalanceAmount": 0,
+                      "AssetCurrentBalanceAmount": 0,
+                      "AssetType": "Other",
+                      "AssetTypeAdditionalDescription": "credit card",
+                      "AssetDaysRequestedCount": 61,
+                      "AssetOwnershipType": null
+                    },
+                    "ASSET_OWNERS": {
+                      "ASSET_OWNER": [
+                        {
+                          "AssetOwnerText": "Alberta Bobbeth Charleson"
+                        }
+                      ]
+                    },
+                    "ASSET_HOLDER": {
+                      "NAME": {
+                        "FullName": "Wells Fargo"
+                      }
+                    },
+                    "ASSET_TRANSACTIONS": {
+                      "ASSET_TRANSACTION": [
+                        {
+                          "ASSET_TRANSACTION_DETAIL": {
+                            "AssetTransactionUniqueIdentifier": "8XQ2rJzjagxp87SJLNPKM8eMNJUgeeNnbg",
+                            "AssetTransactionAmount": 0,
+                            "AssetTransactionDate": "2022-07-28",
+                            "AssetTransactionPostDate": "2022-07-28",
+                            "AssetTransactionType": "Credit",
+                            "AssetTransactionPaidByName": null,
+                            "AssetTransactionTypeAdditionalDescription": null,
+                            "AssetInvestmentTransactionTypeDescription": null,
+                            "AssetTransactionCategoryType": "Reimbursement",
+                            "FinancialInstitutionTransactionIdentifier": null,
+                            "AssetTransactionPaidToName": null
+                          },
+                          "ASSET_TRANSACTION_DESCRIPTION": [
+                            {
+                              "AssetTransactionDescription": "UNITED AIRLINES SAN FRANCISCOCA"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "VALIDATION_SOURCES": {
+                      "VALIDATION_SOURCE": [
+                        {
+                          "ValidationSourceName": "",
+                          "ValidationSourceReferenceIdentifier": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "REPORTING_INFORMATION": {
+              "ReportDateTime": "",
+              "ReportIdentifierType": "ReportID",
+              "ReportingInformationParentIdentifier": "a-prod-kol4xb5y4nf2zecqalb2d55mze",
+              "ReportingInformationIdentifier": "assets-prod-20746587-2ad7-407f-a201-0669e1368cf7"
+            },
+            "SERVICE_PRODUCT_FULFILLMENT": {
+              "SERVICE_PRODUCT_FULFILLMENT_DETAIL": {
+                "VendorOrderIdentifier": "PLAID",
+                "ServiceProductFulfillmentIdentifier": "VOA"
+              }
+            },
+            "VERIFICATION_OF_ASSET_RESPONSE": {
+              "ASSETS": {
+                "ASSET": [
+                  {
+                    "ASSET_DETAIL": {
+                      "AssetUniqueIdentifier": "c251a55e-c503-471b-a3b1-11a9243bc189",
+                      "AssetAccountIdentifier": "3847",
+                      "AssetAsOfDate": "2022-07-27",
+                      "AssetDescription": "Unlimited Cash Rewards Visa Signature",
+                      "AssetAvailableBalanceAmount": 2073.99,
+                      "AssetCurrentBalanceAmount": 2007.09,
+                      "AssetType": "Other",
+                      "AssetTypeAdditionalDescription": "credit card",
+                      "AssetDaysRequestedCount": 61,
+                      "AssetOwnershipType": null
+                    },
+                    "ASSET_OWNERS": {
+                      "ASSET_OWNER": [
+                        {
+                          "AssetOwnerText": "Alberta Bobbeth Charleson"
+                        }
+                      ]
+                    },
+                    "ASSET_HOLDER": {
+                      "NAME": {
+                        "FullName": "Wells Fargo"
+                      }
+                    },
+                    "ASSET_TRANSACTIONS": {
+                      "ASSET_TRANSACTION": [
+                        {
+                          "ASSET_TRANSACTION_DETAIL": {
+                            "AssetTransactionUniqueIdentifier": "7jagxo9Eq6cXPKM8eMNJUgeeNnbgQdSDw6zgN",
+                            "AssetTransactionAmount": 34.43,
+                            "AssetTransactionDate": "2022-07-19",
+                            "AssetTransactionPostDate": "2022-07-19",
+                            "AssetTransactionType": "Debit",
+                            "AssetTransactionPaidByName": null,
+                            "AssetTransactionTypeAdditionalDescription": null,
+                            "AssetInvestmentTransactionTypeDescription": null,
+                            "AssetTransactionCategoryType": "FoodDining",
+                            "FinancialInstitutionTransactionIdentifier": null
+                          },
+                          "ASSET_TRANSACTION_DESCRIPTION": [
+                            {
+                              "AssetTransactionDescription": "TONYS PIZZA NAPOLETANA SAN FRANCISCOCA"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "VALIDATION_SOURCES": {
+                      "VALIDATION_SOURCE": [
+                        {
+                          "ValidationSourceName": "",
+                          "ValidationSourceReferenceIdentifier": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "STATUSES": {
+          "STATUS": {
+            "StatusCode": "success",
+            "StatusDescription": null
+          }
+        }
+      }
+    }
+  },
+  "request_id": "eYupqX1mZkEuQRx",
+  "SchemaVersion": 2.4
+}

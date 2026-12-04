@@ -1,14 +1,46 @@
-
 version: 2.1
+
 jobs:
   build:
-    machine:
-      image: ubuntu-2204:edge
+    docker:
+      # cimg/openjdk:17.0. The SDK targets Java 8, but Fern's Gradle plugins need Java 11 or later;
+      # the publish workflow loads the built jar on Java 8.
+      - image: cimg/openjdk@sha256:38864f760492bb9503c2a345072945429b09a11efb2d02d56bd180421fae6ca1
     steps:
-    - checkout
-    - run:
-        name: Build Docker image for running java tests
-        command: docker build -t plaid-java .
-    - run:
-        name: Run java tests in Docker
-        command: docker run --rm -e PLAID_CLIENT_ID=$PLAID_CLIENT_ID -e PLAID_SECRET=$PLAID_SECRET plaid-java
+      - run:
+          name: Check out the public SDK at the exact commit
+          command: |
+            [[ "$CIRCLE_SHA1" =~ ^[0-9a-f]{40}$ ]]
+            git init .
+            git remote add origin https://github.com/plaid/plaid-java.git
+            GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch --no-tags --depth=1 origin "$CIRCLE_SHA1"
+            git checkout --detach FETCH_HEAD
+            test "$(git rev-parse HEAD)" = "$CIRCLE_SHA1"
+      - run:
+          name: Compile both clients and run the offline tests
+          command: ./gradlew --no-daemon compileJava compileTestJava test
+      - run:
+          name: Run the legacy Sandbox tests
+          command: |
+            if [ -z "$PLAID_CLIENT_ID" ] || [ -z "$PLAID_SECRET" ]; then
+              echo "Sandbox credentials aren't available to this build; skipping."
+              exit 0
+            fi
+            # The previous SDK's tests use JUnit 4, which the Fern build's JUnit Platform runner
+            # only discovers with the vintage engine.
+            printf '%s\n' \
+              'allprojects {' \
+              '  afterEvaluate {' \
+              '    if (project == rootProject) {' \
+              "      dependencies { testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.8.2' }" \
+              '    }' \
+              '  }' \
+              '}' > /tmp/vintage.gradle
+            ./gradlew --no-daemon -I /tmp/vintage.gradle test --tests 'com.plaid.client.legacy.*'
+      - store_test_results:
+          path: build/test-results
+
+workflows:
+  build:
+    jobs:
+      - build

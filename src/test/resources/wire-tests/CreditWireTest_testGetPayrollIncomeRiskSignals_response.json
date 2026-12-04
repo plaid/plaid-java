@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "item_id": "testItemID",
+      "verification_risk_signals": [
+        {
+          "account_id": null,
+          "single_document_risk_signals": [
+            {
+              "document_reference": {
+                "document_id": "lRepoQjxlJ1nz",
+                "document_name": "Paystub.pdf",
+                "file_type": "TRUE_PDF"
+              },
+              "risk_signals": [
+                {
+                  "type": "MASKING",
+                  "field": null,
+                  "has_fraud_risk": true,
+                  "institution_metadata": {
+                    "item_id": "testItemID"
+                  },
+                  "expected_value": "25.09",
+                  "actual_value": "0.00",
+                  "signal_description": null,
+                  "page_number": 1
+                },
+                {
+                  "type": "METADATA_DATES_OUTSIDE_WINDOW",
+                  "field": null,
+                  "has_fraud_risk": true,
+                  "institution_metadata": null,
+                  "expected_value": null,
+                  "actual_value": null,
+                  "signal_description": "Creation date and modification date do not match",
+                  "page_number": 0
+                }
+              ],
+              "risk_summary": {
+                "risk_score": 70
+              }
+            }
+          ],
+          "multi_document_risk_signals": [
+            {
+              "document_references": [
+                {}
+              ],
+              "risk_signals": [
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "error": {
+    "error_type": "INVALID_REQUEST",
+    "error_code": "error_code",
+    "error_code_reason": "error_code_reason",
+    "error_message": "error_message",
+    "display_message": "display_message",
+    "request_id": "request_id",
+    "causes": [
+      {
+        "key": "value"
+      }
+    ],
+    "status": 1,
+    "documentation_url": "documentation_url",
+    "suggested_action": "suggested_action",
+    "required_account_subtypes": [
+      "required_account_subtypes"
+    ],
+    "provided_account_subtypes": [
+      "provided_account_subtypes"
+    ]
+  },
+  "request_id": "LhQf0THi8SH1yJm"
+}

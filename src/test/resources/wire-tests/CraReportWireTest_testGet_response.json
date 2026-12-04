@@ -1,0 +1,95 @@
+{
+  "report": {
+    "report_id": "cra-report-production-6f8b1e0c-4d2a-4c7e-9a3b-2f1d8e5a7c90",
+    "client_report_id": "908en3djkk342",
+    "retrieved_time": "2024-01-15T10:30:00Z",
+    "scope": "CLIENT_USER",
+    "decision_stage": "DECISIONING",
+    "consumer_report_permissible_purpose": "EXTENSION_OF_CREDIT",
+    "products": [
+      {
+        "version": "version",
+        "metadata": null,
+        "scores": [
+          {
+            "variant": "GENERALIST",
+            "score": null,
+            "reason_codes": [
+              "reason_codes"
+            ],
+            "error_code": null
+          }
+        ],
+        "errors": [
+          null
+        ],
+        "product": "cra_lend_score"
+      },
+      {
+        "version": "version",
+        "metadata": null,
+        "attributes": null,
+        "errors": [
+          null
+        ],
+        "product": "cra_cashflow_insights"
+      },
+      {
+        "version": "version",
+        "metadata": null,
+        "attributes": null,
+        "items": [
+          {
+            "institution_id": "institution_id",
+            "institution_name": "institution_name",
+            "item_id": "item_id",
+            "last_updated_time": "2024-01-15T09:30:00Z",
+            "accounts": [
+              {
+                "account_id": "account_id",
+                "name": "name",
+                "official_name": null,
+                "mask": null,
+                "type": "investment",
+                "subtype": null,
+                "consumer_disputes": [
+                  {
+                    "consumer_dispute_id": "consumer_dispute_id",
+                    "dispute_field_create_date": "2023-01-15",
+                    "category": "TRANSACTION",
+                    "statement": "statement"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": [
+          null
+        ],
+        "product": "cra_income_insights"
+      },
+      {
+        "version": "version",
+        "metadata": null,
+        "attributes": null,
+        "errors": [
+          null
+        ],
+        "product": "cra_network_insights"
+      }
+    ]
+  },
+  "request_id": "eYupqX1mZkEuQRx",
+  "user_id": "usr_abc123",
+  "client_user_id": "your-db-id-3b24110",
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "IDENTITY_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ]
+}

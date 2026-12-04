@@ -1,0 +1,215 @@
+{
+  "account": {
+    "account_id": "xlP8npRxwgCj48LQbjxWipkeL3gbyXf64knoy",
+    "balances": {
+      "available": null,
+      "current": 415.57,
+      "limit": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "last_updated_datetime": "2024-01-15T09:30:00Z",
+      "margin_loan_amount": null
+    },
+    "mask": "5555",
+    "name": "Plaid IRA",
+    "official_name": null,
+    "type": "investment",
+    "subtype": "ira",
+    "verification_status": "automatically_verified",
+    "verification_name": "verification_name",
+    "verification_insights": {
+      "name_match_score": 1,
+      "network_status": {
+        "has_numbers_match": true,
+        "is_numbers_match_verified": true
+      },
+      "previous_returns": {
+        "has_previous_administrative_return": true
+      },
+      "account_number_format": "valid"
+    },
+    "persistent_account_id": "persistent_account_id",
+    "holder_category": "business",
+    "paired_account_id": "paired_account_id",
+    "apy": null
+  },
+  "holdings": [
+    {
+      "account_id": "xlP8npRxwgCj48LQbjxWipkeL3gbyXf64knoy",
+      "security_id": "8E4L9XLl6MudjEpwPAAgivmdZRdBPJuvMPlPb",
+      "institution_price": 0.011,
+      "institution_price_as_of": "2021-05-25",
+      "institution_value": 110,
+      "cost_basis": 100,
+      "quantity": 10000,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "tax_lots": [
+        {
+          "institution_lot_id": null,
+          "original_purchase_datetime": null,
+          "quantity": null,
+          "purchase_price": null,
+          "cost_basis": null,
+          "current_value": null,
+          "position_type": null
+        }
+      ],
+      "institution_price_datetime": null,
+      "vested_quantity": null,
+      "vested_value": null
+    },
+    {
+      "account_id": "xlP8npRxwgCj48LQbjxWipkeL3gbyXf64knoy",
+      "security_id": "abJamDazkgfvBkVGgnnLUWXoxnomp5up8llg4",
+      "institution_price": 42.15,
+      "institution_price_as_of": "2021-05-25",
+      "institution_value": 210.75,
+      "cost_basis": 200,
+      "quantity": 5,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "tax_lots": [
+        {
+          "institution_lot_id": null,
+          "original_purchase_datetime": null,
+          "quantity": null,
+          "purchase_price": null,
+          "cost_basis": null,
+          "current_value": null,
+          "position_type": null
+        }
+      ],
+      "institution_price_datetime": null,
+      "vested_quantity": null,
+      "vested_value": null
+    }
+  ],
+  "securities": [
+    {
+      "security_id": "8E4L9XLl6MudjEpwPAAgivmdZRdBPJuvMPlPb",
+      "isin": null,
+      "cusip": null,
+      "sedol": null,
+      "institution_security_id": null,
+      "institution_id": null,
+      "proxy_security_id": null,
+      "name": "Nflx Feb 01'18 $355 Call",
+      "ticker_symbol": "NFLX180201C00355000",
+      "is_cash_equivalent": false,
+      "type": "derivative",
+      "subtype": "option",
+      "close_price": 0.011,
+      "close_price_as_of": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "market_identifier_code": null,
+      "sector": null,
+      "industry": null,
+      "cfi_code": "OCASPS",
+      "figi": null,
+      "option_contract": null,
+      "fixed_income": null,
+      "update_datetime": null
+    },
+    {
+      "security_id": "abJamDazkgfvBkVGgnnLUWXoxnomp5up8llg4",
+      "isin": null,
+      "cusip": null,
+      "sedol": null,
+      "institution_security_id": null,
+      "institution_id": null,
+      "proxy_security_id": null,
+      "name": "iShares Inc MSCI Brazil",
+      "ticker_symbol": "EWZ",
+      "is_cash_equivalent": false,
+      "type": "etf",
+      "subtype": "etf",
+      "close_price": 42.15,
+      "close_price_as_of": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "market_identifier_code": null,
+      "sector": null,
+      "industry": null,
+      "cfi_code": "CEOIES",
+      "figi": null,
+      "option_contract": null,
+      "fixed_income": null,
+      "update_datetime": null
+    }
+  ],
+  "owners": [
+    {
+      "account_id": "xlP8npRxwgCj48LQbjxWipkeL3gbyXf64knoy",
+      "names": [
+        "Alberta Bobbeth Charleson"
+      ]
+    }
+  ],
+  "numbers": {
+    "acats": [
+      {
+        "account_id": "xlP8npRxwgCj48LQbjxWipkeL3gbyXf64knoy",
+        "account": "TR5555",
+        "dtc_numbers": [
+          "1111",
+          "2222",
+          "3333"
+        ]
+      }
+    ],
+    "aton": [
+      {
+        "account_id": "account_id",
+        "account": "account"
+      }
+    ],
+    "retirement_401k": [
+      {
+        "account_id": "account_id"
+      }
+    ]
+  },
+  "data_sources": {
+    "numbers": "INSTITUTION",
+    "owners": "INSTITUTION",
+    "holdings": "INSTITUTION"
+  },
+  "account_details_401k": [
+    {
+      "account_id": "account_id",
+      "fee_details": {
+        "account_fee_count_12m": 1,
+        "account_fee_amount_12m": 1.1
+      },
+      "contribution_details": {
+        "last_contribution_transactions": [
+          {
+            "investment_transaction_id": "investment_transaction_id",
+            "account_id": "account_id",
+            "security_id": null,
+            "date": "2023-01-15",
+            "name": null,
+            "quantity": null,
+            "amount": null,
+            "price": null,
+            "fees": null,
+            "type": null,
+            "subtype": null,
+            "iso_currency_code": null,
+            "unofficial_currency_code": null
+          }
+        ],
+        "contribution_count_1m": 1,
+        "contribution_amount_1m": 1.1,
+        "contribution_count_6m": 1,
+        "contribution_amount_6m": 1.1,
+        "contribution_count_12m": 1,
+        "contribution_amount_12m": 1.1
+      }
+    }
+  ],
+  "is_investments_fallback_item": true,
+  "request_id": "m8MDnv9okwxFNBV"
+}

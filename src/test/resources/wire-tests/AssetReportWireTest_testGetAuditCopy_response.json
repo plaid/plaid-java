@@ -1,0 +1,106 @@
+{
+  "report": {
+    "asset_report_id": "asset_report_id",
+    "client_report_id": "client_report_id",
+    "date_generated": "2024-01-15T09:30:00Z",
+    "days_requested": 1.1,
+    "user": {
+      "client_user_id": "client_user_id",
+      "first_name": "first_name",
+      "middle_name": "middle_name",
+      "last_name": "last_name",
+      "ssn": "ssn",
+      "phone_number": "phone_number",
+      "email": "email"
+    },
+    "items": [
+      {
+        "item_id": "item_id",
+        "institution_name": "institution_name",
+        "institution_id": "institution_id",
+        "date_last_updated": "2024-01-15T09:30:00Z",
+        "accounts": [
+          {
+            "account_id": "account_id",
+            "balances": {
+              "available": null,
+              "current": null,
+              "limit": null,
+              "margin_loan_amount": null,
+              "iso_currency_code": null,
+              "unofficial_currency_code": null
+            },
+            "mask": null,
+            "name": "name",
+            "official_name": null,
+            "type": "investment",
+            "subtype": null,
+            "days_available": 1.1,
+            "transactions": [
+              {
+                "account_id": "account_id",
+                "amount": 1.1,
+                "iso_currency_code": null,
+                "unofficial_currency_code": null,
+                "original_description": null,
+                "date": "2023-01-15",
+                "pending": true,
+                "transaction_id": "transaction_id"
+              }
+            ],
+            "owners": [
+              {
+                "names": [
+                  "names"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "home"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "primary"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": null,
+                      "region": null,
+                      "street": null,
+                      "postal_code": null,
+                      "country": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "historical_balances": [
+              {
+                "date": "2023-01-15",
+                "current": 1.1,
+                "iso_currency_code": null,
+                "unofficial_currency_code": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "OWNERS_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ],
+  "request_id": "request_id"
+}

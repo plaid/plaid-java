@@ -1,0 +1,365 @@
+{
+  "bank_income": [
+    {
+      "bank_income_id": "dacc92a0-cb59-43a5-ba24-1b1c07a03f28",
+      "generated_time": "2024-08-21T18:10:46Z",
+      "days_requested": 15,
+      "items": [
+        {
+          "bank_income_accounts": [
+            {
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "mask": "9217",
+              "name": "Checking",
+              "official_name": "Plaid checking",
+              "subtype": "checking",
+              "type": "depository",
+              "owners": [
+                {
+                  "names": [
+                    "Jane Doe"
+                  ],
+                  "phone_numbers": [
+                    {
+                      "data": "data",
+                      "primary": true,
+                      "type": "home"
+                    }
+                  ],
+                  "emails": [
+                    {
+                      "data": "data",
+                      "primary": true,
+                      "type": "primary"
+                    }
+                  ],
+                  "addresses": [
+                    {
+                      "data": {
+                        "city": null,
+                        "region": null,
+                        "street": null,
+                        "postal_code": null,
+                        "country": null
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "bank_income_sources": [
+            {
+              "income_source_id": "0e9d6fbc-29de-4225-9843-2f71e02a54d1",
+              "income_description": "PLAID PAYROLL",
+              "income_category": "SALARY",
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "start_date": "2024-08-15",
+              "end_date": "2024-08-15",
+              "pay_frequency": "UNKNOWN",
+              "total_amount": 1000.7,
+              "transaction_count": 1,
+              "historical_summary": [
+                {
+                  "total_amounts": [
+                    {
+                      "amount": 1000.7,
+                      "iso_currency_code": "USD",
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "start_date": "2024-08-06",
+                  "end_date": "2024-08-21",
+                  "transactions": [
+                    {
+                      "amount": 1000.7,
+                      "date": "2024-08-15",
+                      "name": "PLAID PAYROLL",
+                      "original_description": "PLAID PAYROLL",
+                      "transaction_id": "G1L9oybBrKSMPmBdPzXoFN8aGGE7gXC6MeoQB",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "iso_currency_code": "USD",
+                  "total_amount": 1000.7,
+                  "unofficial_currency_code": null
+                }
+              ]
+            },
+            {
+              "income_source_id": "88bc00d8-2bb1-42d0-a054-db3f20948283",
+              "income_description": "SSI TREAS 310 XXSUPP SEC PPD ID: 1234567890",
+              "income_category": "LONG_TERM_DISABILITY",
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "start_date": "2024-08-15",
+              "end_date": "2024-08-15",
+              "pay_frequency": "UNKNOWN",
+              "total_amount": 824.2,
+              "transaction_count": 1,
+              "historical_summary": [
+                {
+                  "total_amounts": [
+                    {
+                      "amount": 824.2,
+                      "iso_currency_code": "USD",
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "start_date": "2024-08-06",
+                  "end_date": "2024-08-21",
+                  "transactions": [
+                    {
+                      "amount": 824.2,
+                      "date": "2024-08-15",
+                      "name": "SSI TREAS 310 XXSUPP SEC PPD ID: 1234567890",
+                      "original_description": "SSI TREAS 310 XXSUPP SEC PPD ID: 1234567890",
+                      "transaction_id": "nWLlwMm1qxi8DomvDXP3FaGjXX5bm9TAlyQnk",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "iso_currency_code": "USD",
+                  "total_amount": 824.2,
+                  "unofficial_currency_code": null
+                }
+              ]
+            },
+            {
+              "income_source_id": "063689af-7299-4327-b71f-9d8849a40c0e",
+              "income_description": "AIRBNB PAYMENTS PPD ID: 1234567890",
+              "income_category": "RENTAL",
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "start_date": "2024-08-08",
+              "end_date": "2024-08-08",
+              "pay_frequency": "UNKNOWN",
+              "total_amount": 1525,
+              "transaction_count": 1,
+              "historical_summary": [
+                {
+                  "total_amounts": [
+                    {
+                      "amount": 1525,
+                      "iso_currency_code": "USD",
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "start_date": "2024-08-06",
+                  "end_date": "2024-08-21",
+                  "transactions": [
+                    {
+                      "amount": 1525,
+                      "date": "2024-08-08",
+                      "name": "AIRBNB PAYMENTS PPD ID: 1234567890",
+                      "original_description": "AIRBNB PAYMENTS PPD ID: 1234567890",
+                      "transaction_id": "Wr6jzLwg1qs6ag9Xa8BrCpBAPPxnEXF6ZmjDR",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "iso_currency_code": "USD",
+                  "total_amount": 1525,
+                  "unofficial_currency_code": null
+                }
+              ]
+            },
+            {
+              "income_source_id": "ce160170-49d0-4811-b58e-cb4878d05f83",
+              "income_description": "TWC-BENEFITS/UI BENEFIT",
+              "income_category": "UNEMPLOYMENT",
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "start_date": "2024-08-12",
+              "end_date": "2024-08-12",
+              "pay_frequency": "UNKNOWN",
+              "total_amount": 500,
+              "transaction_count": 1,
+              "historical_summary": [
+                {
+                  "total_amounts": [
+                    {
+                      "amount": 500,
+                      "iso_currency_code": "USD",
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "start_date": "2024-08-06",
+                  "end_date": "2024-08-21",
+                  "transactions": [
+                    {
+                      "amount": 500,
+                      "date": "2024-08-12",
+                      "name": "TWC-BENEFITS/UI BENEFIT",
+                      "original_description": "TWC-BENEFITS/UI BENEFIT",
+                      "transaction_id": "Aj7Apx5bDyIA3VRl35yqC18wXXorBgI9rX5dp",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "iso_currency_code": "USD",
+                  "total_amount": 500,
+                  "unofficial_currency_code": null
+                }
+              ]
+            },
+            {
+              "income_source_id": "c8e1576e-9de4-47b4-ad55-3f7b068cc863",
+              "income_description": "TEXAS OAG CHILD SUPPORT",
+              "income_category": "CHILD_SUPPORT",
+              "account_id": "G1L9oybBrKSMPmBdPzXoFN8oo16rqqC6PwkA5",
+              "start_date": "2024-08-07",
+              "end_date": "2024-08-21",
+              "pay_frequency": "UNKNOWN",
+              "total_amount": 240.24,
+              "transaction_count": 2,
+              "historical_summary": [
+                {
+                  "total_amounts": [
+                    {
+                      "amount": 240.24,
+                      "iso_currency_code": "USD",
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "start_date": "2024-08-06",
+                  "end_date": "2024-08-21",
+                  "transactions": [
+                    {
+                      "amount": 120.12,
+                      "date": "2024-08-07",
+                      "name": "TEXAS OAG CHILD SUPPORT",
+                      "original_description": "TEXAS OAG CHILD SUPPORT",
+                      "transaction_id": "EZMmvwREqlSGmlRam7bzFKyBll3kJjU4xKm1w",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    },
+                    {
+                      "amount": 120.12,
+                      "date": "2024-08-21",
+                      "name": "TEXAS OAG CHILD SUPPORT",
+                      "original_description": "TEXAS OAG CHILD SUPPORT",
+                      "transaction_id": "b7dkg6eQbPFQeRvVeZlxcqxZooa7nWSmb47dj",
+                      "iso_currency_code": "USD",
+                      "check_number": null,
+                      "unofficial_currency_code": null
+                    }
+                  ],
+                  "iso_currency_code": "USD",
+                  "total_amount": 240.24,
+                  "unofficial_currency_code": null
+                }
+              ]
+            }
+          ],
+          "last_updated_time": "2024-08-21T18:10:47Z",
+          "institution_id": "ins_20",
+          "institution_name": "Citizens Bank",
+          "item_id": "L8EKo4GydxSKmJQGmXyPuDkeNn4rg9fP3MKLv"
+        }
+      ],
+      "bank_income_summary": {
+        "total_amounts": [
+          {
+            "amount": 4090.14,
+            "iso_currency_code": "USD",
+            "unofficial_currency_code": null
+          }
+        ],
+        "start_date": "2024-08-07",
+        "end_date": "2024-08-21",
+        "income_sources_count": 5,
+        "income_categories_count": 5,
+        "income_transactions_count": 6,
+        "historical_summary": [
+          {
+            "total_amounts": [
+              {
+                "amount": 4090.14,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              }
+            ],
+            "start_date": "2024-08-06",
+            "end_date": "2024-08-21",
+            "transactions": [
+              {
+                "amount": 120.12,
+                "date": "2024-08-07",
+                "name": "TEXAS OAG CHILD SUPPORT",
+                "original_description": "TEXAS OAG CHILD SUPPORT",
+                "transaction_id": "EZMmvwREqlSGmlRam7bzFKyBll3kJjU4xKm1w",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              },
+              {
+                "amount": 1525,
+                "date": "2024-08-08",
+                "name": "AIRBNB PAYMENTS PPD ID: 1234567890",
+                "original_description": "AIRBNB PAYMENTS PPD ID: 1234567890",
+                "transaction_id": "Wr6jzLwg1qs6ag9Xa8BrCpBAPPxnEXF6ZmjDR",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              },
+              {
+                "amount": 500,
+                "date": "2024-08-12",
+                "name": "TWC-BENEFITS/UI BENEFIT",
+                "original_description": "TWC-BENEFITS/UI BENEFIT",
+                "transaction_id": "Aj7Apx5bDyIA3VRl35yqC18wXXorBgI9rX5dp",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              },
+              {
+                "amount": 1000.7,
+                "date": "2024-08-15",
+                "name": "PLAID PAYROLL",
+                "original_description": "PLAID PAYROLL",
+                "transaction_id": "G1L9oybBrKSMPmBdPzXoFN8aGGE7gXC6MeoQB",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              },
+              {
+                "amount": 824.2,
+                "date": "2024-08-15",
+                "name": "SSI TREAS 310 XXSUPP SEC PPD ID: 1234567890",
+                "original_description": "SSI TREAS 310 XXSUPP SEC PPD ID: 1234567890",
+                "transaction_id": "nWLlwMm1qxi8DomvDXP3FaGjXX5bm9TAlyQnk",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              },
+              {
+                "amount": 120.12,
+                "date": "2024-08-21",
+                "name": "TEXAS OAG CHILD SUPPORT",
+                "original_description": "TEXAS OAG CHILD SUPPORT",
+                "transaction_id": "b7dkg6eQbPFQeRvVeZlxcqxZooa7nWSmb47dj",
+                "iso_currency_code": "USD",
+                "check_number": null,
+                "unofficial_currency_code": null
+              }
+            ],
+            "iso_currency_code": "USD",
+            "total_amount": 4090.14,
+            "unofficial_currency_code": null
+          }
+        ],
+        "iso_currency_code": "USD",
+        "total_amount": 4090.14,
+        "unofficial_currency_code": null
+      },
+      "warnings": [
+        {}
+      ]
+    }
+  ],
+  "request_id": "MLM1fFu4fbVg7KR"
+}

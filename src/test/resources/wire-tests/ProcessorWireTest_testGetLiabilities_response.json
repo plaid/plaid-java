@@ -1,0 +1,202 @@
+{
+  "account": {
+    "account_id": "dVzbVMLjrxTnLjX4G66XUp5GLklm4oiZy88yK",
+    "balances": {
+      "available": null,
+      "current": 410,
+      "limit": 2000,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "last_updated_datetime": "2024-01-15T09:30:00Z"
+    },
+    "mask": "3333",
+    "name": "Plaid Credit Card",
+    "official_name": "Plaid Diamond 12.5% APR Interest Credit Card",
+    "type": "credit",
+    "subtype": "credit card",
+    "verification_status": "automatically_verified",
+    "verification_name": "verification_name",
+    "verification_insights": {
+      "name_match_score": 1,
+      "network_status": {
+        "has_numbers_match": true,
+        "is_numbers_match_verified": true
+      },
+      "previous_returns": {
+        "has_previous_administrative_return": true
+      },
+      "account_number_format": "valid"
+    },
+    "persistent_account_id": "persistent_account_id",
+    "holder_category": "business",
+    "paired_account_id": "paired_account_id",
+    "apy": null
+  },
+  "liabilities": {
+    "credit": [
+      {
+        "account_id": "dVzbVMLjrxTnLjX4G66XUp5GLklm4oiZy88yK",
+        "aprs": [
+          {
+            "apr_percentage": 15.24,
+            "apr_type": "balance_transfer_apr",
+            "balance_subject_to_apr": 1562.32,
+            "interest_charge_amount": 130.22
+          },
+          {
+            "apr_percentage": 27.95,
+            "apr_type": "cash_apr",
+            "balance_subject_to_apr": 56.22,
+            "interest_charge_amount": 14.81
+          },
+          {
+            "apr_percentage": 12.5,
+            "apr_type": "purchase_apr",
+            "balance_subject_to_apr": 157.01,
+            "interest_charge_amount": 25.66
+          },
+          {
+            "apr_percentage": 0,
+            "apr_type": "special",
+            "balance_subject_to_apr": 1000,
+            "interest_charge_amount": 0
+          }
+        ],
+        "is_overdue": false,
+        "last_payment_amount": 168.25,
+        "last_payment_date": "2019-05-22",
+        "last_statement_issue_date": "2019-05-28",
+        "last_statement_balance": 1708.77,
+        "minimum_payment_amount": 20,
+        "next_payment_due_date": "2020-05-28",
+        "cash_advance_limit": 500
+      }
+    ],
+    "mortgage": [
+      {
+        "account_id": "account_id",
+        "account_number": null,
+        "current_late_fee": null,
+        "escrow_balance": null,
+        "has_pmi": null,
+        "has_prepayment_penalty": null,
+        "interest_rate": {
+          "percentage": null,
+          "type": null
+        },
+        "last_payment_amount": null,
+        "last_payment_date": null,
+        "loan_type_description": null,
+        "loan_term": null,
+        "maturity_date": null,
+        "next_monthly_payment": null,
+        "next_payment_due_date": null,
+        "origination_date": null,
+        "origination_principal_amount": null,
+        "past_due_amount": null,
+        "property_address": {
+          "city": null,
+          "country": null,
+          "postal_code": null,
+          "region": null,
+          "street": null
+        },
+        "ytd_interest_paid": null,
+        "ytd_principal_paid": null
+      }
+    ],
+    "student": [
+      {
+        "account_id": null,
+        "account_number": null,
+        "disbursement_dates": null,
+        "expected_payoff_date": null,
+        "guarantor": null,
+        "interest_rate_percentage": 1.1,
+        "is_overdue": null,
+        "last_payment_amount": null,
+        "last_payment_date": null,
+        "last_statement_issue_date": null,
+        "loan_name": null,
+        "loan_status": {
+          "end_date": null,
+          "type": null
+        },
+        "minimum_payment_amount": null,
+        "next_payment_due_date": null,
+        "origination_date": null,
+        "origination_principal_amount": null,
+        "outstanding_interest_amount": null,
+        "payment_reference_number": null,
+        "pslf_status": {
+          "estimated_eligibility_date": null,
+          "payments_made": null,
+          "payments_remaining": null
+        },
+        "repayment_plan": {
+          "description": null,
+          "type": null
+        },
+        "sequence_number": null,
+        "servicer_address": {
+          "city": null,
+          "region": null,
+          "street": null,
+          "postal_code": null,
+          "country": null
+        },
+        "ytd_interest_paid": null,
+        "ytd_principal_paid": null
+      }
+    ],
+    "loan": [
+      {
+        "account_id": "account_id",
+        "account_number": null,
+        "interest_rate": null,
+        "principal_balance": null,
+        "origination_principal_amount": null,
+        "origination_date": null,
+        "loan_term_months": null,
+        "maturity_date": null,
+        "payment_count": null,
+        "payment_frequency": null,
+        "next_payment_amount": null,
+        "next_payment_due_date": null,
+        "last_payment_amount": null,
+        "last_payment_date": null,
+        "payoff_amount": null,
+        "ytd_interest_paid": null,
+        "compounding_period": null
+      }
+    ],
+    "line_of_credit": [
+      {
+        "account_id": "account_id",
+        "interest_rate": null,
+        "credit_limit": null,
+        "available_credit": null,
+        "principal_balance": null,
+        "minimum_payment_amount": null,
+        "next_payment_amount": null,
+        "next_payment_due_date": null,
+        "last_payment_amount": null,
+        "last_payment_date": null,
+        "last_statement_balance": null,
+        "last_statement_issue_date": null,
+        "past_due_amount": null,
+        "finance_charges": null,
+        "draw_period_end_date": null,
+        "aprs": [
+          {
+            "apr_percentage": 1.1,
+            "apr_type": "balance_transfer_apr",
+            "balance_subject_to_apr": null,
+            "interest_charge_amount": null
+          }
+        ]
+      }
+    ]
+  },
+  "request_id": "dTnnm60WgKGLnKL"
+}

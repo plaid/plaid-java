@@ -1,5 +1,9 @@
 See full changelog for the OpenAPI schema (OAS) [here](https://github.com/plaid/plaid-openapi/blob/master/CHANGELOG.md).
 
+# 49.0.0
+- Updating to OAS 2020-09-14_1.822.2
+- Version 49 introduces a new SDK, with the previous calling style available through the `com.plaid.client.legacy` package. See the [migration guide](MIGRATION.md) for upgrade instructions.
+
 # 48.0.0
 - Updating to OAS 2020-09-14_1.822.2
 

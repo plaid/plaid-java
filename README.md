@@ -1,15 +1,8 @@
 # plaid-java [![Maven Central](https://img.shields.io/maven-central/v/com.plaid/plaid-java)](https://central.sonatype.com/artifact/com.plaid/plaid-java)
 
-> **Help shape Plaid’s next-generation SDKs**
->
-> We’re modernizing Plaid’s SDKs and looking for developers to try early releases and share feedback. [Register your interest](https://docs.google.com/forms/d/e/1FAIpQLScuhIBKCGcxrDQXLZA0nyTdJEW83J-VEr8E08KMKkT0EjmxBQ/viewform) and we’ll follow up when an early release is available for your language. No migration is required today.
-
 Java Bindings for the Plaid API (https://www.plaid.com/docs). This library is generated from the [Plaid OpenAPI spec](https://github.com/plaid/plaid-openapi).
 
-Plaid API is defined in the `PlaidApi` interface.
-
-Uses [Retrofit](https://github.com/square/retrofit) and [OkHttp](https://github.com/square/okhttp) under
-the hood. You may want to take a look at those libraries if you need to do anything out of the ordinary.
+Version 49 introduces a new SDK with endpoints grouped by product, request builders, typed errors, and iterables for many paginated endpoints. The previous SDK remains available in the `com.plaid.client.legacy` package, so you can migrate one endpoint at a time. Version 49 supports Java 8 and later. See the [Java SDK Migration Guide](MIGRATION.md) for upgrade instructions.
 
 ## Table of Contents
 
@@ -31,7 +24,7 @@ Plaid-java is available at [Maven Central](https://central.sonatype.com/artifact
   <groupId>com.plaid</groupId>
   <artifactId>plaid-java</artifactId>
   <!--Replace this version number with the latest version, which can be found at https://github.com/plaid/plaid-java/tags-->
-  <version>48.0.0</version>
+  <version>49.0.0</version>
 </dependency>
 ```
 
@@ -56,9 +49,16 @@ All users are strongly recommended to use a recent version of the library, as ol
 
 For more examples of basic usage, see the [test suites](https://github.com/plaid/plaid-java/tree/master/src/test/java/com/plaid/client/integration), [Quickstart](https://github.com/plaid/quickstart/tree/master/java/src/main/java/com/plaid/quickstart), or [API Reference documentation](https://plaid.com/docs/api/).
 
+The examples in this README use the bundled previous SDK, which uses [Retrofit](https://github.com/square/retrofit) and [OkHttp](https://github.com/square/okhttp). Import it from `com.plaid.client.legacy`. For the new SDK, see the [migration guide](MIGRATION.md).
+
 #### Initialization, API call, and error handling
 
 ```java
+import com.plaid.client.legacy.ApiClient;
+import com.plaid.client.legacy.model.ItemPublicTokenExchangeRequest;
+import com.plaid.client.legacy.model.ItemPublicTokenExchangeResponse;
+import com.plaid.client.legacy.model.PlaidError;
+import com.plaid.client.legacy.request.PlaidApi;
 
 private PlaidApi plaidClient;
 
@@ -134,6 +134,8 @@ OffsetDateTime myDateTime = OffsetDateTime.parse("2019-12-06T22:35:49+00:00");
 ```
 
 ## Migration guide
+
+To move to the new SDK in version 49, see the [Java SDK Migration Guide](MIGRATION.md). The rest of this section covers upgrades between earlier versions of the previous SDK.
 
 ### 9.0.0 or later to latest
 

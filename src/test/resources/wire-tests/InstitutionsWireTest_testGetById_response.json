@@ -1,0 +1,138 @@
+{
+  "institution": {
+    "institution_id": "ins_109512",
+    "name": "Houndstooth Bank",
+    "products": [
+      "auth",
+      "balance",
+      "identity",
+      "transactions"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "url": "https://plaid.com",
+    "primary_color": "#004966",
+    "routing_numbers": [
+      "011000138",
+      "011200365",
+      "011400495"
+    ],
+    "dtc_numbers": [
+      "2236",
+      "0955",
+      "1367"
+    ],
+    "oauth": false,
+    "connection_availability": "SUPPORTED",
+    "status": {
+      "item_logins": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-15T15:53:00Z",
+        "breakdown": {
+          "success": 0.9,
+          "error_plaid": 0.01,
+          "error_institution": 0.09
+        }
+      },
+      "transactions_updates": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-12T08:22:00Z",
+        "breakdown": {
+          "success": 0.95,
+          "error_plaid": 0.02,
+          "error_institution": 0.03,
+          "refresh_interval": "NORMAL"
+        }
+      },
+      "auth": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-15T15:53:00Z",
+        "breakdown": {
+          "success": 0.91,
+          "error_plaid": 0.01,
+          "error_institution": 0.08
+        }
+      },
+      "identity": {
+        "status": "DEGRADED",
+        "last_status_change": "2019-02-15T15:50:00Z",
+        "breakdown": {
+          "success": 0.42,
+          "error_plaid": 0.08,
+          "error_institution": 0.5
+        }
+      },
+      "investments_updates": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-12T08:22:00Z",
+        "breakdown": {
+          "success": 0.95,
+          "error_plaid": 0.02,
+          "error_institution": 0.03,
+          "refresh_interval": "NORMAL"
+        }
+      },
+      "liabilities_updates": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-12T08:22:00Z",
+        "breakdown": {
+          "success": 0.95,
+          "error_plaid": 0.02,
+          "error_institution": 0.03,
+          "refresh_interval": "NORMAL"
+        }
+      },
+      "liabilities": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-15T15:53:00Z",
+        "breakdown": {
+          "success": 0.89,
+          "error_plaid": 0.02,
+          "error_institution": 0.09
+        }
+      },
+      "investments": {
+        "status": "HEALTHY",
+        "last_status_change": "2019-02-15T15:53:00Z",
+        "breakdown": {
+          "success": 0.89,
+          "error_plaid": 0.02,
+          "error_institution": 0.09
+        }
+      },
+      "health_incidents": [
+        {
+          "start_date": "2024-01-15T09:30:00Z",
+          "title": "title",
+          "incident_updates": null
+        }
+      ]
+    },
+    "payment_initiation_metadata": {
+      "supports_international_payments": true,
+      "supports_sepa_instant": true,
+      "maximum_payment_amount": {
+        "key": "value"
+      },
+      "supports_refund_details": true,
+      "standing_order_metadata": {
+        "supports_standing_order_end_date": true,
+        "supports_standing_order_negative_execution_days": true,
+        "valid_standing_order_intervals": null
+      },
+      "supports_payment_consents": true,
+      "supports_commercial_payment_consents": true
+    },
+    "auth_metadata": {
+      "supported_methods": {
+        "instant_auth": true,
+        "instant_match": true,
+        "automated_micro_deposits": true,
+        "instant_micro_deposits": true
+      }
+    },
+    "logo": null
+  },
+  "request_id": "m8MDnv9okwxFNBV"
+}

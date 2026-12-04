@@ -1,0 +1,351 @@
+{
+  "items": [
+    {
+      "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+      "institution_id": "ins_92",
+      "institution_name": "ADP",
+      "accounts": [
+        {
+          "account_id": "GeooLPBGDEunl54q7N3ZcyD5aLPLEai1nkzM9",
+          "rate_of_pay": {
+            "pay_rate": "ANNUAL",
+            "pay_amount": 100000
+          },
+          "pay_frequency": "BIWEEKLY"
+        }
+      ],
+      "payroll_income": [
+        {
+          "account_id": "GeooLPBGDEunl54q7N3ZcyD5aLPLEai1nkzM9",
+          "pay_stubs": [
+            {
+              "deductions": {
+                "breakdown": [
+                  {
+                    "current_amount": 123.45,
+                    "description": "taxes",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null,
+                    "ytd_amount": 246.9
+                  }
+                ],
+                "total": {
+                  "current_amount": 123.45,
+                  "iso_currency_code": "USD",
+                  "unofficial_currency_code": null,
+                  "ytd_amount": 246.9
+                }
+              },
+              "document_id": "2jkflanbd",
+              "document_metadata": {
+                "name": "paystub.pdf",
+                "document_type": "PAYSTUB",
+                "download_url": null,
+                "status": "PROCESSING_COMPLETE"
+              },
+              "earnings": {
+                "breakdown": [
+                  {
+                    "canonical_description": "REGULAR_PAY",
+                    "current_amount": 200.22,
+                    "description": "salary earned",
+                    "hours": 80,
+                    "iso_currency_code": "USD",
+                    "rate": null,
+                    "unofficial_currency_code": null,
+                    "ytd_amount": 400.44
+                  },
+                  {
+                    "canonical_description": "BONUS",
+                    "current_amount": 100,
+                    "description": "bonus earned",
+                    "hours": null,
+                    "iso_currency_code": "USD",
+                    "rate": null,
+                    "unofficial_currency_code": null,
+                    "ytd_amount": 100
+                  }
+                ],
+                "total": {
+                  "current_amount": 300.22,
+                  "hours": 160,
+                  "iso_currency_code": "USD",
+                  "unofficial_currency_code": null,
+                  "ytd_amount": 500.44
+                }
+              },
+              "employee": {
+                "address": {
+                  "city": "SAN FRANCISCO",
+                  "country": "US",
+                  "postal_code": "94133",
+                  "region": "CA",
+                  "street": "2140 TAYLOR ST"
+                },
+                "name": "ANNA CHARLESTON",
+                "marital_status": "SINGLE",
+                "taxpayer_id": {
+                  "id_type": "SSN",
+                  "id_mask": "3333"
+                }
+              },
+              "employer": {
+                "address": {
+                  "city": "SAN FRANCISCO",
+                  "country": "US",
+                  "postal_code": "94111",
+                  "region": "CA",
+                  "street": "1098 HARRISON ST"
+                },
+                "name": "PLAID INC"
+              },
+              "net_pay": {
+                "current_amount": 123.34,
+                "description": "TOTAL NET PAY",
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "ytd_amount": 253.54
+              },
+              "pay_period_details": {
+                "pay_amount": 1490.21,
+                "distribution_breakdown": [
+                  {
+                    "account_name": "Big time checking",
+                    "bank_name": "bank of plaid",
+                    "current_amount": 176.77,
+                    "iso_currency_code": "USD",
+                    "mask": "1223",
+                    "type": "checking",
+                    "unofficial_currency_code": null
+                  }
+                ],
+                "end_date": "2020-12-15",
+                "gross_earnings": 4500,
+                "iso_currency_code": "USD",
+                "pay_date": "2020-12-15",
+                "pay_frequency": "BIWEEKLY",
+                "start_date": "2020-12-01",
+                "unofficial_currency_code": null
+              }
+            }
+          ],
+          "w2s": [
+            {
+              "document_metadata": {
+                "name": "w_2.pdf",
+                "document_type": "US_TAX_W2",
+                "download_url": null,
+                "status": "PROCESSING_COMPLETE"
+              },
+              "document_id": "1pkflebk4",
+              "employer": {
+                "address": {
+                  "city": "New York",
+                  "country": "US",
+                  "postal_code": "10010",
+                  "region": "NY",
+                  "street": "456 Main St"
+                },
+                "name": "Acme Inc"
+              },
+              "employee": {
+                "address": {
+                  "city": "San Francisco",
+                  "country": "US",
+                  "postal_code": "94103",
+                  "region": "CA",
+                  "street": "1234 Grand St"
+                },
+                "name": "Josie Georgia Harrison",
+                "marital_status": "SINGLE",
+                "taxpayer_id": {
+                  "id_type": "SSN",
+                  "id_mask": "1234"
+                }
+              },
+              "tax_year": "2020",
+              "employer_id_number": "12-1234567",
+              "wages_tips_other_comp": "1000",
+              "federal_income_tax_withheld": "1000",
+              "social_security_wages": "1000",
+              "social_security_tax_withheld": "1000",
+              "medicare_wages_and_tips": "1000",
+              "medicare_tax_withheld": "1000",
+              "social_security_tips": "1000",
+              "allocated_tips": "1000",
+              "box_9": "box9",
+              "dependent_care_benefits": "1000",
+              "nonqualified_plans": "1000",
+              "box_12": [
+                {
+                  "code": "AA",
+                  "amount": "200"
+                }
+              ],
+              "statutory_employee": "CHECKED",
+              "retirement_plan": "CHECKED",
+              "third_party_sick_pay": "CHECKED",
+              "other": "other",
+              "state_and_local_wages": [
+                {
+                  "state": "UT",
+                  "employer_state_id_number": "11111111111AAA",
+                  "state_wages_tips": "200",
+                  "state_income_tax": "200",
+                  "local_wages_tips": "200",
+                  "local_income_tax": "200",
+                  "locality_name": "local"
+                }
+              ]
+            }
+          ],
+          "form1099s": [
+            {
+              "document_id": "mvMZ59Z2a5",
+              "document_metadata": {
+                "name": "form_1099_misc.pdf",
+                "document_type": "US_TAX_1099_MISC",
+                "download_url": null,
+                "status": "PROCESSING_COMPLETE"
+              },
+              "form_1099_type": "FORM_1099_TYPE_MISC",
+              "recipient": {
+                "address": {
+                  "city": "SAN FRANCISCO",
+                  "country": "US",
+                  "postal_code": "94133",
+                  "region": "CA",
+                  "street": "2140 TAYLOR ST"
+                },
+                "name": "Josie Georgia Harrison",
+                "tin": "12-3456789",
+                "account_number": "45678",
+                "facta_filing_requirement": "CHECKED",
+                "second_tin_exists": "NOT CHECKED"
+              },
+              "payer": {
+                "address": {
+                  "city": "SAN FRANCISCO",
+                  "country": "US",
+                  "postal_code": "94111",
+                  "region": "CA",
+                  "street": "1098 HARRISON ST"
+                },
+                "name": "PLAID INC",
+                "tin": "12-3456789",
+                "telephone_number": "(123)456-7890"
+              },
+              "filer": {
+                "address": {
+                  "city": null,
+                  "country": null,
+                  "postal_code": null,
+                  "region": null,
+                  "street": null
+                },
+                "name": null,
+                "tin": null,
+                "type": null
+              },
+              "tax_year": "2022",
+              "rents": 1000,
+              "royalties": 1000,
+              "other_income": 1000,
+              "federal_income_tax_withheld": 1000,
+              "fishing_boat_proceeds": 1000,
+              "medical_and_healthcare_payments": 1000,
+              "nonemployee_compensation": 1000,
+              "crop_insurance_proceeds": 1000,
+              "excess_golden_parachute_payments": 1000,
+              "gross_proceeds_paid_to_an_attorney": 1000,
+              "section_409a_deferrals": 1000,
+              "section_409a_income": 1000,
+              "state_tax_withheld": 1000,
+              "payer_state_number": "CA 12345",
+              "state_income": 1000,
+              "gross_amount": 1000,
+              "primary_state_id": "CA 12345",
+              "primary_state_income_tax": 1000,
+              "april_amount": null,
+              "august_amount": null,
+              "card_not_present_transaction": null,
+              "december_amount": null,
+              "february_amount": null,
+              "january_amount": null,
+              "july_amount": null,
+              "june_amount": null,
+              "march_amount": null,
+              "may_amount": null,
+              "merchant_category_code": null,
+              "november_amount": null,
+              "number_of_payment_transactions": null,
+              "october_amount": null,
+              "payer_made_direct_sales_of_5000_or_more_of_consumer_products_to_buyer": null,
+              "payer_state_number_lower": null,
+              "primary_state": null,
+              "pse_name": null,
+              "pse_telephone_number": null,
+              "secondary_state": null,
+              "secondary_state_id": null,
+              "secondary_state_income_tax": null,
+              "september_amount": null,
+              "state_income_lower": null,
+              "state_tax_withheld_lower": null,
+              "substitute_payments_in_lieu_of_dividends_or_interest": null,
+              "transactions_reported": null
+            }
+          ],
+          "i20s": [
+            {
+              "student": {
+                "given_name": "Josie",
+                "surname_primary_name": "Harrison",
+                "passport_name": "Josie Georgia Harrison",
+                "preferred_name": "Josie",
+                "school_name": "Plaid University",
+                "program_start_date": "2022-08-22",
+                "program_end_date": "2024-05-15"
+              },
+              "personal_funds": 10000,
+              "on_campus_employment": 5000,
+              "funds_from_this_school": 15000,
+              "students_funding_total": 30000,
+              "funds_from_another_source": 0,
+              "estimated_average_costs_total": 28000,
+              "estimated_average_living_expenses": 12000,
+              "students_funding_period_months": 9,
+              "estimated_average_costs_period_months": 9
+            }
+          ]
+        }
+      ],
+      "status": {
+        "processing_status": "PROCESSING_COMPLETE"
+      },
+      "updated_at": "2022-08-02T21:14:54Z"
+    }
+  ],
+  "error": {
+    "error_type": "INVALID_REQUEST",
+    "error_code": "error_code",
+    "error_code_reason": "error_code_reason",
+    "error_message": "error_message",
+    "display_message": "display_message",
+    "request_id": "request_id",
+    "causes": [
+      {
+        "key": "value"
+      }
+    ],
+    "status": 1,
+    "documentation_url": "documentation_url",
+    "suggested_action": "suggested_action",
+    "required_account_subtypes": [
+      "required_account_subtypes"
+    ],
+    "provided_account_subtypes": [
+      "provided_account_subtypes"
+    ]
+  },
+  "request_id": "2pxQ59buGdsHRef"
+}

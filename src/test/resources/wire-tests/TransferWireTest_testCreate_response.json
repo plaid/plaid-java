@@ -1,0 +1,78 @@
+{
+  "transfer": {
+    "id": "460cbe92-2dcc-8eae-5ad6-b37d0ec90fd9",
+    "authorization_id": "c9f90aa1-2949-c799-e2b6-ea05c89bb586",
+    "ach_class": "ppd",
+    "account_id": "3gE5gnRzNyfXpBK5wEEKcymJ5albGVUqg77gr",
+    "funding_account_id": "8945fedc-e703-463d-86b1-dc0607b55460",
+    "ledger_id": "563db5f8-4c95-4e17-8c3e-cb988fb9cf1a",
+    "type": "credit",
+    "user": {
+      "legal_name": "Anne Charleston",
+      "phone_number": "510-555-0128",
+      "email_address": "acharleston@email.com",
+      "address": {
+        "street": "123 Main St.",
+        "city": "San Francisco",
+        "region": "CA",
+        "postal_code": "94053",
+        "country": "US"
+      }
+    },
+    "amount": "12.34",
+    "description": "payment",
+    "created": "2020-08-06T17:27:15Z",
+    "status": "pending",
+    "sweep_status": "unswept",
+    "network": "ach",
+    "wire_details": {
+      "message_to_beneficiary": "message_to_beneficiary",
+      "wire_return_fee": "wire_return_fee"
+    },
+    "cancellable": true,
+    "failure_reason": null,
+    "metadata": {
+      "key1": "value1",
+      "key2": "value2"
+    },
+    "origination_account_id": "",
+    "guarantee_decision": null,
+    "guarantee_decision_rationale": null,
+    "guarantee_details": {
+      "guaranteed_amount": "guaranteed_amount",
+      "schedule": [
+        {
+          "amount": "amount",
+          "observation_window_business_days": 1
+        }
+      ]
+    },
+    "iso_currency_code": "USD",
+    "standard_return_window": null,
+    "unauthorized_return_window": null,
+    "expected_settlement_date": "2023-08-04",
+    "expected_funds_available_date": "2023-01-15",
+    "originator_client_id": "569ed2f36b3a3a021713abc1",
+    "refunds": [
+      {
+        "id": "id",
+        "transfer_id": "transfer_id",
+        "amount": "amount",
+        "status": "pending",
+        "failure_reason": null,
+        "created": "2024-01-15T09:30:00Z"
+      }
+    ],
+    "recurring_transfer_id": null,
+    "expected_sweep_settlement_schedule": [
+      {
+        "sweep_settlement_date": "2023-01-15",
+        "swept_settled_amount": "swept_settled_amount"
+      }
+    ],
+    "credit_funds_source": "sweep",
+    "facilitator_fee": "facilitator_fee",
+    "network_trace_id": null
+  },
+  "request_id": "saKrIBuEB9qJZno"
+}

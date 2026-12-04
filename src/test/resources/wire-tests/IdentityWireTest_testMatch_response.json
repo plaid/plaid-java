@@ -1,0 +1,117 @@
+{
+  "accounts": [
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "balances": {
+        "available": null,
+        "current": null,
+        "limit": null,
+        "iso_currency_code": null,
+        "unofficial_currency_code": null
+      },
+      "mask": "0000",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Standard 0% Interest Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "legal_name": {
+        "score": 90,
+        "is_first_name_or_last_name_match": true,
+        "is_nickname_match": true,
+        "is_business_name_detected": false
+      },
+      "phone_number": {
+        "score": 100
+      },
+      "email_address": {
+        "score": 100
+      },
+      "address": {
+        "score": 100,
+        "is_postal_code_match": true
+      }
+    },
+    {
+      "account_id": "3gE5gnRzNyfXpBK5wEEKcymJ5albGVUqg77gr",
+      "balances": {
+        "available": null,
+        "current": null,
+        "limit": null,
+        "iso_currency_code": null,
+        "unofficial_currency_code": null
+      },
+      "mask": "1111",
+      "name": "Plaid Saving",
+      "official_name": "Plaid Silver Standard 0.1% Interest Saving",
+      "type": "depository",
+      "subtype": "savings",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0.1,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "legal_name": {
+        "score": 30,
+        "is_first_name_or_last_name_match": false,
+        "is_nickname_match": null,
+        "is_business_name_detected": null
+      },
+      "phone_number": {
+        "score": 100
+      },
+      "email_address": {
+        "score": null
+      },
+      "address": {
+        "score": 100,
+        "is_postal_code_match": true
+      }
+    }
+  ],
+  "item": {
+    "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+    "institution_id": "ins_56",
+    "institution_name": "Chase",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "balance",
+      "investments"
+    ],
+    "billed_products": [
+      "assets",
+      "auth",
+      "identity",
+      "liabilities",
+      "transactions"
+    ],
+    "products": [
+      "assets",
+      "auth",
+      "identity",
+      "liabilities",
+      "transactions"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "request_id": "3nARps6TOYtbACO"
+}

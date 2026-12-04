@@ -1,0 +1,53 @@
+{
+  "institutions": [
+    {
+      "institution_id": "ins_109513",
+      "name": "Theoretical Bank",
+      "products": [
+        "assets",
+        "auth",
+        "balance",
+        "cra_lend_score",
+        "cra_plaid_credit_score",
+        "identity",
+        "identity_match",
+        "income",
+        "pay_by_bank",
+        "processor_payments",
+        "recurring_transactions",
+        "transactions",
+        "transfer"
+      ],
+      "country_codes": [
+        "US"
+      ],
+      "url": "url",
+      "primary_color": "primary_color",
+      "logo": "logo",
+      "routing_numbers": [
+        "031101270",
+        "103100194",
+        "103112357"
+      ],
+      "dtc_numbers": [
+        "dtc_numbers"
+      ],
+      "oauth": true,
+      "connection_availability": "SUPPORTED",
+      "status": {
+        "item_logins": null
+      },
+      "payment_initiation_metadata": {
+        "supports_international_payments": true,
+        "supports_sepa_instant": true,
+        "supports_refund_details": true,
+        "supports_payment_consents": true,
+        "supports_commercial_payment_consents": true
+      },
+      "auth_metadata": {
+        "supported_methods": null
+      }
+    }
+  ],
+  "request_id": "QheuqaazREmq9xp"
+}

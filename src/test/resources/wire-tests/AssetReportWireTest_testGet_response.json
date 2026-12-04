@@ -1,0 +1,317 @@
+{
+  "report": {
+    "asset_report_id": "028e8404-a013-4a45-ac9e-002482f9cafc",
+    "client_report_id": "client_report_id_1221",
+    "date_generated": "2023-03-30T18:27:37Z",
+    "days_requested": 90,
+    "user": {
+      "client_user_id": "uid_40332",
+      "first_name": "Anna",
+      "middle_name": "B",
+      "last_name": "Charleston",
+      "ssn": "111-22-1234",
+      "phone_number": "1-415-867-5309",
+      "email": "abcharleston@example.com"
+    },
+    "items": [
+      {
+        "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+        "institution_name": "First Platypus Bank",
+        "institution_id": "ins_109508",
+        "date_last_updated": "2023-03-30T18:25:26Z",
+        "accounts": [
+          {
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "balances": {
+              "available": 43200,
+              "current": 43200,
+              "limit": null,
+              "margin_loan_amount": null,
+              "iso_currency_code": "USD",
+              "unofficial_currency_code": null
+            },
+            "mask": "4444",
+            "name": "Plaid Money Market",
+            "official_name": "Plaid Platinum Standard 1.85% Interest Money Market",
+            "type": "depository",
+            "subtype": "money market",
+            "days_available": 90,
+            "transactions": [
+              {
+                "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+                "amount": 5850,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "ACH Electronic CreditGUSTO PAY 123456",
+                "date": "2023-03-30",
+                "pending": false,
+                "transaction_id": "gGQgjoeyqBF89PND6K14Sow1wddZBmtLomJ78"
+              }
+            ],
+            "owners": [
+              {
+                "names": [
+                  "Alberta Bobbeth Charleson"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "+1 111-555-3333",
+                    "primary": false,
+                    "type": "home"
+                  },
+                  {
+                    "data": "+1 111-555-4444",
+                    "primary": false,
+                    "type": "work"
+                  },
+                  {
+                    "data": "+1 111-555-5555",
+                    "primary": false,
+                    "type": "mobile"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "accountholder0@example.com",
+                    "primary": true,
+                    "type": "primary"
+                  },
+                  {
+                    "data": "accountholder1@example.com",
+                    "primary": false,
+                    "type": "secondary"
+                  },
+                  {
+                    "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+                    "primary": false,
+                    "type": "other"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": "Malakoff",
+                      "region": "NY",
+                      "street": "2992 Cameron Road",
+                      "postal_code": "14236",
+                      "country": "US"
+                    },
+                    "primary": true
+                  },
+                  {
+                    "data": {
+                      "city": "San Matias",
+                      "region": "CA",
+                      "street": "2493 Leisure Lane",
+                      "postal_code": "93405-2255",
+                      "country": "US"
+                    },
+                    "primary": false
+                  }
+                ]
+              }
+            ],
+            "historical_balances": [
+              {
+                "date": "2023-03-29",
+                "current": 49050,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-28",
+                "current": 49050,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-27",
+                "current": 49050,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-26",
+                "current": 49050,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-25",
+                "current": 49050,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              }
+            ],
+            "ownership_type": null
+          },
+          {
+            "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+            "balances": {
+              "available": 100,
+              "current": 110,
+              "limit": null,
+              "margin_loan_amount": null,
+              "iso_currency_code": "USD",
+              "unofficial_currency_code": null
+            },
+            "mask": "0000",
+            "name": "Plaid Checking",
+            "official_name": "Plaid Gold Standard 0% Interest Checking",
+            "type": "depository",
+            "subtype": "checking",
+            "days_available": 90,
+            "transactions": [
+              {
+                "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                "amount": 89.4,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "SparkFun",
+                "date": "2023-03-27",
+                "pending": false,
+                "transaction_id": "4zBRq1Qem4uAPnoyKjJNTRQpQddM4ztlo1PLD"
+              },
+              {
+                "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                "amount": 12,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "McDonalds #3322",
+                "date": "2023-03-28",
+                "pending": false,
+                "transaction_id": "dkjL41PnbKsPral79jpxhMWdW55gkPfBkWpRL"
+              },
+              {
+                "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                "amount": 4.33,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "Starbucks",
+                "date": "2023-03-28",
+                "pending": false,
+                "transaction_id": "a84ZxQaWDAtDL3dRgmazT57K7jjN3WFkNWMDy"
+              },
+              {
+                "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                "amount": -500,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "United Airlines **** REFUND ****",
+                "date": "2023-03-29",
+                "pending": false,
+                "transaction_id": "xG9jbv3eMoFWepzB7wQLT3LoLggX5Duy1Gbe5"
+              }
+            ],
+            "owners": [
+              {
+                "names": [
+                  "Alberta Bobbeth Charleson"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "+1 111-555-3333",
+                    "primary": false,
+                    "type": "home"
+                  },
+                  {
+                    "data": "+1 111-555-4444",
+                    "primary": false,
+                    "type": "work"
+                  },
+                  {
+                    "data": "+1 111-555-5555",
+                    "primary": false,
+                    "type": "mobile"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "accountholder0@example.com",
+                    "primary": true,
+                    "type": "primary"
+                  },
+                  {
+                    "data": "accountholder1@example.com",
+                    "primary": false,
+                    "type": "secondary"
+                  },
+                  {
+                    "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+                    "primary": false,
+                    "type": "other"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": "Malakoff",
+                      "region": "NY",
+                      "street": "2992 Cameron Road",
+                      "postal_code": "14236",
+                      "country": "US"
+                    },
+                    "primary": true
+                  },
+                  {
+                    "data": {
+                      "city": "San Matias",
+                      "region": "CA",
+                      "street": "2493 Leisure Lane",
+                      "postal_code": "93405-2255",
+                      "country": "US"
+                    },
+                    "primary": false
+                  }
+                ]
+              }
+            ],
+            "historical_balances": [
+              {
+                "date": "2023-03-29",
+                "current": 110,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-28",
+                "current": -390,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-27",
+                "current": -373.67,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-26",
+                "current": -284.27,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              },
+              {
+                "date": "2023-03-25",
+                "current": -284.27,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null
+              }
+            ],
+            "ownership_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "OWNERS_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ],
+  "request_id": "GVzMdiDd8DDAQK4"
+}

@@ -1,0 +1,115 @@
+{
+  "bank_employment_reports": [
+    {
+      "bank_employment_report_id": "0a7eaed6-5da7-4846-baaf-ad787306575e",
+      "generated_time": "2023-01-23T22:47:53Z",
+      "days_requested": 120,
+      "items": [
+        {
+          "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+          "last_updated_time": "2023-01-23T22:47:53Z",
+          "institution_id": "ins_0",
+          "institution_name": "Plaid Bank",
+          "bank_employments": [
+            {
+              "bank_employment_id": "f17efbdd-caab-4278-8ece-963511cd3d51",
+              "account_id": "GeooLPBGDEunl54q7N3ZcyD5aLPLEai1nkzM9",
+              "employer": {
+                "name": "Plaid Inc."
+              },
+              "latest_deposit_date": "2023-01-15",
+              "earliest_deposit_date": "2022-01-15"
+            }
+          ],
+          "bank_employment_accounts": [
+            {
+              "account_id": "GeooLPBGDEunl54q7N3ZcyD5aLPLEai1nkzM9",
+              "mask": "8888",
+              "name": "Plaid Checking Account",
+              "official_name": "Plaid Checking Account",
+              "subtype": "checking",
+              "type": "depository",
+              "owners": [
+                {
+                  "names": [
+                    "Alberta Bobbeth Charleson"
+                  ],
+                  "phone_numbers": [
+                    {
+                      "data": "+1 111-555-3333",
+                      "primary": false,
+                      "type": "home"
+                    },
+                    {
+                      "data": "+1 111-555-4444",
+                      "primary": false,
+                      "type": "work"
+                    },
+                    {
+                      "data": "+1 111-555-5555",
+                      "primary": false,
+                      "type": "mobile"
+                    }
+                  ],
+                  "emails": [
+                    {
+                      "data": "accountholder0@example.com",
+                      "primary": true,
+                      "type": "primary"
+                    },
+                    {
+                      "data": "accountholder1@example.com",
+                      "primary": false,
+                      "type": "secondary"
+                    },
+                    {
+                      "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+                      "primary": false,
+                      "type": "other"
+                    }
+                  ],
+                  "addresses": [
+                    {
+                      "data": {
+                        "city": "Malakoff",
+                        "region": "NY",
+                        "street": "2992 Cameron Road",
+                        "postal_code": "14236",
+                        "country": "US"
+                      },
+                      "primary": true
+                    },
+                    {
+                      "data": {
+                        "city": "San Matias",
+                        "region": "CA",
+                        "street": "2493 Leisure Lane",
+                        "postal_code": "93405-2255",
+                        "country": "US"
+                      },
+                      "primary": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        {
+          "warning_type": "BANK_EMPLOYMENT_WARNING",
+          "warning_code": "IDENTITY_UNAVAILABLE",
+          "cause": {
+            "error_type": "INTERNAL_SERVER_ERROR",
+            "error_code": "error_code",
+            "error_message": "error_message",
+            "display_message": "display_message",
+            "item_id": "item_id"
+          }
+        }
+      ]
+    }
+  ],
+  "request_id": "LhQf0THi8SH1yJm"
+}
