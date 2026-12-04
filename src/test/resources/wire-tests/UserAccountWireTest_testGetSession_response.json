@@ -1,0 +1,69 @@
+{
+  "idv_session_status": "success",
+  "link_session_id": "00010203-0405-0607-0809-0a0b0c0d0e0f",
+  "identity": {
+    "name": {
+      "first_name": "Leslie",
+      "last_name": "Knope"
+    },
+    "address": {
+      "city": "Pawnee",
+      "region": "IN",
+      "street": "123 Main St.",
+      "street2": "",
+      "postal_code": "41006",
+      "country": "US"
+    },
+    "phone_number": "+14157452130",
+    "email": "leslie@knope.com",
+    "date_of_birth": "1975-01-18",
+    "ssn": "987654321",
+    "ssn_last_4": "4321"
+  },
+  "items": [
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "access_token": "access-sandbox-435beced-94e8-4df3-a181-1dde1cfa19f0"
+    }
+  ],
+  "identity_edit_history": {
+    "name": {
+      "edits_current": 0,
+      "edits_1d": 0,
+      "edits_30d": 1,
+      "edits_365d": 1,
+      "edits_all_time": 1
+    },
+    "address": {
+      "edits_current": 1,
+      "edits_1d": 1,
+      "edits_30d": 2,
+      "edits_365d": 2,
+      "edits_all_time": 2
+    },
+    "email": {
+      "edits_current": 0,
+      "edits_1d": 0,
+      "edits_30d": 0,
+      "edits_365d": 0,
+      "edits_all_time": 0
+    },
+    "date_of_birth": {
+      "edits_current": 0,
+      "edits_1d": 0,
+      "edits_30d": 0,
+      "edits_365d": 0,
+      "edits_all_time": 0
+    },
+    "official_document": {
+      "ssn": {
+        "edits_current": 0,
+        "edits_1d": 0,
+        "edits_30d": 0,
+        "edits_365d": 0,
+        "edits_all_time": 0
+      }
+    }
+  },
+  "request_id": "m8MDnv9okwxFNBV"
+}

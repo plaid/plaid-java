@@ -1,0 +1,78 @@
+{
+  "transactions": [
+    {
+      "transaction_id": "wallet-transaction-id-sandbox-feca8a7a-5591-4aef-9297-f3062bb735d3",
+      "wallet_id": "wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88",
+      "reference": "Payout 99744",
+      "type": "PAYOUT",
+      "scheme": "FASTER_PAYMENTS",
+      "amount": {
+        "iso_currency_code": "GBP",
+        "value": 123.12
+      },
+      "counterparty": {
+        "name": "John Smith",
+        "numbers": {
+          "bacs": {
+            "account": "31926819",
+            "sort_code": "601613"
+          }
+        }
+      },
+      "status": "EXECUTED",
+      "created_at": "2020-12-02T21:14:54Z",
+      "last_status_update": "2020-12-02T21:15:01Z",
+      "payee_verification_status": "FULL_MATCH",
+      "payment_id": "payment_id",
+      "failure_reason": "EXTERNAL_SYSTEM",
+      "error": {
+        "error_type": "INVALID_REQUEST",
+        "error_code": "error_code",
+        "error_message": "error_message",
+        "display_message": null
+      },
+      "related_transactions": [
+        {
+          "id": "wallet-transaction-id-sandbox-2ba30780-d549-4335-b1fe-c2a938aa39d2",
+          "type": "RETURN"
+        }
+      ]
+    },
+    {
+      "transaction_id": "wallet-transaction-id-sandbox-feca8a7a-5591-4aef-9297-f3062bb735d3",
+      "wallet_id": "wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88",
+      "reference": "Payout 99744",
+      "type": "PAYOUT",
+      "scheme": "FASTER_PAYMENTS",
+      "amount": {
+        "iso_currency_code": "EUR",
+        "value": 456.78
+      },
+      "counterparty": {
+        "name": "John Smith",
+        "numbers": {
+          "international": {
+            "iban": "GB33BUKB20201555555555"
+          }
+        }
+      },
+      "status": "EXECUTED",
+      "created_at": "2020-12-02T21:14:54Z",
+      "last_status_update": "2020-12-02T21:15:01Z",
+      "payee_verification_status": "FULL_MATCH",
+      "payment_id": "payment_id",
+      "failure_reason": "EXTERNAL_SYSTEM",
+      "error": {
+        "error_type": "INVALID_REQUEST",
+        "error_code": "error_code",
+        "error_message": "error_message",
+        "display_message": null
+      },
+      "related_transactions": [
+        {}
+      ]
+    }
+  ],
+  "next_cursor": "YWJjMTIzIT8kKiYoKSctPUB",
+  "request_id": "4zlKapIkTm8p5KM"
+}

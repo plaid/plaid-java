@@ -1,0 +1,1150 @@
+{
+  "report": {
+    "report_id": "f3bb434f-1c9b-4ef2-b76c-3d1fd08156ec",
+    "date_generated": "2024-07-16T01:52:42Z",
+    "days_requested": 365,
+    "client_report_id": "client_report_id",
+    "items": [
+      {
+        "institution_name": "Houndstooth Bank",
+        "institution_id": "ins_109512",
+        "date_last_updated": "2024-07-16T01:52:42Z",
+        "item_id": "NZzx4oRPkAHzyRekpG4PTZkDNkQW93tWnyGeA",
+        "accounts": [
+          {
+            "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+            "balances": {
+              "available": 5000,
+              "current": 5000,
+              "limit": null,
+              "iso_currency_code": "USD",
+              "unofficial_currency_code": null,
+              "average_balance": 4956.12,
+              "average_monthly_balances": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "average_balance": {
+                    "amount": 4956.12,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                }
+              ],
+              "most_recent_thirty_day_average_balance": 4956.125
+            },
+            "consumer_disputes": [
+              {
+                "consumer_dispute_id": "consumer_dispute_id",
+                "dispute_field_create_date": "2023-01-15",
+                "category": "TRANSACTION",
+                "statement": "statement"
+              }
+            ],
+            "mask": "1208",
+            "metadata": {
+              "start_date": "2024-01-01",
+              "end_date": "2024-07-16"
+            },
+            "name": "Checking",
+            "official_name": "Plaid checking",
+            "type": "depository",
+            "subtype": "checking",
+            "days_available": 365,
+            "transactions": [
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 37.07,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "AMZN Mktp US*11111111 Amzn.com/bill WA AM",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES"
+                },
+                "date": "2024-07-12",
+                "date_transacted": "2024-07-12",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Amazon",
+                "pending": false,
+                "transaction_id": "XA7ZLy8rXzt7D3j9B6LMIgv5VxyQkAhbKjzmp",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-12T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 51.61,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "DOMINO's XXXX 111-222-3333",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-12",
+                "date_transacted": "2024-07-12",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Domino's",
+                "pending": false,
+                "transaction_id": "VEPeMbWqRluPVZLQX4MDUkKRw41Ljzf9gyLBW",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-12T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 7.55,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "IKEA CHICAGO",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_FURNITURE_AND_HARDWARE"
+                },
+                "date": "2024-07-12",
+                "date_transacted": "2024-07-12",
+                "location": {
+                  "address": null,
+                  "city": "Chicago",
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "IKEA",
+                "pending": false,
+                "transaction_id": "6GQZARgvroCAE1eW5wpQT7w3oB6nvzi8DKMBa",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-12T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 12.87,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "NIKE REDLANDS CA",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_SPORTING_GOODS"
+                },
+                "date": "2024-07-12",
+                "date_transacted": "2024-07-12",
+                "location": {
+                  "address": null,
+                  "city": "Redlands",
+                  "region": "CA",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "CA",
+                  "zip": null
+                },
+                "merchant_name": "Nike",
+                "pending": false,
+                "transaction_id": "DkbmlP8BZxibzADqNplKTeL8aZJVQ1c3WR95z",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-12T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 44.21,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POKE BROS * POKE BRO IL",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-12",
+                "date_transacted": "2024-07-12",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "pending": false,
+                "transaction_id": "RpdN7W8GmRSdjZB9Jm7ATj4M86vdnktapkrgL",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-12T00:00:00Z",
+                "merchant_name": null
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 36.82,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "FAMILY DOLLAR",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_DISCOUNT_STORES"
+                },
+                "date": "2024-07-13",
+                "date_transacted": "2024-07-13",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Family Dollar",
+                "pending": false,
+                "transaction_id": "5AeQWvo5KLtAD9wNL68PTdAgPE7VNWf5Kye1G",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-13T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 13.27,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "INSTACART HTTPSINSTACAR CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-13",
+                "date_transacted": "2024-07-13",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Instacart",
+                "pending": false,
+                "transaction_id": "Jjlr3MEVg1HlKbdkZj39ij5a7eg9MqtB6MWDo",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-13T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 36.03,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POKE BROS * POKE BRO IL",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-13",
+                "date_transacted": "2024-07-13",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "pending": false,
+                "transaction_id": "kN9KV7yAZJUMPn93KDXqsG9MrpjlyLUL6Dgl8",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-13T00:00:00Z",
+                "merchant_name": null
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 54.74,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POS SMART AND FINAL 111 WHITTIER CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-13",
+                "date_transacted": "2024-07-13",
+                "location": {
+                  "address": null,
+                  "city": "Whittier",
+                  "region": "CA",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "CA",
+                  "zip": null
+                },
+                "merchant_name": "Smart & Final",
+                "pending": false,
+                "transaction_id": "lPvrweZAMqHDar43vwWKs547kLZVEzfpogGVJ",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-13T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 37.5,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "TAQUERIA EL GUERRERO PHOENIX AZ",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-13",
+                "date_transacted": "2024-07-13",
+                "location": {
+                  "address": "1627 N 24th St",
+                  "city": "Phoenix",
+                  "region": "AZ",
+                  "postal_code": "85008",
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "AZ",
+                  "zip": "85008"
+                },
+                "merchant_name": "Taqueria El Guerrerense",
+                "pending": false,
+                "transaction_id": "wka74WKqngiyJ3pj7dl5SbpLGQBZqyCPZRDbP",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-13T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 41.42,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "AMZN Mktp US*11111111 Amzn.com/bill WA AM",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Amazon",
+                "pending": false,
+                "transaction_id": "BBGnV4RkerHjn8WVavGyiJbQ95VNDaC4M56bJ",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": -1077.93,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "LYFT TRANSFER",
+                "credit_category": {
+                  "primary": "INCOME",
+                  "detailed": "INCOME_OTHER"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Lyft",
+                "pending": false,
+                "transaction_id": "3Ej78yKJlQu1Abw7xzo4U4JR6pmwzntZlbKDK",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 47.17,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POS SMART AND FINAL 111 WHITTIER CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": "Whittier",
+                  "region": "CA",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "CA",
+                  "zip": null
+                },
+                "merchant_name": "Smart & Final",
+                "pending": false,
+                "transaction_id": "rMzaBpJw8jSZRJQBabKdteQBwd5EaWc7J9qem",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 12.37,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POS SMART AND FINAL 111 WHITTIER CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": "Whittier",
+                  "region": "CA",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "CA",
+                  "zip": null
+                },
+                "merchant_name": "Smart & Final",
+                "pending": false,
+                "transaction_id": "zWPZjkmzynTyel89ZjExS59DV6WAaZflNBJ56",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 44.18,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "SAFEWAY #1111 PORTLAND OR            111111",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": "Portland",
+                  "region": "OR",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": "1111",
+                  "state": "OR",
+                  "zip": null
+                },
+                "merchant_name": "Safeway",
+                "pending": false,
+                "transaction_id": "K7qzx1nP8ptqgwaRMbxyI86XrqADMluRpkWx5",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 45.37,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "UBER EATS",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-14",
+                "date_transacted": "2024-07-14",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Uber Eats",
+                "pending": false,
+                "transaction_id": "qZrdzLRAgNHo5peMdD9xIzELl3a1NvcgrPAzL",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-14T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 15.22,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "AMZN Mktp US*11111111 Amzn.com/bill WA AM",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Amazon",
+                "pending": false,
+                "transaction_id": "NZzx4oRPkAHzyRekpG4PTZkWnBPqEyiy6pB1M",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 26.33,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "DOMINO's XXXX 111-222-3333",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Domino's",
+                "pending": false,
+                "transaction_id": "x84eNArKbESz8Woden6LT3nvyogeJXc64Pp35",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 39.8,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "FAMILY DOLLAR",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_DISCOUNT_STORES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Family Dollar",
+                "pending": false,
+                "transaction_id": "dzWnyxwZ4GHlZPGgrNyxiMG7qd5jDgCJEz5jL",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 45.06,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "INSTACART HTTPSINSTACAR CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Instacart",
+                "pending": false,
+                "transaction_id": "4W7eE9rZqMToDArbPeLNIREoKpdgBMcJbVNQD",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 34.91,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POS SMART AND FINAL 111 WHITTIER CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": "Whittier",
+                  "region": "CA",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": "CA",
+                  "zip": null
+                },
+                "merchant_name": "Smart & Final",
+                "pending": false,
+                "transaction_id": "j4yqDjb7QwS7woGzqrgDIEG1NaQVZwf6Wmz3D",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 49.78,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "SAFEWAY #1111 PORTLAND OR            111111",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": "Portland",
+                  "region": "OR",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": "1111",
+                  "state": "OR",
+                  "zip": null
+                },
+                "merchant_name": "Safeway",
+                "pending": false,
+                "transaction_id": "aqgWnze7xoHd6DQwLPnzT5dgPKjB1NfZ5JlBy",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 54.24,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "SAFEWAY #1111 PORTLAND OR            111111",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-15",
+                "date_transacted": "2024-07-15",
+                "location": {
+                  "address": null,
+                  "city": "Portland",
+                  "region": "OR",
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": "1111",
+                  "state": "OR",
+                  "zip": null
+                },
+                "merchant_name": "Safeway",
+                "pending": false,
+                "transaction_id": "P13aP8b7nmS3WQoxg1PMsdvMK679RNfo65B4G",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-15T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 41.79,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "AMZN Mktp US*11111111 Amzn.com/bill WA AM",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES"
+                },
+                "date": "2024-07-16",
+                "date_transacted": "2024-07-16",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Amazon",
+                "pending": false,
+                "transaction_id": "7nZMG6pXz8SADylMqzx7TraE4qjJm7udJyAGm",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-16T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 33.86,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "INSTACART HTTPSINSTACAR CA",
+                "credit_category": {
+                  "primary": "FOOD_RETAIL",
+                  "detailed": "FOOD_RETAIL_GROCERIES"
+                },
+                "date": "2024-07-16",
+                "date_transacted": "2024-07-16",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "Instacart",
+                "pending": false,
+                "transaction_id": "MQr3ap7PWEIrQG7bLdaNsxyBV7g1KqCL6pwoy",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-16T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 27.08,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "POKE BROS * POKE BRO IL",
+                "credit_category": {
+                  "primary": "DINING",
+                  "detailed": "DINING_DINING"
+                },
+                "date": "2024-07-16",
+                "date_transacted": "2024-07-16",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "pending": false,
+                "transaction_id": "eBAk9dvwNbHPZpr8W69dU3rekJz47Kcr9BRwl",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-16T00:00:00Z",
+                "merchant_name": null
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 25.94,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "THE HOME DEPOT",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_FURNITURE_AND_HARDWARE"
+                },
+                "date": "2024-07-16",
+                "date_transacted": "2024-07-16",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "merchant_name": "The Home Depot",
+                "pending": false,
+                "transaction_id": "QLx4jEJZb9SxRm7aWbjAio3LrgZ5vPswm64dE",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-16T00:00:00Z"
+              },
+              {
+                "account_id": "NZzx4oRPkAHzyRekpG4PTZkoGpNAR4uypaj1E",
+                "amount": 27.57,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "original_description": "The Press Club",
+                "credit_category": {
+                  "primary": "GENERAL_MERCHANDISE",
+                  "detailed": "GENERAL_MERCHANDISE_OTHER_GENERAL_MERCHANDISE"
+                },
+                "date": "2024-07-16",
+                "date_transacted": "2024-07-16",
+                "location": {
+                  "address": null,
+                  "city": null,
+                  "region": null,
+                  "postal_code": null,
+                  "country": null,
+                  "lat": null,
+                  "lon": null,
+                  "store_number": null,
+                  "state": null,
+                  "zip": null
+                },
+                "pending": false,
+                "transaction_id": "ZnQ1ovqBldSQ6GzRbroAHLdQP68BrKceqmAjX",
+                "account_owner": null,
+                "check_number": null,
+                "date_posted": "2024-07-16T00:00:00Z",
+                "merchant_name": null
+              }
+            ],
+            "owners": [
+              {
+                "names": [
+                  "Alberta Bobbeth Charleson"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "+1 111-555-3333",
+                    "primary": false,
+                    "type": "home"
+                  },
+                  {
+                    "data": "+1 111-555-4444",
+                    "primary": false,
+                    "type": "work"
+                  },
+                  {
+                    "data": "+1 111-555-5555",
+                    "primary": false,
+                    "type": "mobile"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "accountholder0@example.com",
+                    "primary": true,
+                    "type": "primary"
+                  },
+                  {
+                    "data": "accountholder1@example.com",
+                    "primary": false,
+                    "type": "secondary"
+                  },
+                  {
+                    "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+                    "primary": false,
+                    "type": "other"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": "Malakoff",
+                      "region": "NY",
+                      "street": "2992 Cameron Road",
+                      "postal_code": "14236",
+                      "country": "US"
+                    },
+                    "primary": true
+                  },
+                  {
+                    "data": {
+                      "city": "San Matias",
+                      "region": "CA",
+                      "street": "2493 Leisure Lane",
+                      "postal_code": "93405-2255",
+                      "country": "US"
+                    },
+                    "primary": false
+                  }
+                ]
+              }
+            ],
+            "holder_category": "personal",
+            "ownership_type": null,
+            "account_insights": {
+              "oldest_transaction_date": "2024-07-12",
+              "most_recent_transaction_date": "2024-07-16",
+              "days_available": 365,
+              "average_days_between_transactions": 0.15,
+              "longest_gaps_between_transactions": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "days": 1
+                },
+                {
+                  "start_date": "2024-08-01",
+                  "end_date": "2024-08-31",
+                  "days": 2
+                }
+              ],
+              "number_of_inflows": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "count": 1
+                }
+              ],
+              "average_inflow_amounts": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "total_amount": {
+                    "amount": 1077.93,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                },
+                {
+                  "start_date": "2024-08-01",
+                  "end_date": "2024-08-31",
+                  "total_amount": {
+                    "amount": 1076.93,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                }
+              ],
+              "number_of_outflows": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "count": 27
+                }
+              ],
+              "average_outflow_amounts": [
+                {
+                  "start_date": "2024-07-01",
+                  "end_date": "2024-07-31",
+                  "total_amount": {
+                    "amount": 34.95,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                },
+                {
+                  "start_date": "2024-08-01",
+                  "end_date": "2024-08-31",
+                  "total_amount": {
+                    "amount": 0,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                }
+              ],
+              "number_of_days_no_transactions": 0,
+              "average_inflow_amount": [
+                {
+                  "end_date": "2024-07-31",
+                  "start_date": "2024-07-01",
+                  "total_amount": {
+                    "amount": 1077.93,
+                    "iso_currency_code": "USD"
+                  }
+                }
+              ],
+              "average_outflow_amount": [
+                {
+                  "end_date": "2024-07-31",
+                  "start_date": "2024-07-01",
+                  "total_amount": {
+                    "amount": 34.95,
+                    "iso_currency_code": "USD"
+                  }
+                }
+              ],
+              "longest_gap_between_transactions": [
+                {
+                  "days": 1,
+                  "end_date": "2024-07-31",
+                  "start_date": "2024-07-01"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "attributes": {
+      "nsf_overdraft_transactions_count": 1,
+      "nsf_overdraft_transactions_count_30d": 1,
+      "nsf_overdraft_transactions_count_60d": 1,
+      "nsf_overdraft_transactions_count_90d": 1,
+      "total_inflow_amount": {
+        "amount": -2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_inflow_amount_30d": {
+        "amount": -1000,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_inflow_amount_60d": {
+        "amount": -2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_inflow_amount_90d": {
+        "amount": -2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_outflow_amount": {
+        "amount": 2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_outflow_amount_30d": {
+        "amount": 1000,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_outflow_amount_60d": {
+        "amount": 2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "total_outflow_amount_90d": {
+        "amount": 2500,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      }
+    }
+  },
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "IDENTITY_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ],
+  "request_id": "FibfL8t3s71KJnj"
+}

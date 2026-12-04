@@ -1,0 +1,79 @@
+{
+  "consent_grants": [
+    {
+      "id": "9585694d-3ae5-8863-1234-567890abcdef",
+      "status": "ACTIVE",
+      "createdTime": "2026-01-01T00:00:00Z",
+      "updatedTime": "2026-01-01T00:00:00Z",
+      "expirationTime": "2024-01-15T09:30:00Z",
+      "parties": [
+        {
+          "name": "My Example Client",
+          "type": "DATA_RECIPIENT",
+          "homeUri": "https://example.com",
+          "registry": "PRIVATE",
+          "registeredEntityName": "My Example Client LLC",
+          "registeredEntityId": "549300A0B1C2D3E4F5G6"
+        },
+        {
+          "name": "First Platypus Bank",
+          "type": "DATA_PROVIDER",
+          "homeUri": "https://www.platypus.com"
+        },
+        {
+          "name": "Plaid",
+          "type": "DATA_ACCESS_PLATFORM",
+          "homeUri": "https://plaid.com"
+        }
+      ],
+      "resources": [
+        {
+          "resourceType": "ACCOUNT",
+          "resourceId": "b14e1e714693bc00",
+          "dataClusters": [
+            "ACCOUNT_BASIC",
+            "ACCOUNT_DETAILED",
+            "STATEMENTS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1a2b3c4d-5e6f-7890-abcd-ef0123456789",
+      "status": "REVOKED",
+      "createdTime": "2026-01-03T00:00:00Z",
+      "updatedTime": "2026-01-04T00:00:00Z",
+      "expirationTime": "2024-01-15T09:30:00Z",
+      "parties": [
+        {
+          "name": "Another Example Client",
+          "type": "DATA_RECIPIENT",
+          "homeUri": "https://another-example.com",
+          "registry": "PRIVATE",
+          "registeredEntityName": "Another Example Client LLC",
+          "registeredEntityId": "549300Z9Y8X7W6V5U4T3"
+        },
+        {
+          "name": "First Platypus Bank",
+          "type": "DATA_PROVIDER",
+          "homeUri": "https://www.platypus.com"
+        },
+        {
+          "name": "Plaid",
+          "type": "DATA_ACCESS_PLATFORM",
+          "homeUri": "https://plaid.com"
+        }
+      ],
+      "resources": [
+        {
+          "resourceType": "ACCOUNT",
+          "resourceId": "c25f2f825704cd11",
+          "dataClusters": [
+            "ACCOUNT_BASIC",
+            "ACCOUNT_DETAILED"
+          ]
+        }
+      ]
+    }
+  ]
+}

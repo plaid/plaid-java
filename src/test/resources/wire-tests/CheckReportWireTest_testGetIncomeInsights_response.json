@@ -1,0 +1,319 @@
+{
+  "report": {
+    "report_id": "bbfc5174-5433-4648-8d93-9fec6a0c0966",
+    "generated_time": "2022-01-31T22:47:53Z",
+    "days_requested": 365,
+    "client_report_id": "client_report_id",
+    "items": [
+      {
+        "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+        "accounts": [
+          {
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "mask": "8888",
+            "metadata": {
+              "start_date": "2024-01-01",
+              "end_date": "2024-07-16"
+            },
+            "name": "Plaid Checking Account",
+            "official_name": "Plaid Checking Account",
+            "subtype": "checking",
+            "type": "depository",
+            "owners": [
+              {
+                "names": [
+                  "names"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "home"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "primary"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": null,
+                      "region": null,
+                      "street": null,
+                      "postal_code": null,
+                      "country": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "consumer_disputes": [
+              {
+                "consumer_dispute_id": "consumer_dispute_id",
+                "dispute_field_create_date": "2023-01-15",
+                "category": "TRANSACTION",
+                "statement": "statement"
+              }
+            ]
+          }
+        ],
+        "bank_income_accounts": [
+          {
+            "mask": null,
+            "metadata": {
+              "start_date": null,
+              "end_date": null
+            },
+            "name": "name",
+            "official_name": null,
+            "subtype": "checking",
+            "type": "depository",
+            "owners": [
+              {
+                "names": [
+                  "names"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "home"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "primary"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": null,
+                      "region": null,
+                      "street": null,
+                      "postal_code": null,
+                      "country": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "consumer_disputes": [
+              {
+                "consumer_dispute_id": "consumer_dispute_id",
+                "dispute_field_create_date": "2023-01-15",
+                "category": "TRANSACTION",
+                "statement": "statement"
+              }
+            ]
+          }
+        ],
+        "bank_income_sources": [
+          {
+            "forecasted_average_monthly_income_prediction_intervals": [
+              {}
+            ],
+            "income_provider": null
+          }
+        ],
+        "last_updated_time": "2022-01-31T22:47:53Z",
+        "institution_id": "ins_0",
+        "institution_name": "Plaid Bank"
+      }
+    ],
+    "user_summary": {
+      "income_metrics": [
+        {
+          "current": {
+            "monthly": {
+              "gross_income": 390,
+              "net_income": 300
+            },
+            "annual": {
+              "gross_income": 4680,
+              "net_income": 3600
+            }
+          },
+          "projected": {
+            "monthly": {
+              "gross_income": 300,
+              "net_income": 300
+            },
+            "annual": {
+              "gross_income": 3600,
+              "net_income": 3600
+            }
+          },
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        }
+      ]
+    },
+    "income_streams": [
+      {
+        "income_stream_id": "f17efbdd-caab-4278-8ece-963511cd3d51",
+        "start_date": "2021-11-15",
+        "end_date": "2022-01-15",
+        "description": "PLAID INC DIRECT DEP PPD",
+        "insights": {
+          "income_category": {
+            "primary": "EARNED_INCOME",
+            "secondary": "SALARY"
+          },
+          "pay_frequency": "MONTHLY",
+          "income_provider": {
+            "name": "Plaid Inc",
+            "is_normalized": true
+          },
+          "status": "ACTIVE",
+          "next_payment": {
+            "date": "2022-12-15"
+          }
+        },
+        "income_metrics": {
+          "current": {
+            "monthly": {
+              "gross_income": 390,
+              "net_income": 300
+            },
+            "annual": {
+              "gross_income": 4680,
+              "net_income": 3600
+            }
+          },
+          "projected": {
+            "monthly": {
+              "gross_income": 300,
+              "net_income": 300
+            },
+            "annual": {
+              "gross_income": 3600,
+              "net_income": 3600
+            }
+          },
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "transactions": [
+          {
+            "transaction_id": "aH5klwqG3B19OMT7D6F24Syv8pdnJXmtZoKQ5",
+            "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "amount": 100,
+            "date": "2021-11-15",
+            "original_description": "PLAID_INC_DIRECT_DEP_PPD 123A",
+            "iso_currency_code": "USD",
+            "unofficial_currency_code": null,
+            "outlier": {
+              "is_outlier": false
+            }
+          },
+          {
+            "transaction_id": "mN3rQ5iH8BC41T6UjKL9oD2vWJpZqXFomGwY1",
+            "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "amount": 100,
+            "date": "2021-12-15",
+            "original_description": "PLAID_INC_DIRECT_DEP_PPD 123B",
+            "iso_currency_code": "USD",
+            "unofficial_currency_code": null,
+            "outlier": {
+              "is_outlier": false
+            }
+          },
+          {
+            "transaction_id": "zK9lDoR8uBH51PNQ3W4T6Mjy2VFXpGtJwsL4",
+            "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "amount": 100,
+            "date": "2022-01-31",
+            "original_description": "PLAID_INC_DIRECT_DEP_PPD 123C",
+            "iso_currency_code": "USD",
+            "unofficial_currency_code": null,
+            "outlier": {
+              "is_outlier": false
+            }
+          }
+        ]
+      }
+    ],
+    "bank_income_summary": {
+      "total_amounts": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "start_date": "2023-01-15",
+      "end_date": "2023-01-15",
+      "income_sources_count": 1,
+      "income_categories_count": 1,
+      "income_transactions_count": 1,
+      "historical_average_monthly_gross_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "historical_average_monthly_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "forecasted_average_monthly_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "historical_annual_gross_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "historical_annual_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "forecasted_annual_income": [
+        {
+          "amount": 1.1,
+          "iso_currency_code": null,
+          "unofficial_currency_code": null
+        }
+      ],
+      "historical_summary": [
+        {}
+      ]
+    },
+    "warnings": [
+      {}
+    ]
+  },
+  "request_id": "LhQf0THi8SH1yJm",
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "IDENTITY_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ]
+}

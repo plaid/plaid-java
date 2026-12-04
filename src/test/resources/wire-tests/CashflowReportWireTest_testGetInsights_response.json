@@ -1,0 +1,205 @@
+{
+  "item": {
+    "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+    "institution_id": "ins_56",
+    "institution_name": "Chase",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "balance",
+      "identity",
+      "investments"
+    ],
+    "billed_products": [
+      "assets",
+      "auth",
+      "liabilities",
+      "transactions"
+    ],
+    "products": [
+      "assets",
+      "auth",
+      "liabilities",
+      "transactions"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "accounts": [
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "balances": {
+        "available": 110.94,
+        "current": 110.94,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "0000",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Standard 0% Interest Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "owners": [
+        {
+          "names": [
+            "Alberta Bobbeth Charleson"
+          ],
+          "phone_numbers": [
+            {
+              "data": "2025550123",
+              "primary": false,
+              "type": "home"
+            },
+            {
+              "data": "1112224444",
+              "primary": false,
+              "type": "work"
+            },
+            {
+              "data": "1112225555",
+              "primary": false,
+              "type": "mobile"
+            }
+          ],
+          "emails": [
+            {
+              "data": "accountholder0@example.com",
+              "primary": true,
+              "type": "primary"
+            },
+            {
+              "data": "accountholder1@example.com",
+              "primary": false,
+              "type": "secondary"
+            },
+            {
+              "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+              "primary": false,
+              "type": "other"
+            }
+          ],
+          "addresses": [
+            {
+              "data": {
+                "city": "Malakoff",
+                "region": "NY",
+                "street": "2992 Cameron Road",
+                "postal_code": "14236",
+                "country": "US"
+              },
+              "primary": true
+            },
+            {
+              "data": {
+                "city": "San Matias",
+                "region": "CA",
+                "street": "2493 Leisure Lane",
+                "postal_code": "93405-2255",
+                "country": "US"
+              },
+              "primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "account_insights": {
+    "historical_balances": [
+      {
+        "date": "2023-06-04",
+        "amount": 48050,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      {
+        "date": "2023-06-03",
+        "amount": 49050,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      {
+        "date": "2023-06-02",
+        "amount": 37050,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      {
+        "date": "2023-06-01",
+        "amount": 35050,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      }
+    ],
+    "monthly_summaries": [
+      {
+        "start_date": "2023-06-01",
+        "end_date": "2023-06-30",
+        "starting_balance": null,
+        "ending_balance": null,
+        "average_daily_ending_balance": {
+          "amount": 42300,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "average_daily_inflow_amount": {
+          "amount": 3050,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "average_daily_outflow_amount": {
+          "amount": 250,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "average_daily_net_cashflow_amount": {
+          "amount": 2800,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "average_daily_inflow_transaction_count": 6,
+        "average_daily_outflow_transaction_count": 2,
+        "total_revenue": {
+          "amount": 16200,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "total_loan_payment": {
+          "amount": 1000,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "total_variable_expense": {
+          "amount": 250,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "total_payroll": {
+          "amount": 200,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "nsf_transaction_count": 0,
+        "overdraft_transaction_count": 1,
+        "negative_ending_balance_day_count": 0
+      }
+    ]
+  },
+  "last_generated_time": "2023-06-04T10:34:50Z",
+  "request_id": "45QSn"
+}

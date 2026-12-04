@@ -1,0 +1,116 @@
+{
+  "accounts": [
+    {
+      "account_id": "ZXEbW7Rkr9iv1qj8abebU1KDMlkexgSgrLAod",
+      "balances": {
+        "available": null,
+        "current": null,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "0000",
+      "name": "Checking ...0000",
+      "official_name": null,
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "manually_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "owners": [
+        {
+          "names": [
+            "JANE DOE"
+          ],
+          "phone_numbers": [
+            {
+              "data": "data",
+              "primary": true,
+              "type": "home"
+            }
+          ],
+          "emails": [
+            {
+              "data": "data",
+              "primary": true,
+              "type": "primary"
+            }
+          ],
+          "addresses": [
+            {
+              "data": {
+                "city": "OAKLAND",
+                "region": "CA",
+                "street": "1234 GRAND AVE",
+                "postal_code": "94103",
+                "country": "US"
+              },
+              "primary": true
+            }
+          ],
+          "document_id": "9f838fef-b0a5-4ef4-bf73-8e5248d43ad7"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "9f838fef-b0a5-4ef4-bf73-8e5248d43ad7",
+          "metadata": {
+            "document_type": "BANK_STATEMENT",
+            "is_account_number_match": true,
+            "page_count": 1,
+            "last_updated": "2024-09-25T23:57:12Z",
+            "uploaded_at": "2024-09-25T23:57:12Z"
+          },
+          "risk_insights": {
+            "risk_summary": {
+              "risk_score": 100
+            },
+            "risk_signals": [
+              {
+                "type": "METADATA_DATES_OUTSIDE_WINDOW",
+                "has_fraud_risk": true,
+                "signal_description": "Creation date and modification date do not match",
+                "page_number": 0
+              },
+              {
+                "type": "SOFTWARE_BLACKLIST",
+                "has_fraud_risk": true,
+                "signal_description": "Adobe Acrobat",
+                "page_number": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "item": {
+    "item_id": "QwpzDByRv8uvdpwKEW3WU4PkGEApajtp3o4NN",
+    "institution_id": "institution_id",
+    "institution_name": "institution_name",
+    "webhook": "https://www.example.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "assets"
+    ],
+    "billed_products": [
+      "auth"
+    ],
+    "products": [
+      "auth"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "request_id": "b5jvmskusjwX5Gs"
+}

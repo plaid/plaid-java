@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "institution_id": "ins_109508",
+      "institution_name": "First Platypus Bank",
+      "webhook": "https://plaid.com/example/hook",
+      "auth_method": "INSTANT_AUTH",
+      "error": null,
+      "available_products": [
+        "balance",
+        "auth"
+      ],
+      "billed_products": [
+        "identity",
+        "transactions"
+      ],
+      "products": [
+        "identity",
+        "transactions"
+      ],
+      "consented_products": [
+        "assets"
+      ],
+      "consent_expiration_time": null,
+      "update_type": "background",
+      "paired_item_id": "paired_item_id"
+    },
+    {
+      "item_id": "DWVAAPWq4RHGlEaNyGKRTAnPLaEmo8Cvq7na6",
+      "institution_id": "ins_109508",
+      "institution_name": "First Platypus Bank",
+      "webhook": "https://plaid.com/example/hook",
+      "auth_method": "INSTANT_AUTH",
+      "error": null,
+      "available_products": [
+        "balance",
+        "identity",
+        "payment_initiation",
+        "transactions"
+      ],
+      "billed_products": [
+        "assets",
+        "auth"
+      ],
+      "products": [
+        "assets",
+        "auth"
+      ],
+      "consented_products": [
+        "assets"
+      ],
+      "consent_expiration_time": null,
+      "update_type": "background",
+      "paired_item_id": "paired_item_id"
+    }
+  ],
+  "request_id": "m8MDnv9okwxFNBV"
+}

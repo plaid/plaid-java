@@ -1,0 +1,99 @@
+{
+  "account": {
+    "account_id": "XMGPJy4q1gsQoKd5z9R3tK8kJ9EWL8SdkgKMq",
+    "balances": {
+      "available": 100,
+      "current": 110,
+      "limit": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "last_updated_datetime": "2024-01-15T09:30:00Z"
+    },
+    "mask": "0000",
+    "name": "Plaid Checking",
+    "official_name": "Plaid Gold Standard 0% Interest Checking",
+    "type": "depository",
+    "subtype": "checking",
+    "verification_status": "automatically_verified",
+    "verification_name": "verification_name",
+    "verification_insights": {
+      "name_match_score": 1,
+      "network_status": {
+        "has_numbers_match": true,
+        "is_numbers_match_verified": true
+      },
+      "previous_returns": {
+        "has_previous_administrative_return": true
+      },
+      "account_number_format": "valid"
+    },
+    "persistent_account_id": "persistent_account_id",
+    "apy": 0,
+    "holder_category": "business",
+    "paired_account_id": "paired_account_id",
+    "owners": [
+      {
+        "names": [
+          "Alberta Bobbeth Charleson"
+        ],
+        "phone_numbers": [
+          {
+            "data": "2025550123",
+            "primary": false,
+            "type": "home"
+          },
+          {
+            "data": "1112224444",
+            "primary": false,
+            "type": "work"
+          },
+          {
+            "data": "1112225555",
+            "primary": false,
+            "type": "mobile1"
+          }
+        ],
+        "emails": [
+          {
+            "data": "accountholder0@example.com",
+            "primary": true,
+            "type": "primary"
+          },
+          {
+            "data": "accountholder1@example.com",
+            "primary": false,
+            "type": "secondary"
+          },
+          {
+            "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+            "primary": false,
+            "type": "other"
+          }
+        ],
+        "addresses": [
+          {
+            "data": {
+              "city": "Malakoff",
+              "region": "NY",
+              "street": "2992 Cameron Road",
+              "postal_code": "14236",
+              "country": "US"
+            },
+            "primary": true
+          },
+          {
+            "data": {
+              "city": "San Matias",
+              "region": "CA",
+              "street": "2493 Leisure Lane",
+              "postal_code": "93405-2255",
+              "country": "US"
+            },
+            "primary": false
+          }
+        ]
+      }
+    ]
+  },
+  "request_id": "eOPkBl6t33veI2J"
+}

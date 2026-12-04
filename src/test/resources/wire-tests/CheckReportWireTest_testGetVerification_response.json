@@ -1,0 +1,330 @@
+{
+  "report": {
+    "report_id": "028e8404-a013-4a45-ac9e-002482f9cafc",
+    "gse_reference_id": "gse_reference_id",
+    "client_report_id": "client_report_id_1221",
+    "voa": {
+      "generated_time": "2023-03-30T18:27:37Z",
+      "days_requested": 90,
+      "items": [
+        {
+          "accounts": [
+            {
+              "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+              "balances": {
+                "available": 100,
+                "current": 110,
+                "iso_currency_code": "USD",
+                "unofficial_currency_code": null,
+                "historical_balances": [
+                  {
+                    "current": 110,
+                    "date": "2023-03-29",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  },
+                  {
+                    "current": 125.55,
+                    "date": "2023-03-28",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  },
+                  {
+                    "current": 80.13,
+                    "date": "2023-03-27",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  },
+                  {
+                    "current": 246.11,
+                    "date": "2023-03-26",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  },
+                  {
+                    "current": 182.71,
+                    "date": "2023-03-25",
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null
+                  }
+                ],
+                "average_balance_30_days": 200,
+                "average_balance_60_days": 150,
+                "nsf_overdraft_transactions_count": 0
+              },
+              "consumer_disputes": [
+                {
+                  "consumer_dispute_id": "consumer_dispute_id",
+                  "dispute_field_create_date": "2023-01-15",
+                  "category": "TRANSACTION",
+                  "statement": "statement"
+                }
+              ],
+              "mask": "0000",
+              "name": "Plaid Checking",
+              "official_name": "Plaid Gold Standard 0% Interest Checking",
+              "type": "depository",
+              "subtype": "checking",
+              "days_available": 90,
+              "transactions_insights": {
+                "all_transactions": [
+                  {
+                    "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                    "amount": 89.4,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null,
+                    "original_description": "SparkFun",
+                    "date": "2023-03-27",
+                    "pending": false,
+                    "transaction_id": "4zBRq1Qem4uAPnoyKjJNTRQpQddM4ztlo1PLD"
+                  },
+                  {
+                    "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                    "amount": 12,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null,
+                    "original_description": "McDonalds #3322",
+                    "date": "2023-03-28",
+                    "pending": false,
+                    "transaction_id": "dkjL41PnbKsPral79jpxhMWdW55gkPfBkWpRL"
+                  },
+                  {
+                    "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                    "amount": 4.33,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null,
+                    "original_description": "Starbucks",
+                    "date": "2023-03-28",
+                    "pending": false,
+                    "transaction_id": "a84ZxQaWDAtDL3dRgmazT57K7jjN3WFkNWMDy"
+                  },
+                  {
+                    "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                    "amount": -500,
+                    "iso_currency_code": "USD",
+                    "unofficial_currency_code": null,
+                    "original_description": "United Airlines **** REFUND ****",
+                    "date": "2023-03-29",
+                    "pending": false,
+                    "transaction_id": "xG9jbv3eMoFWepzB7wQLT3LoLggX5Duy1Gbe5"
+                  }
+                ],
+                "end_date": "2024-07-31",
+                "start_date": "2024-07-01"
+              },
+              "owners": [
+                {
+                  "names": [
+                    "Alberta Bobbeth Charleson"
+                  ],
+                  "phone_numbers": [
+                    {
+                      "data": "+1 111-555-3333",
+                      "primary": false,
+                      "type": "home"
+                    },
+                    {
+                      "data": "+1 111-555-4444",
+                      "primary": false,
+                      "type": "work"
+                    },
+                    {
+                      "data": "+1 111-555-5555",
+                      "primary": false,
+                      "type": "mobile"
+                    }
+                  ],
+                  "emails": [
+                    {
+                      "data": "accountholder0@example.com",
+                      "primary": true,
+                      "type": "primary"
+                    },
+                    {
+                      "data": "accountholder1@example.com",
+                      "primary": false,
+                      "type": "secondary"
+                    },
+                    {
+                      "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+                      "primary": false,
+                      "type": "other"
+                    }
+                  ],
+                  "addresses": [
+                    {
+                      "data": {
+                        "city": "Malakoff",
+                        "region": "NY",
+                        "street": "2992 Cameron Road",
+                        "postal_code": "14236",
+                        "country": "US"
+                      },
+                      "primary": true
+                    },
+                    {
+                      "data": {
+                        "city": "San Matias",
+                        "region": "CA",
+                        "street": "2493 Leisure Lane",
+                        "postal_code": "93405-2255",
+                        "country": "US"
+                      },
+                      "primary": false
+                    }
+                  ]
+                }
+              ],
+              "ownership_type": null
+            }
+          ],
+          "institution_name": "First Platypus Bank",
+          "institution_id": "ins_109508",
+          "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+          "last_update_time": "2023-03-30T18:25:26Z"
+        }
+      ],
+      "attributes": {
+        "total_inflow_amount": {
+          "amount": -345.12,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "total_outflow_amount": {
+          "amount": 235.12,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        }
+      }
+    },
+    "employment_refresh": {
+      "generated_time": "2023-03-30T18:27:37Z",
+      "days_requested": 60,
+      "items": [
+        {
+          "accounts": [
+            {
+              "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+              "name": "Plaid Money Market",
+              "official_name": "Plaid Platinum Standard 1.85% Interest Money Market",
+              "type": "depository",
+              "subtype": "money market",
+              "transactions": [
+                {
+                  "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+                  "original_description": "ACH Electronic CreditGUSTO PAY 123456",
+                  "date": "2023-03-30",
+                  "pending": false,
+                  "transaction_id": "gGQgjoeyqBF89PND6K14Sow1wddZBmtLomJ78"
+                }
+              ]
+            },
+            {
+              "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+              "name": "Plaid Checking",
+              "official_name": "Plaid Gold Standard 0% Interest Checking",
+              "type": "depository",
+              "subtype": "checking",
+              "transactions": [
+                {
+                  "account_id": "eG7pNLjknrFpWvP7Dkbdf3Pq6GVBPKTaQJK5v",
+                  "original_description": "United Airlines **** REFUND ****",
+                  "date": "2023-03-29",
+                  "pending": false,
+                  "transaction_id": "xG9jbv3eMoFWepzB7wQLT3LoLggX5Duy1Gbe5"
+                }
+              ]
+            }
+          ],
+          "institution_name": "First Platypus Bank",
+          "institution_id": "ins_109508",
+          "item_id": "AZMP7JrGXgtPd3AQMeg7hwMKgk5E8qU1V5ME7",
+          "last_update_time": "2023-03-30T18:25:26Z"
+        }
+      ]
+    },
+    "income": {
+      "generated_time": "2024-01-15T09:30:00Z",
+      "days_requested": 1,
+      "user_summary": {
+        "income_metrics": [
+          {
+            "current": null,
+            "iso_currency_code": null,
+            "unofficial_currency_code": null
+          }
+        ]
+      },
+      "income_streams": [
+        {
+          "income_stream_id": "income_stream_id",
+          "start_date": "2023-01-15",
+          "end_date": "2023-01-15",
+          "description": "description",
+          "insights": {
+            "income_category": {
+              "primary": "primary",
+              "secondary": "secondary"
+            },
+            "pay_frequency": "WEEKLY",
+            "income_provider": null,
+            "status": "ACTIVE",
+            "next_payment": null
+          },
+          "income_metrics": {
+            "current": null,
+            "iso_currency_code": null,
+            "unofficial_currency_code": null
+          },
+          "transactions": [
+            {
+              "transaction_id": "transaction_id",
+              "item_id": "item_id",
+              "account_id": "account_id",
+              "amount": 1.1,
+              "date": "2023-01-15",
+              "original_description": "original_description",
+              "iso_currency_code": null,
+              "unofficial_currency_code": null,
+              "outlier": {
+                "is_outlier": true
+              }
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "item_id": "item_id",
+          "accounts": [
+            {
+              "account_id": "account_id",
+              "mask": null,
+              "metadata": {
+                "start_date": null,
+                "end_date": null
+              },
+              "name": "name",
+              "official_name": null,
+              "subtype": null,
+              "type": "investment"
+            }
+          ],
+          "last_updated_time": "2024-01-15T09:30:00Z",
+          "institution_id": "institution_id",
+          "institution_name": "institution_name"
+        }
+      ]
+    }
+  },
+  "request_id": "LhQf0THi8SH1yJm",
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "IDENTITY_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ]
+}

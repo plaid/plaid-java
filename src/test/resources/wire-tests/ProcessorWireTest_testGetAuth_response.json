@@ -1,0 +1,63 @@
+{
+  "request_id": "1zlMf",
+  "numbers": {
+    "ach": {
+      "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+      "account": "9900009606",
+      "is_tokenized_account_number": false,
+      "routing": "011401533",
+      "wire_routing": "021000021",
+      "can_transfer_in": true,
+      "can_transfer_out": true
+    },
+    "eft": {
+      "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+      "account": "111122223333",
+      "institution": "021",
+      "branch": "01140"
+    },
+    "international": {
+      "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+      "iban": "GB29NWBK60161331926819",
+      "bic": "NWBKGB21"
+    },
+    "bacs": {
+      "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+      "account": "31926819",
+      "sort_code": "601613"
+    }
+  },
+  "account": {
+    "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+    "balances": {
+      "available": 100,
+      "current": 110,
+      "limit": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "last_updated_datetime": "2024-01-15T09:30:00Z"
+    },
+    "mask": "0000",
+    "name": "Plaid Checking",
+    "official_name": "Plaid Gold Checking",
+    "type": "depository",
+    "subtype": "checking",
+    "verification_status": "automatically_verified",
+    "verification_name": "verification_name",
+    "verification_insights": {
+      "name_match_score": 1,
+      "network_status": {
+        "has_numbers_match": true,
+        "is_numbers_match_verified": true
+      },
+      "previous_returns": {
+        "has_previous_administrative_return": true
+      },
+      "account_number_format": "valid"
+    },
+    "persistent_account_id": "persistent_account_id",
+    "apy": 0,
+    "holder_category": "business",
+    "paired_account_id": "paired_account_id"
+  }
+}

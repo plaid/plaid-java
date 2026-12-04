@@ -1,0 +1,106 @@
+{
+  "enriched_transactions": [
+    {
+      "id": "6135818adda16500147e7c1d",
+      "client_user_id": "client_user_id",
+      "client_account_id": "client_account_id",
+      "account_type": "account_type",
+      "account_subtype": "account_subtype",
+      "description": "PURCHASE WM SUPERCENTER #1700",
+      "amount": 72.1,
+      "direction": "OUTFLOW",
+      "iso_currency_code": "USD",
+      "enrichments": {
+        "counterparties": [
+          {
+            "name": "Walmart",
+            "entity_id": "O5W5j4dN9OR3E6ypQmjdkWZZRoXEzVMz2ByWM",
+            "type": "merchant",
+            "website": "walmart.com",
+            "logo_url": "https://plaid-merchant-logos.plaid.com/walmart_1100.png",
+            "confidence_level": "VERY_HIGH",
+            "phone_number": "+18009256278"
+          }
+        ],
+        "entity_id": "O5W5j4dN9OR3E6ypQmjdkWZZRoXEzVMz2ByWM",
+        "location": {
+          "address": "13425 Community Rd",
+          "city": "Poway",
+          "region": "CA",
+          "postal_code": "92064",
+          "country": "US",
+          "lat": 32.959068,
+          "lon": -117.037666,
+          "store_number": "1700"
+        },
+        "logo_url": "https://plaid-merchant-logos.plaid.com/walmart_1100.png",
+        "merchant_name": "Walmart",
+        "payment_channel": "in store",
+        "phone_number": "+18009256278",
+        "personal_finance_category": {
+          "primary": "GENERAL_MERCHANDISE",
+          "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+          "confidence_level": "VERY_HIGH"
+        },
+        "personal_finance_category_icon_url": "https://plaid-category-icons.plaid.com/PFC_GENERAL_MERCHANDISE.png",
+        "website": "walmart.com"
+      }
+    },
+    {
+      "id": "3958434bhde9384bcmeo3401",
+      "client_user_id": "client_user_id",
+      "client_account_id": "client_account_id",
+      "account_type": "account_type",
+      "account_subtype": "account_subtype",
+      "description": "DD DOORDASH BURGERKIN 855-123-4567 CA",
+      "amount": 28.34,
+      "direction": "OUTFLOW",
+      "iso_currency_code": "USD",
+      "enrichments": {
+        "counterparties": [
+          {
+            "name": "DoorDash",
+            "entity_id": "YNRJg5o2djJLv52nBA1Yn1KpL858egYVo4dpm",
+            "type": "marketplace",
+            "website": "doordash.com",
+            "logo_url": "https://plaid-counterparty-logos.plaid.com/doordash_1.png",
+            "confidence_level": "VERY_HIGH",
+            "phone_number": "+18001234567"
+          },
+          {
+            "name": "Burger King",
+            "entity_id": "mVrw538wamwdm22mK8jqpp7qd5br0eeV9o4a1",
+            "type": "merchant",
+            "website": "burgerking.com",
+            "logo_url": "https://plaid-merchant-logos.plaid.com/burger_king_155.png",
+            "confidence_level": "VERY_HIGH",
+            "phone_number": null
+          }
+        ],
+        "entity_id": "mVrw538wamwdm22mK8jqpp7qd5br0eeV9o4a1",
+        "location": {
+          "address": null,
+          "city": null,
+          "region": null,
+          "postal_code": null,
+          "country": null,
+          "lat": null,
+          "lon": null,
+          "store_number": null
+        },
+        "logo_url": "https://plaid-merchant-logos.plaid.com/burger_king_155.png",
+        "merchant_name": "Burger King",
+        "payment_channel": "online",
+        "phone_number": null,
+        "personal_finance_category": {
+          "primary": "FOOD_AND_DRINK",
+          "detailed": "FOOD_AND_DRINK_FAST_FOOD",
+          "confidence_level": "VERY_HIGH"
+        },
+        "personal_finance_category_icon_url": "https://plaid-category-icons.plaid.com/PFC_FOOD_AND_DRINK.png",
+        "website": "burgerking.com"
+      }
+    }
+  ],
+  "request_id": "Wvhy9PZHQLV8njG"
+}

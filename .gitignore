@@ -1,10 +1,24 @@
-/.settings
-/.classpath
-/.project
-/target
-.idea
-plaid-java.iml
+*.class
+.project
+.gradle
+?
+.classpath
+.checkstyle
+.settings
+.node
+build
+
+# IntelliJ
+*.iml
 *.ipr
 *.iws
-pom.xml.releaseBackup
-release.properties
+.idea/
+out/
+
+# Eclipse/IntelliJ APT
+generated_src/
+generated_testSrc/
+generated/
+
+bin
+build

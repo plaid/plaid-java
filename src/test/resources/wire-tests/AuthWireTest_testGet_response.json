@@ -1,0 +1,90 @@
+{
+  "accounts": [
+    {
+      "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+      "balances": {
+        "available": 100,
+        "current": 110,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "9606",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id"
+    }
+  ],
+  "numbers": {
+    "ach": [
+      {
+        "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+        "account": "9900009606",
+        "is_tokenized_account_number": false,
+        "routing": "011401533",
+        "wire_routing": "021000021"
+      }
+    ],
+    "eft": [
+      {
+        "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+        "account": "111122223333",
+        "institution": "021",
+        "branch": "01140"
+      }
+    ],
+    "international": [
+      {
+        "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+        "iban": "GB29NWBK60161331926819",
+        "bic": "NWBKGB21"
+      }
+    ],
+    "bacs": [
+      {
+        "account_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+        "account": "31926819",
+        "sort_code": "601613"
+      }
+    ]
+  },
+  "item": {
+    "item_id": "DWVAAPWq4RHGlEaNyGKRTAnPLaEmo8Cvq7na6",
+    "institution_id": "ins_117650",
+    "institution_name": "Royal Bank of Plaid",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "balance",
+      "identity",
+      "payment_initiation",
+      "transactions"
+    ],
+    "billed_products": [
+      "assets",
+      "auth"
+    ],
+    "products": [
+      "assets",
+      "auth"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "request_id": "m8MDnv9okwxFNBV"
+}
