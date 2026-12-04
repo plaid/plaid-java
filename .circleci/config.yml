@@ -28,15 +28,14 @@ jobs:
             fi
             # The previous SDK's tests use JUnit 4, which the Fern build's JUnit Platform runner
             # only discovers with the vintage engine.
-            cat > /tmp/vintage.gradle <<'EOF'
-            allprojects {
-              afterEvaluate {
-                if (project == rootProject) {
-                  dependencies { testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.8.2' }
-                }
-              }
-            }
-            EOF
+            printf '%s\n' \
+              'allprojects {' \
+              '  afterEvaluate {' \
+              '    if (project == rootProject) {' \
+              "      dependencies { testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.8.2' }" \
+              '    }' \
+              '  }' \
+              '}' > /tmp/vintage.gradle
             ./gradlew --no-daemon -I /tmp/vintage.gradle test --tests 'com.plaid.client.legacy.*'
       - store_test_results:
           path: build/test-results
