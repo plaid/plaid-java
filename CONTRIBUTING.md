@@ -8,17 +8,14 @@ Plaid employees should make any changes on the internal Plaid GitHub and not on 
 
 ## Setup
 
-If you find an issue, please investigate whether it is a type problem with [OpenAPI][3] or a problem with the [java](https://github.com/OpenAPITools/openapi-generator/blob/master/docs/generators/java.md) generator. Then open an issue and Plaid will investigate further.
+If you find an issue, please investigate whether it is a type problem with [OpenAPI][3] or a problem with the generated SDK. Then open an issue and Plaid will investigate further.
 
 ## Running Tests
 
-1. To build the docker image for the client tests, run `docker build -t plaid-java .`.
-2. Go to the [Plaid Dashboard](https://dashboard.plaid.com/) and copy and paste your `client_id` and sandbox `secret` into the following command.
-3. Run `docker run --rm -e PLAID_CLIENT_ID=$CLIENT_ID -e PLAID_SECRET=$SECRET plaid-java`.
+The SDK supports Java 8 and later; building it needs JDK 11 or later.
 
-If you wish to run a single test, edit the `Dockerfile` CMD and add a parmeter like so: `CMD ["mvn", "-Dit.test=IdentityGet*", "-Dmaven.javadoc.skip=true", "verify", "-e"]`
-
-Then rebuild the docker image using the command from step 1.
+- Compile both clients and run the offline tests with `./gradlew compileJava compileTestJava test`.
+- Run the previous SDK's Sandbox tests (`com.plaid.client.legacy`) by copying your `client_id` and Sandbox `secret` from the [Plaid Dashboard](https://dashboard.plaid.com/) into `PLAID_CLIENT_ID` and `PLAID_SECRET`. They use JUnit 4, so add `testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.8.2'` to `build.gradle` locally, then run `./gradlew test --tests 'com.plaid.client.legacy.*'`.
 
 [1]: https://github.com/plaid/plaid-java
 [2]: https://plaid.com

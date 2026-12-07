@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+      "bank_statements": [
+        {
+          "transactions": [
+            {
+              "amount": -1000,
+              "date": "2023-01-01",
+              "original_description": "PAYCHECK",
+              "account_id": "c6778d3f-e44c-4348-874e-71507c1ac12d"
+            }
+          ],
+          "document_metadata": {
+            "name": "statement_01.pdf",
+            "document_type": "BANK_STATEMENT",
+            "download_url": null,
+            "status": "PROCESSING_COMPLETE",
+            "page_count": 2
+          },
+          "document_id": "2jkflanbd",
+          "bank_accounts": [
+            {
+              "name": "CHASE CHECKING",
+              "bank_name": "CHASE",
+              "account_type": "CHECKING",
+              "account_number": "000009752",
+              "owner": {
+                "name": "JANE DOE",
+                "address": {
+                  "city": "SAN FRANCISCO",
+                  "country": "US",
+                  "postal_code": "94133",
+                  "region": "CA",
+                  "street": "2140 TAYLOR ST"
+                }
+              },
+              "periods": [
+                {
+                  "start_date": "2023-01-01",
+                  "end_date": "2023-02-01",
+                  "starting_balance": 2500,
+                  "ending_balance": 3500
+                }
+              ],
+              "account_id": "c6778d3f-e44c-4348-874e-71507c1ac12d"
+            }
+          ]
+        }
+      ],
+      "status": {
+        "processing_status": "PROCESSING_COMPLETE"
+      },
+      "updated_at": "2023-02-01T21:14:54Z"
+    }
+  ],
+  "request_id": "LhQf0THi8SH1yJm"
+}

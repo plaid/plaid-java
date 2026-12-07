@@ -1,0 +1,73 @@
+{
+  "watchlist_screening_hits": [
+    {
+      "id": "scrhit_52xR9LKo77r1Np",
+      "review_status": "pending_review",
+      "first_active": "2020-07-24T03:26:02Z",
+      "inactive_since": "2020-07-24T03:26:02Z",
+      "historical_since": "2020-07-24T03:26:02Z",
+      "list_code": "US_SDN",
+      "plaid_uid": "uid_3NggckTimGSJHS",
+      "source_uid": "26192ABC",
+      "sub_programs": [
+        "SDGT"
+      ],
+      "analysis": {
+        "dates_of_birth": "match",
+        "documents": "match",
+        "locations": "match",
+        "names": "match",
+        "search_terms_version": 1
+      },
+      "data": {
+        "dates_of_birth": [
+          {
+            "analysis": {
+              "summary": "match"
+            },
+            "data": {
+              "beginning": "1990-05-29",
+              "ending": "1990-05-29"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "analysis": {
+              "summary": "match"
+            },
+            "data": {
+              "type": "passport",
+              "number": "C31195855"
+            }
+          }
+        ],
+        "locations": [
+          {
+            "analysis": {
+              "summary": "match"
+            },
+            "data": {
+              "full": "Florida, US",
+              "country": "US"
+            }
+          }
+        ],
+        "names": [
+          {
+            "analysis": {
+              "summary": "match"
+            },
+            "data": {
+              "full": "Aleksey Potemkin",
+              "is_primary": false,
+              "weak_alias_determination": "none"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "next_cursor": "eyJkaXJlY3Rpb24iOiJuZXh0Iiwib2Zmc2V0IjoiMTU5NDM",
+  "request_id": "saKrIBuEB9qJZng"
+}

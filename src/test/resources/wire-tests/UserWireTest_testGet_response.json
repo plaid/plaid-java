@@ -1,0 +1,51 @@
+{
+  "request_id": "m8MDnv9okwxFNBV",
+  "user_id": "usr_8c6ZbDAYjacUXF",
+  "client_user_id": "uid_12345",
+  "created_at": "2019-02-15T15:51:39Z",
+  "updated_at": "2019-02-15T15:52:39Z",
+  "identity": {
+    "name": {
+      "given_name": "Alice",
+      "family_name": "Johnson"
+    },
+    "date_of_birth": "1988-07-22",
+    "emails": [
+      {
+        "data": "alice.johnson@example.com",
+        "primary": true
+      },
+      {
+        "data": "alice.j@workmail.com",
+        "primary": false
+      }
+    ],
+    "phone_numbers": [
+      {
+        "data": "+15551234567",
+        "primary": true
+      },
+      {
+        "data": "+15559876543",
+        "primary": false
+      }
+    ],
+    "addresses": [
+      {
+        "street_1": "123 Main St",
+        "street_2": "Apt 4B",
+        "city": "Anytown",
+        "region": "CA",
+        "country": "US",
+        "postal_code": "90210",
+        "primary": true
+      }
+    ],
+    "id_numbers": [
+      {
+        "value": "1234",
+        "type": "us_ssn_last_4"
+      }
+    ]
+  }
+}

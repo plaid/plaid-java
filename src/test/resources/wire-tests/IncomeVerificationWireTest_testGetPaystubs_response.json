@@ -1,0 +1,137 @@
+{
+  "document_metadata": [
+    {
+      "name": "paystub.pdf",
+      "status": "DOCUMENT_STATUS_PROCESSING_COMPLETE",
+      "doc_id": "2jkflanbd",
+      "doc_type": "DOCUMENT_TYPE_PAYSTUB"
+    }
+  ],
+  "paystubs": [
+    {
+      "deductions": {
+        "breakdown": [
+          {
+            "current_amount": 123.45,
+            "description": "taxes",
+            "iso_currency_code": "USD",
+            "ytd_amount": 246.9,
+            "unofficial_currency_code": null
+          }
+        ],
+        "total": {
+          "current_amount": 123.45,
+          "iso_currency_code": "USD",
+          "ytd_amount": 246.9,
+          "unofficial_currency_code": null
+        }
+      },
+      "doc_id": "2jkflanbd",
+      "earnings": {
+        "breakdown": [
+          {
+            "canonical_description": "REGULAR PAY",
+            "current_amount": 200.22,
+            "description": "salary earned",
+            "hours": 80,
+            "iso_currency_code": "USD",
+            "ytd_amount": 400.44,
+            "rate": null,
+            "unofficial_currency_code": null
+          },
+          {
+            "canonical_description": "BONUS",
+            "current_amount": 100,
+            "description": "bonus earned",
+            "iso_currency_code": "USD",
+            "ytd_amount": 100,
+            "hours": null,
+            "rate": null,
+            "unofficial_currency_code": null
+          }
+        ],
+        "total": {
+          "current_amount": 300.22,
+          "hours": 160,
+          "iso_currency_code": "USD",
+          "ytd_amount": 500.44,
+          "unofficial_currency_code": null
+        }
+      },
+      "employee": {
+        "address": {
+          "city": "SAN FRANCISCO",
+          "country": "US",
+          "postal_code": "94133",
+          "region": "CA",
+          "street": "2140 TAYLOR ST"
+        },
+        "name": "ANNA CHARLESTON",
+        "marital_status": "single",
+        "taxpayer_id": {
+          "id_type": "SSN",
+          "id_mask": "3333"
+        }
+      },
+      "employer": {
+        "address": {
+          "city": "SAN FRANCISCO",
+          "country": "US",
+          "postal_code": "94111",
+          "region": "CA",
+          "street": "1098 HARRISON ST"
+        },
+        "name": "PLAID INC"
+      },
+      "net_pay": {
+        "current_amount": 123.34,
+        "description": "TOTAL NET PAY",
+        "iso_currency_code": "USD",
+        "ytd_amount": 253.54,
+        "unofficial_currency_code": null
+      },
+      "pay_period_details": {
+        "check_amount": 1490.21,
+        "distribution_breakdown": [
+          {
+            "account_name": "Big time checking",
+            "bank_name": "bank of plaid",
+            "current_amount": 176.77,
+            "iso_currency_code": "USD",
+            "mask": "1223",
+            "type": "checking",
+            "unofficial_currency_code": null
+          }
+        ],
+        "end_date": "2020-12-15",
+        "gross_earnings": 4500,
+        "pay_date": "2020-12-15",
+        "pay_frequency": "PAY_FREQUENCY_BIWEEKLY",
+        "start_date": "2020-12-01"
+      }
+    }
+  ],
+  "error": {
+    "error_type": "INVALID_REQUEST",
+    "error_code": "error_code",
+    "error_code_reason": "error_code_reason",
+    "error_message": "error_message",
+    "display_message": "display_message",
+    "request_id": "request_id",
+    "causes": [
+      {
+        "key": "value"
+      }
+    ],
+    "status": 1,
+    "documentation_url": "documentation_url",
+    "suggested_action": "suggested_action",
+    "required_account_subtypes": [
+      "required_account_subtypes"
+    ],
+    "provided_account_subtypes": [
+      "provided_account_subtypes"
+    ]
+  },
+  "request_id": "2pxQ59buGdsHRef"
+}

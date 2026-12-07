@@ -1,0 +1,151 @@
+{
+  "user_data_overview": {
+    "transaction_count": 21,
+    "oldest_transaction_date": "2023-01-01",
+    "newest_transaction_date": "2023-01-31",
+    "days_available": 31,
+    "total_outflows": 1245.11,
+    "total_inflows": 2300.12
+  },
+  "counterparty_insights": {
+    "financial_institution_insights": [
+      {
+        "name": "Chase",
+        "entity_id": "o2Ry34bq605MvmEed3yjqjkYWwqRQYpnkjd0O",
+        "website": "chase.com",
+        "detected_accounts": [
+          {
+            "account_type": "depository",
+            "account_subtype": null,
+            "transaction_count": 1,
+            "oldest_transaction_date": "2022-01-24",
+            "newest_transaction_date": "2023-01-05",
+            "newest_transaction_amount": 500,
+            "total_outflows": 503,
+            "total_inflows": 0
+          }
+        ]
+      }
+    ],
+    "merchant_insights": [
+      {
+        "name": "Costco",
+        "entity_id": "pBowAoZJMM9DKR37jvNmzM4yWBBXyMzV2rM3A",
+        "website": "costco.com",
+        "transaction_count": 2,
+        "personal_finance_category_primary": "GENERAL_MERCHANDISE",
+        "personal_finance_category_detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "total_outflows": 953.46,
+        "total_inflows": 24.99
+      },
+      {
+        "name": "PG&E",
+        "entity_id": "6gEJJBrw8daLroaYgBAkpa65v9jVby69vejY0",
+        "website": "pge.com",
+        "transaction_count": 1,
+        "personal_finance_category_primary": "RENT_AND_UTILITIES",
+        "personal_finance_category_detailed": "RENT_AND_UTILITIES_GAS_AND_ELECTRICITY",
+        "total_outflows": 123.01,
+        "total_inflows": 0
+      }
+    ]
+  },
+  "category_insights": {
+    "primary_category_insights": [
+      {
+        "name": "GENERAL_MERCHANDISE",
+        "transaction_count": 7,
+        "total_outflows": 1025.23,
+        "total_inflows": 24.99,
+        "top_counterparties": [
+          "Costco"
+        ]
+      },
+      {
+        "name": "RENT_AND_UTILITIES",
+        "transaction_count": 1,
+        "total_outflows": 123.01,
+        "total_inflows": 0,
+        "top_counterparties": [
+          "PG&E"
+        ]
+      }
+    ],
+    "detailed_category_insights": [
+      {
+        "name": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "transaction_count": 3,
+        "total_outflows": 997.11,
+        "total_inflows": 24.99,
+        "top_counterparties": [
+          "Costco"
+        ]
+      }
+    ]
+  },
+  "recurring_transactions": {
+    "inflow_streams": [
+      {
+        "stream_id": "yhnUVSIfe7SfeU0bcz8PDQr5ZUxUXebUvbKC0",
+        "description": "Payroll * Plaid",
+        "merchant_name": "Plaid",
+        "oldest_transaction_date": "2020-02-04",
+        "newest_transaction_date": "2023-08-02",
+        "average_days_apart": 7,
+        "frequency": "WEEKLY",
+        "transaction_count": 5,
+        "transaction_ids": [
+          "nkeaNrDGrhdo6c4qZWDA8ekuIPuJ4Avg5nKfw",
+          "EfC5ekksdy30KuNzad2tQupW8WIPwvjXGbGHL",
+          "ozfvj3FFgp6frbXKJGitsDzck5eWQH7zOJBYd",
+          "QvdDE8AqVWo3bkBZ7WvCd7LskxVix8Q74iMoK",
+          "uQozFPfMzibBouS9h9tz4CsyvFll17jKLdPAF"
+        ],
+        "average_amount": {
+          "amount": 1000.91,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "is_active": true,
+        "status": "MATURE",
+        "personal_finance_category_primary": "INCOME",
+        "personal_finance_category_detailed": "INCOME_WAGES",
+        "last_amount": {
+          "amount": 1000,
+          "iso_currency_code": "USD"
+        }
+      }
+    ],
+    "outflow_streams": [
+      {
+        "stream_id": "no86Eox18VHMvaOVL7gPUM9ap3aR1LsAVZ5nd",
+        "description": "ConEd Bill Payment",
+        "merchant_name": "ConEd",
+        "oldest_transaction_date": "2022-02-04",
+        "newest_transaction_date": "2022-05-02",
+        "average_days_apart": 29,
+        "frequency": "MONTHLY",
+        "transaction_count": 4,
+        "transaction_ids": [
+          "yhnUVvtcGGcCKU0bcz8PDQr5ZUxUXebUvbKC0",
+          "HPDnUVgI5Pa0YQSl0rxwYRwVXeLyJXTWDAvpR",
+          "jEPoSfF8xzMClE9Ohj1he91QnvYoSdwg7IT8L",
+          "CmdQTNgems8BT1B7ibkoUXVPyAeehT3Tmzk0l"
+        ],
+        "average_amount": {
+          "amount": 85,
+          "iso_currency_code": "USD",
+          "unofficial_currency_code": null
+        },
+        "is_active": true,
+        "status": "MATURE",
+        "personal_finance_category_primary": "RENT_AND_UTILITIES",
+        "personal_finance_category_detailed": "RENT_AND_UTILITIES_GAS_AND_ELECTRICITY",
+        "last_amount": {
+          "amount": 100,
+          "iso_currency_code": "USD"
+        }
+      }
+    ]
+  }
+}

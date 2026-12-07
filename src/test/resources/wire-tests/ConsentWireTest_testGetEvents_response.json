@@ -1,0 +1,105 @@
+{
+  "request_id": "m8MDnv9okwxFNBV",
+  "consent_events": [
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "created_at": "2019-02-15T15:51:39Z",
+      "event_type": "CONSENT_GRANTED",
+      "event_code": "USER_AGREEMENT",
+      "institution_id": "ins_123456",
+      "institution_name": "Platypus bank",
+      "initiator": "END_USER",
+      "consented_use_cases": [
+        "consented_use_cases"
+      ],
+      "consented_data_scopes": [
+        "consented_data_scopes"
+      ],
+      "consented_accounts": [
+        {}
+      ]
+    },
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "created_at": "2019-02-15T15:52:39Z",
+      "event_type": "CONSENT_GRANTED",
+      "event_code": "USE_CASES",
+      "institution_id": "ins_123456",
+      "institution_name": "Platypus bank",
+      "initiator": "END_USER",
+      "consented_use_cases": [
+        "Send and receive money",
+        "Track and manage your finances"
+      ],
+      "consented_data_scopes": [
+        "consented_data_scopes"
+      ],
+      "consented_accounts": [
+        {}
+      ]
+    },
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "created_at": "2019-02-15T15:52:39Z",
+      "event_type": "CONSENT_GRANTED",
+      "event_code": "DATA_SCOPES",
+      "institution_id": "ins_123456",
+      "institution_name": "Platypus bank",
+      "initiator": "END_USER",
+      "consented_use_cases": [
+        "consented_use_cases"
+      ],
+      "consented_data_scopes": [
+        "account and balance info",
+        "contact details",
+        "account and routing number"
+      ],
+      "consented_accounts": [
+        {}
+      ]
+    },
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "created_at": "2019-02-15T15:53:39Z",
+      "event_type": "CONSENT_GRANTED",
+      "event_code": "ACCOUNT_SCOPES",
+      "institution_id": "ins_123456",
+      "institution_name": "Platypus bank",
+      "initiator": "END_USER",
+      "consented_use_cases": [
+        "consented_use_cases"
+      ],
+      "consented_data_scopes": [
+        "consented_data_scopes"
+      ],
+      "consented_accounts": [
+        {
+          "account_id": "blgvvBlXw3cq5GMPwqB6s6q4dLKB9WcVqGDGo",
+          "mask": "0000",
+          "name": "Plaid Checking",
+          "official_name": "Plaid Gold Standard 0% Interest Checking",
+          "type": "depository",
+          "subtype": "checking"
+        }
+      ]
+    },
+    {
+      "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+      "created_at": "2020-02-20T15:53:39Z",
+      "event_type": "CONSENT_REVOKED",
+      "event_code": "REVOCATION",
+      "institution_id": "ins_123456",
+      "institution_name": "Platypus bank",
+      "initiator": "END_USER",
+      "consented_use_cases": [
+        "consented_use_cases"
+      ],
+      "consented_data_scopes": [
+        "consented_data_scopes"
+      ],
+      "consented_accounts": [
+        {}
+      ]
+    }
+  ]
+}

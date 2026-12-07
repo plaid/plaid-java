@@ -1,0 +1,133 @@
+{
+  "report": {
+    "report_id": "vzeNDwK7KQIm4yEog683uElbp9GRLEFXGK98D",
+    "generated_time": "2022-01-31T22:47:53Z",
+    "client_report_id": "client_report_id_1221",
+    "fico": {
+      "lender_application_id": "lender_application_id",
+      "ultrafico_score_results": [
+        {}
+      ]
+    },
+    "prism": {
+      "insights": {
+        "version": 3,
+        "result": {
+          "l6m_cumbal_acc": 1
+        }
+      },
+      "cash_score": {
+        "version": 3,
+        "model_version": "3",
+        "score": 900,
+        "reason_codes": [
+          "CS03038"
+        ],
+        "metadata": {
+          "max_age": 20,
+          "min_age": 1,
+          "min_age_credit": 0,
+          "min_age_debit": 1,
+          "max_age_debit": 20,
+          "max_age_credit": 0,
+          "num_trxn_credit": 0,
+          "num_trxn_debit": 40,
+          "l1m_credit_value_cnt": 0,
+          "l1m_debit_value_cnt": 40
+        }
+      },
+      "extend": {
+        "model_version": "model_version",
+        "score": null
+      },
+      "first_detect": {
+        "version": 3,
+        "model_version": "3",
+        "score": 900,
+        "reason_codes": [
+          "CS03038"
+        ],
+        "metadata": {
+          "max_age": 20,
+          "min_age": 1,
+          "min_age_credit": 0,
+          "min_age_debit": 1,
+          "max_age_debit": 20,
+          "max_age_credit": 0,
+          "num_trxn_credit": 0,
+          "num_trxn_debit": 40,
+          "l1m_credit_value_cnt": 0,
+          "l1m_debit_value_cnt": 40
+        }
+      },
+      "detect": {
+        "model_version": "model_version",
+        "score": null
+      },
+      "status": "SUCCESS"
+    },
+    "items": [
+      {
+        "institution_id": "ins_109508",
+        "institution_name": "Plaid Bank",
+        "item_id": "Ed6bjNrDLJfGvZWwnkQlfxwoNz54B5C97ejBr",
+        "accounts": [
+          {
+            "account_id": "1qKRXQjk8xUWDJojNwPXTj8gEmR48piqRNye8",
+            "mask": "8888",
+            "metadata": {
+              "start_date": "2022-01-01",
+              "end_date": "2022-01-31"
+            },
+            "name": "Plaid Checking Account",
+            "official_name": "Plaid Checking Account",
+            "subtype": "checking",
+            "type": "depository",
+            "owners": [
+              {
+                "names": [
+                  "names"
+                ],
+                "phone_numbers": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "home"
+                  }
+                ],
+                "emails": [
+                  {
+                    "data": "data",
+                    "primary": true,
+                    "type": "primary"
+                  }
+                ],
+                "addresses": [
+                  {
+                    "data": {
+                      "city": null,
+                      "region": null,
+                      "street": null,
+                      "postal_code": null,
+                      "country": null
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "request_id": "LhQf0THi8SH1yJm",
+  "warnings": [
+    {
+      "warning_type": "warning_type",
+      "warning_code": "IDENTITY_UNAVAILABLE",
+      "cause": {
+        "item_id": "item_id"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "inflow_streams": [
+    {
+      "account_id": "lPNjeW1nR6CDn5okmGQ6hEpMo4lLNoSrzqDje",
+      "stream_id": "no86Eox18VHMvaOVL7gPUM9ap3aR1LsAVZ5nc",
+      "category": null,
+      "category_id": null,
+      "description": "Platypus Payroll",
+      "merchant_name": null,
+      "first_date": "2022-02-28",
+      "last_date": "2022-04-30",
+      "predicted_next_date": "2022-05-15",
+      "frequency": "SEMI_MONTHLY",
+      "transaction_ids": [
+        "nkeaNrDGrhdo6c4qZWDA8ekuIPuJ4Avg5nKfw",
+        "EfC5ekksdy30KuNzad2tQupW8WIPwvjXGbGHL",
+        "ozfvj3FFgp6frbXKJGitsDzck5eWQH7zOJBYd",
+        "QvdDE8AqVWo3bkBZ7WvCd7LskxVix8Q74iMoK",
+        "uQozFPfMzibBouS9h9tz4CsyvFll17jKLdPAF"
+      ],
+      "average_amount": {
+        "amount": -800
+      },
+      "last_amount": {
+        "amount": -1000
+      },
+      "is_active": true,
+      "status": "MATURE",
+      "personal_finance_category": {
+        "primary": "INCOME",
+        "detailed": "INCOME_WAGES",
+        "confidence_level": "UNKNOWN"
+      },
+      "is_user_modified": false
+    }
+  ],
+  "outflow_streams": [
+    {
+      "account_id": "lPNjeW1nR6CDn5okmGQ6hEpMo4lLNoSrzqDff",
+      "stream_id": "no86Eox18VHMvaOVL7gPUM9ap3aR1LsAVZ5nd",
+      "category": null,
+      "category_id": null,
+      "description": "ConEd Bill Payment",
+      "merchant_name": "ConEd",
+      "first_date": "2022-02-04",
+      "last_date": "2022-05-02",
+      "predicted_next_date": "2022-06-02",
+      "frequency": "MONTHLY",
+      "transaction_ids": [
+        "yhnUVvtcGGcCKU0bcz8PDQr5ZUxUXebUvbKC0",
+        "HPDnUVgI5Pa0YQSl0rxwYRwVXeLyJXTWDAvpR",
+        "jEPoSfF8xzMClE9Ohj1he91QnvYoSdwg7IT8L",
+        "CmdQTNgems8BT1B7ibkoUXVPyAeehT3Tmzk0l"
+      ],
+      "average_amount": {
+        "amount": 85
+      },
+      "last_amount": {
+        "amount": 100
+      },
+      "is_active": true,
+      "status": "MATURE",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_GAS_AND_ELECTRICITY",
+        "confidence_level": "UNKNOWN"
+      },
+      "is_user_modified": false
+    },
+    {
+      "account_id": "lPNjeW1nR6CDn5okmGQ6hEpMo4lLNoSrzqDff",
+      "stream_id": "SrBNJZDuUMweodmPmSOeOImwsWt53ZXfJQAfC",
+      "category": null,
+      "category_id": null,
+      "description": "Costco Annual Membership",
+      "merchant_name": "Costco",
+      "first_date": "2022-01-23",
+      "last_date": "2023-01-22",
+      "predicted_next_date": "2024-01-22",
+      "frequency": "ANNUALLY",
+      "transaction_ids": [
+        "yqEBJ72cS4jFwcpxJcDuQr94oAQ1R1lMC33D4",
+        "Kz5Hm3cZCgpn4tMEKUGAGD6kAcxMBsEZDSwJJ"
+      ],
+      "average_amount": {
+        "amount": 120
+      },
+      "last_amount": {
+        "amount": 120
+      },
+      "is_active": true,
+      "status": "MATURE",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "UNKNOWN"
+      },
+      "is_user_modified": false
+    }
+  ],
+  "updated_datetime": "2022-05-01T00:00:00Z",
+  "personal_finance_category_version": "v1",
+  "request_id": "tbFyCEqkU775ZGG"
+}

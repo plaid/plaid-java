@@ -1,0 +1,211 @@
+{
+  "accounts": [
+    {
+      "account_id": "BxBXxLj1m4HMXBm9WZZmCWVbPjX16EHwv99vp",
+      "balances": {
+        "available": 100,
+        "current": 110,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "0000",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Standard 0% Interest Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "owners": [
+        {
+          "names": [
+            "Alberta Bobbeth Charleson"
+          ],
+          "phone_numbers": [
+            {
+              "data": "2025550123",
+              "primary": false,
+              "type": "home"
+            },
+            {
+              "data": "1112224444",
+              "primary": false,
+              "type": "work"
+            },
+            {
+              "data": "1112225555",
+              "primary": false,
+              "type": "mobile"
+            }
+          ],
+          "emails": [
+            {
+              "data": "accountholder0@example.com",
+              "primary": true,
+              "type": "primary"
+            },
+            {
+              "data": "accountholder1@example.com",
+              "primary": false,
+              "type": "secondary"
+            },
+            {
+              "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+              "primary": false,
+              "type": "other"
+            }
+          ],
+          "addresses": [
+            {
+              "data": {
+                "city": "Malakoff",
+                "region": "NY",
+                "street": "2992 Cameron Road",
+                "postal_code": "14236",
+                "country": "US"
+              },
+              "primary": true
+            },
+            {
+              "data": {
+                "city": "San Matias",
+                "region": "CA",
+                "street": "2493 Leisure Lane",
+                "postal_code": "93405-2255",
+                "country": "US"
+              },
+              "primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "account_id": "3gE5gnRzNyfXpBK5wEEKcymJ5albGVUqg77gr",
+      "balances": {
+        "available": 200,
+        "current": 210,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null
+      },
+      "mask": "1111",
+      "name": "Plaid Saving",
+      "official_name": "Plaid Silver Standard 0.1% Interest Saving",
+      "type": "depository",
+      "subtype": "savings",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0.1,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id",
+      "owners": [
+        {
+          "names": [
+            "Alberta Bobbeth Charleson"
+          ],
+          "phone_numbers": [
+            {
+              "data": "2025550123",
+              "primary": false,
+              "type": "home"
+            },
+            {
+              "data": "1112224444",
+              "primary": false,
+              "type": "work"
+            },
+            {
+              "data": "1112225555",
+              "primary": false,
+              "type": "mobile"
+            }
+          ],
+          "emails": [
+            {
+              "data": "accountholder0@example.com",
+              "primary": true,
+              "type": "primary"
+            },
+            {
+              "data": "accountholder1@example.com",
+              "primary": false,
+              "type": "secondary"
+            },
+            {
+              "data": "extraordinarily.long.email.username.123456@reallylonghostname.com",
+              "primary": false,
+              "type": "other"
+            }
+          ],
+          "addresses": [
+            {
+              "data": {
+                "city": "Malakoff",
+                "region": "NY",
+                "street": "2992 Cameron Road",
+                "postal_code": "14236",
+                "country": "US"
+              },
+              "primary": true
+            },
+            {
+              "data": {
+                "city": "San Matias",
+                "region": "CA",
+                "street": "2493 Leisure Lane",
+                "postal_code": "93405-2255",
+                "country": "US"
+              },
+              "primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "item": {
+    "item_id": "eVBnVMp7zdTJLkRNr33Rs6zr7KNJqBFL9DrE6",
+    "institution_id": "ins_56",
+    "institution_name": "Chase",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "balance",
+      "investments"
+    ],
+    "billed_products": [
+      "assets",
+      "auth",
+      "identity",
+      "liabilities",
+      "transactions"
+    ],
+    "products": [
+      "assets",
+      "auth",
+      "identity",
+      "liabilities",
+      "transactions"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "request_id": "3nARps6TOYtbACO"
+}

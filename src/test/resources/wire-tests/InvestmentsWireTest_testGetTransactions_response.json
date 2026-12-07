@@ -1,0 +1,241 @@
+{
+  "item": {
+    "item_id": "8Mqq5rqQ7Pcxq9MGDv3JULZ6yzZDLMCwoxGDq",
+    "institution_id": "ins_12",
+    "institution_name": "institution_name",
+    "webhook": "https://www.genericwebhookurl.com/webhook",
+    "auth_method": "INSTANT_AUTH",
+    "error": null,
+    "available_products": [
+      "assets",
+      "balance",
+      "identity",
+      "transactions"
+    ],
+    "billed_products": [
+      "auth",
+      "investments"
+    ],
+    "products": [
+      "auth",
+      "investments"
+    ],
+    "consented_products": [
+      "assets"
+    ],
+    "consent_expiration_time": null,
+    "update_type": "background",
+    "paired_item_id": "paired_item_id"
+  },
+  "accounts": [
+    {
+      "account_id": "5e66Dl6jNatx3nXPGwZ7UkJed4z6KBcZA4Rbe",
+      "balances": {
+        "available": 100,
+        "current": 110,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null,
+        "margin_loan_amount": null
+      },
+      "mask": "0000",
+      "name": "Plaid Checking",
+      "official_name": "Plaid Gold Standard 0% Interest Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "apy": 0,
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id"
+    },
+    {
+      "account_id": "KqZZMoZmBWHJlz7yKaZjHZb78VNpaxfVa7e5z",
+      "balances": {
+        "available": null,
+        "current": 320.76,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null,
+        "margin_loan_amount": null
+      },
+      "mask": "5555",
+      "name": "Plaid IRA",
+      "official_name": null,
+      "type": "investment",
+      "subtype": "ira",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id"
+    },
+    {
+      "account_id": "rz99ex9ZQotvnjXdgQLEsR81e3ArPgulVWjGj",
+      "balances": {
+        "available": null,
+        "current": 23631.9805,
+        "limit": null,
+        "iso_currency_code": "USD",
+        "unofficial_currency_code": null,
+        "margin_loan_amount": null
+      },
+      "mask": "6666",
+      "name": "Plaid 401k",
+      "official_name": null,
+      "type": "investment",
+      "subtype": "401k",
+      "verification_status": "automatically_verified",
+      "verification_name": "verification_name",
+      "verification_insights": {
+        "account_number_format": "valid"
+      },
+      "persistent_account_id": "persistent_account_id",
+      "holder_category": "business",
+      "paired_account_id": "paired_account_id"
+    }
+  ],
+  "securities": [
+    {
+      "security_id": "JDdP7XPMklt5vwPmDN45t3KAoWAPmjtpaW7DP",
+      "isin": "US5771308344",
+      "cusip": "577130834",
+      "sedol": null,
+      "institution_security_id": null,
+      "institution_id": null,
+      "proxy_security_id": null,
+      "name": "Matthews Pacific Tiger Fund Insti Class",
+      "ticker_symbol": "MIPTX",
+      "is_cash_equivalent": false,
+      "type": "mutual fund",
+      "subtype": "mutual fund",
+      "close_price": 27,
+      "close_price_as_of": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "market_identifier_code": "XNAS",
+      "sector": "Miscellaneous",
+      "industry": "Investment Trusts or Mutual Funds",
+      "cfi_code": "CIOGES",
+      "figi": null,
+      "option_contract": null,
+      "fixed_income": null,
+      "update_datetime": null
+    },
+    {
+      "security_id": "NDVQrXQoqzt5v3bAe8qRt4A7mK7wvZCLEBBJk",
+      "isin": "US2586201038",
+      "cusip": "258620103",
+      "sedol": null,
+      "institution_security_id": null,
+      "institution_id": null,
+      "proxy_security_id": null,
+      "name": "DoubleLine Total Return Bond Fund",
+      "ticker_symbol": "DBLTX",
+      "is_cash_equivalent": false,
+      "type": "mutual fund",
+      "subtype": "mutual fund",
+      "close_price": 10.42,
+      "close_price_as_of": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "market_identifier_code": "XNAS",
+      "sector": null,
+      "industry": null,
+      "cfi_code": "CIOIBS",
+      "figi": null,
+      "option_contract": null,
+      "fixed_income": null,
+      "update_datetime": null
+    },
+    {
+      "security_id": "eW4jmnjd6AtjxXVrjmj6SX1dNEdZp3Cy8RnRQ",
+      "isin": "US84470P1093",
+      "cusip": "84470P109",
+      "sedol": null,
+      "institution_security_id": null,
+      "institution_id": null,
+      "proxy_security_id": null,
+      "name": "Southside Bancshares Inc.",
+      "ticker_symbol": "SBSI",
+      "is_cash_equivalent": false,
+      "type": "equity",
+      "subtype": "common stock",
+      "close_price": 34.73,
+      "close_price_as_of": null,
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "market_identifier_code": "XNAS",
+      "sector": "Finance",
+      "industry": "Regional Banks",
+      "cfi_code": "ESVUFR",
+      "figi": null,
+      "option_contract": null,
+      "fixed_income": null,
+      "update_datetime": null
+    }
+  ],
+  "investment_transactions": [
+    {
+      "investment_transaction_id": "oq99Pz97joHQem4BNjXECev1E4B6L6sRzwANW",
+      "account_id": "rz99ex9ZQotvnjXdgQLEsR81e3ArPgulVWjGj",
+      "security_id": "eW4jmnjd6AtjxXVrjmj6SX1dNEdZp3Cy8RnRQ",
+      "date": "2020-05-29",
+      "name": "INCOME DIV DIVIDEND RECEIVED",
+      "quantity": 0,
+      "amount": -8.72,
+      "price": 0,
+      "fees": 0,
+      "type": "cash",
+      "subtype": "dividend",
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "cancel_transaction_id": null,
+      "transaction_datetime": null
+    },
+    {
+      "investment_transaction_id": "pK99jB9e7mtwjA435GpVuMvmWQKVbVFLWme57",
+      "account_id": "rz99ex9ZQotvnjXdgQLEsR81e3ArPgulVWjGj",
+      "security_id": "JDdP7XPMklt5vwPmDN45t3KAoWAPmjtpaW7DP",
+      "date": "2020-05-28",
+      "transaction_datetime": "2020-05-28T15:10:09Z",
+      "name": "SELL Matthews Pacific Tiger Fund Insti Class",
+      "quantity": -47.74104242992852,
+      "amount": -1289.01,
+      "price": 27.53,
+      "fees": 7.99,
+      "type": "sell",
+      "subtype": "sell",
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "cancel_transaction_id": null
+    },
+    {
+      "investment_transaction_id": "LKoo1ko93wtreBwM7yQnuQ3P5DNKbKSPRzBNv",
+      "account_id": "rz99ex9ZQotvnjXdgQLEsR81e3ArPgulVWjGj",
+      "security_id": "NDVQrXQoqzt5v3bAe8qRt4A7mK7wvZCLEBBJk",
+      "date": "2020-05-27",
+      "transaction_datetime": "2020-05-27T17:23:22Z",
+      "name": "BUY DoubleLine Total Return Bond Fund",
+      "quantity": 0.7388014749727547,
+      "amount": 7.7,
+      "price": 10.42,
+      "fees": 7.99,
+      "type": "buy",
+      "subtype": "buy",
+      "iso_currency_code": "USD",
+      "unofficial_currency_code": null,
+      "cancel_transaction_id": null
+    }
+  ],
+  "total_investment_transactions": 3,
+  "request_id": "iv4q3ZlytOOthkv",
+  "is_investments_fallback_item": true
+}

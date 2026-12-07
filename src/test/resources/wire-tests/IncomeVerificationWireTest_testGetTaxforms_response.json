@@ -1,0 +1,100 @@
+{
+  "request_id": "73W7sz8nIP8Mgck",
+  "document_metadata": [
+    {
+      "name": "my_w2.pdf",
+      "status": "DOCUMENT_STATUS_PROCESSING_COMPLETE",
+      "doc_id": "q5Ypbbr03p",
+      "doc_type": "DOCUMENT_TYPE_US_TAX_W2"
+    }
+  ],
+  "taxforms": [
+    {
+      "doc_id": "doc_id",
+      "document_type": "W2",
+      "w2": {
+        "employer": {
+          "address": {
+            "city": "New York",
+            "country": "US",
+            "postal_code": "10010",
+            "region": "NY",
+            "street": "456 Main St"
+          },
+          "name": "Acme Inc"
+        },
+        "employee": {
+          "address": {
+            "city": "San Francisco",
+            "country": "US",
+            "postal_code": "94103",
+            "region": "CA",
+            "street": "1234 Grand St"
+          },
+          "name": "Josie Georgia Harrison",
+          "marital_status": "single",
+          "taxpayer_id": {
+            "id_type": "SSN",
+            "id_mask": "1234"
+          }
+        },
+        "tax_year": "2020",
+        "employer_id_number": "12-1234567",
+        "wages_tips_other_comp": "1000",
+        "federal_income_tax_withheld": "1000",
+        "social_security_wages": "1000",
+        "social_security_tax_withheld": "1000",
+        "medicare_wages_and_tips": "1000",
+        "medicare_tax_withheld": "1000",
+        "social_security_tips": "1000",
+        "allocated_tips": "1000",
+        "box_9": "box9",
+        "dependent_care_benefits": "1000",
+        "nonqualified_plans": "1000",
+        "box_12": [
+          {
+            "code": "AA",
+            "amount": "200"
+          }
+        ],
+        "statutory_employee": "CHECKED",
+        "retirement_plan": "CHECKED",
+        "third_party_sick_pay": "CHECKED",
+        "other": "other",
+        "state_and_local_wages": [
+          {
+            "state": "UT",
+            "employer_state_id_number": "11111111111AAA",
+            "state_wages_tips": "200",
+            "state_income_tax": "200",
+            "local_wages_tips": "200",
+            "local_income_tax": "200",
+            "locality_name": "local"
+          }
+        ]
+      }
+    }
+  ],
+  "error": {
+    "error_type": "INVALID_REQUEST",
+    "error_code": "error_code",
+    "error_code_reason": "error_code_reason",
+    "error_message": "error_message",
+    "display_message": "display_message",
+    "request_id": "request_id",
+    "causes": [
+      {
+        "key": "value"
+      }
+    ],
+    "status": 1,
+    "documentation_url": "documentation_url",
+    "suggested_action": "suggested_action",
+    "required_account_subtypes": [
+      "required_account_subtypes"
+    ],
+    "provided_account_subtypes": [
+      "provided_account_subtypes"
+    ]
+  }
+}

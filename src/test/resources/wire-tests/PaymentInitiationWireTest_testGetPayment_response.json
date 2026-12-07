@@ -1,0 +1,59 @@
+{
+  "payment_id": "payment-id-sandbox-feca8a7a-5591-4aef-9297-f3062bb735d3",
+  "amount": {
+    "currency": "GBP",
+    "value": 100
+  },
+  "status": "PAYMENT_STATUS_INITIATED",
+  "recipient_id": "recipient-id-sandbox-9b6b4679-914b-445b-9450-efbdb80296f6",
+  "reference": "Account Funding 99744",
+  "adjusted_reference": "adjusted_reference",
+  "last_status_update": "2019-11-06T21:10:52Z",
+  "schedule": {
+    "adjusted_start_date": "2023-01-15",
+    "end_date": "2023-01-15",
+    "interval": "WEEKLY",
+    "interval_execution_day": 1,
+    "start_date": "2023-01-15"
+  },
+  "refund_details": {
+    "name": "name",
+    "iban": "iban",
+    "bacs": {}
+  },
+  "bacs": {},
+  "iban": null,
+  "refund_ids": [
+    "refund_ids"
+  ],
+  "wallet_id": "wallet_id",
+  "scheme": "LOCAL_DEFAULT",
+  "adjusted_scheme": "LOCAL_DEFAULT",
+  "consent_id": "consent_id",
+  "transaction_id": "transaction_id",
+  "end_to_end_id": "sptch8cde8390bfd363888",
+  "error": {
+    "error_type": "INVALID_REQUEST",
+    "error_code": "error_code",
+    "error_code_reason": "error_code_reason",
+    "error_message": "error_message",
+    "display_message": "display_message",
+    "request_id": "request_id",
+    "causes": [
+      {
+        "key": "value"
+      }
+    ],
+    "status": 1,
+    "documentation_url": "documentation_url",
+    "suggested_action": "suggested_action",
+    "required_account_subtypes": [
+      "required_account_subtypes"
+    ],
+    "provided_account_subtypes": [
+      "provided_account_subtypes"
+    ]
+  },
+  "institution_id": null,
+  "request_id": "aEAQmewMzlVa1k6"
+}
