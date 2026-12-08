@@ -309,10 +309,8 @@ jobs:
         run: |
           if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             publishing_type=AUTOMATIC
-            done_state=PUBLISHED
           else
             publishing_type=USER_MANAGED
-            done_state=VALIDATED
           fi
           auth="Authorization: Bearer $(printf '%s:%s' "$CENTRAL_TOKEN_USERNAME" "$CENTRAL_TOKEN_PASSWORD" | base64 -w0)"
           id="$(curl --fail-with-body -sS -X POST -H @- \
@@ -320,27 +318,29 @@ jobs:
             "https://central.sonatype.com/api/v1/publisher/upload?publishingType=$publishing_type&name=plaid-java-$VERSION" \
             <<< "$auth")"
           echo "Deployment $id uploaded as $publishing_type"
-          # Publishing to Maven Central can take up to 30 minutes after validation.
-          for attempt in $(seq 1 240); do
+          # The job ends once the deployment can no longer be dropped: VALIDATED for USER_MANAGED,
+          # PUBLISHING for AUTOMATIC. Central gives no time for PUBLISHING to reach PUBLISHED; for
+          # 49.0.0 it took over an hour.
+          for attempt in $(seq 1 60); do
             state="$(curl --fail-with-body -sS -X POST -H @- \
               "https://central.sonatype.com/api/v1/publisher/status?id=$id" <<< "$auth" \
               | python3 -c 'import json, sys; print(json.load(sys.stdin)["deploymentState"])')"
-            echo "Deployment $id is $state"
-            case "$state" in
-              "$done_state")
-                if [[ "$publishing_type" == AUTOMATIC ]]; then
-                  echo "::notice::plaid-java $VERSION is published to Maven Central as deployment $id"
-                else
-                  echo "::notice::plaid-java $VERSION validated as deployment $id. Drop it at https://central.sonatype.com/publishing/deployments"
-                fi
+            echo "Deployment $id is $state (check $attempt)"
+            case "$publishing_type:$state" in
+              USER_MANAGED:VALIDATED)
+                echo "::notice::plaid-java $VERSION validated as deployment $id. Drop it at https://central.sonatype.com/publishing/deployments"
                 exit 0
                 ;;
-              FAILED)
+              AUTOMATIC:PUBLISHING | AUTOMATIC:PUBLISHED)
+                echo "::notice::plaid-java $VERSION is $state as deployment $id. It is released and appears at https://repo1.maven.org/maven2/com/plaid/plaid-java/$VERSION/ once Central finishes publishing."
+                exit 0
+                ;;
+              *:FAILED)
                 curl -sS -X POST -H @- "https://central.sonatype.com/api/v1/publisher/status?id=$id" <<< "$auth"
                 exit 1
                 ;;
             esac
             sleep 10
           done
-          echo "Deployment $id is still $state; check https://central.sonatype.com/publishing/deployments" >&2
+          echo "Deployment $id did not finish validating; check https://central.sonatype.com/publishing/deployments" >&2
           exit 1
