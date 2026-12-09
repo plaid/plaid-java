@@ -7,10 +7,11 @@ name: Publish to Maven Central
 # The build job has read-only access and no secrets. It tests and builds the jars and POM,
 # checks them, and loads both clients on Java 8 from outside the checkout. The publish job
 # never checks out code or installs dependencies: it signs exactly the files the build job
-# checked and uploads them as a USER_MANAGED deployment. Central validates the deployment, which
-# then waits for someone to publish it in the Central Portal, so nothing is released until a
-# second person acts. A deployment can be dropped instead, and releases can't be removed once
-# published.
+# checked and uploads them to the Central Portal. The environment approval is the release
+# decision: a stable version is uploaded as an AUTOMATIC deployment, which Central publishes as
+# soon as it validates, and releases can't be removed once published. A version with a
+# qualifier, such as 49.0.0-rc1, is uploaded as USER_MANAGED, so it waits in the Central Portal
+# and can be dropped instead of published.
 on:
   push:
     tags:
@@ -62,8 +63,8 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       # A stable release must come from reviewed code on master. A version with a qualifier, such
-      # as 49.0.0-rc1, may be tagged on a branch to test this workflow; drop its deployment in the
-      # Central Portal instead of publishing it.
+      # as 49.0.0-rc1, may be tagged on a branch to test this workflow; its deployment waits in the
+      # Central Portal, where it should be dropped instead of published.
       - name: Check a stable release is on master
         env:
           GH_TOKEN: ${{ github.token }}
@@ -306,23 +307,35 @@ jobs:
           CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
           CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
         run: |
+          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            publishing_type=AUTOMATIC
+          else
+            publishing_type=USER_MANAGED
+          fi
           auth="Authorization: Bearer $(printf '%s:%s' "$CENTRAL_TOKEN_USERNAME" "$CENTRAL_TOKEN_PASSWORD" | base64 -w0)"
           id="$(curl --fail-with-body -sS -X POST -H @- \
             --form "bundle=@$RUNNER_TEMP/central-bundle.zip;type=application/octet-stream" \
-            "https://central.sonatype.com/api/v1/publisher/upload?publishingType=USER_MANAGED&name=plaid-java-$VERSION" \
+            "https://central.sonatype.com/api/v1/publisher/upload?publishingType=$publishing_type&name=plaid-java-$VERSION" \
             <<< "$auth")"
-          echo "Deployment $id uploaded"
+          echo "Deployment $id uploaded as $publishing_type"
+          # The job ends once the deployment can no longer be dropped: VALIDATED for USER_MANAGED,
+          # PUBLISHING for AUTOMATIC. Central gives no time for PUBLISHING to reach PUBLISHED; for
+          # 49.0.0 it took over an hour.
           for attempt in $(seq 1 60); do
             state="$(curl --fail-with-body -sS -X POST -H @- \
               "https://central.sonatype.com/api/v1/publisher/status?id=$id" <<< "$auth" \
               | python3 -c 'import json, sys; print(json.load(sys.stdin)["deploymentState"])')"
-            echo "Deployment $id is $state"
-            case "$state" in
-              VALIDATED)
-                echo "::notice::plaid-java $VERSION validated as deployment $id. Publish or drop it at https://central.sonatype.com/publishing/deployments"
+            echo "Deployment $id is $state (check $attempt)"
+            case "$publishing_type:$state" in
+              USER_MANAGED:VALIDATED)
+                echo "::notice::plaid-java $VERSION validated as deployment $id. Drop it at https://central.sonatype.com/publishing/deployments"
                 exit 0
                 ;;
-              FAILED)
+              AUTOMATIC:PUBLISHING | AUTOMATIC:PUBLISHED)
+                echo "::notice::plaid-java $VERSION is $state as deployment $id. It is released and appears at https://repo1.maven.org/maven2/com/plaid/plaid-java/$VERSION/ once Central finishes publishing."
+                exit 0
+                ;;
+              *:FAILED)
                 curl -sS -X POST -H @- "https://central.sonatype.com/api/v1/publisher/status?id=$id" <<< "$auth"
                 exit 1
                 ;;
