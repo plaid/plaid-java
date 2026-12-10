@@ -69,7 +69,7 @@ java {
 
 group = 'com.plaid'
 
-version = '49.0.0'
+version = '49.1.0'
 
 jar {
     dependsOn(":generatePomFileForMavenPublication")
@@ -100,7 +100,7 @@ publishing {
         maven(MavenPublication) {
             groupId = 'com.plaid'
             artifactId = 'plaid-java'
-            version = '49.0.0'
+            version = '49.1.0'
             from components.java
             pom {
                 name = 'com.plaid:plaid-java'
