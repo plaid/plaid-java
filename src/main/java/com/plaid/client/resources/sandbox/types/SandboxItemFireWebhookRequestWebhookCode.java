@@ -48,6 +48,9 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
     public static final SandboxItemFireWebhookRequestWebhookCode ERROR =
             new SandboxItemFireWebhookRequestWebhookCode(Value.ERROR, "ERROR");
 
+    public static final SandboxItemFireWebhookRequestWebhookCode PENDING_EXPIRATION =
+            new SandboxItemFireWebhookRequestWebhookCode(Value.PENDING_EXPIRATION, "PENDING_EXPIRATION");
+
     private final Value value;
 
     private final String string;
@@ -107,6 +110,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
                 return visitor.visitLoginRepaired();
             case ERROR:
                 return visitor.visitError();
+            case PENDING_EXPIRATION:
+                return visitor.visitPendingExpiration();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -142,6 +147,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
                 return LOGIN_REPAIRED;
             case "ERROR":
                 return ERROR;
+            case "PENDING_EXPIRATION":
+                return PENDING_EXPIRATION;
             default:
                 return new SandboxItemFireWebhookRequestWebhookCode(Value.UNKNOWN, value);
         }
@@ -163,6 +170,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
         PENDING_DISCONNECT,
 
         CONSENT_UPDATED,
+
+        PENDING_EXPIRATION,
 
         RECURRING_TRANSACTIONS_UPDATE,
 
@@ -193,6 +202,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
         T visitPendingDisconnect();
 
         T visitConsentUpdated();
+
+        T visitPendingExpiration();
 
         T visitRecurringTransactionsUpdate();
 

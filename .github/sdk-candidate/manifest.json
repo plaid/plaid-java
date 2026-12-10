@@ -1,0 +1,12 @@
+{
+  "breaking": false,
+  "language": "java",
+  "package_name": "plaid-java-49.1.0.jar",
+  "package_sha256": "e674d0aa1f1e1a76aed8be234604222e665417c3d768bedf8277ec2ab0f21d14",
+  "patch_sha256": "990c72f077c6cc2351d4d67d14e9dec7e329e98f3c3c5ff42040851d9f37a72d",
+  "schema_version": 2,
+  "sdk_base": "30f4aebab4e530959f6826a2724a02579d139c0c",
+  "sdk_tree": "d742cd8a885b5b344b869643cb2296df76e157f3",
+  "source_commit": "9afd694054b8eaad37040f3f668a6ecadb8da47f",
+  "version": "49.1.0"
+}
