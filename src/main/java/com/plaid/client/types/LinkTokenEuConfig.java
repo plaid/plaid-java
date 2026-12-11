@@ -30,7 +30,7 @@ public final class LinkTokenEuConfig {
     }
 
     /**
-     * @return If <code>true</code>, open Link without an initial UI. Defaults to <code>false</code>.
+     * @return Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.
      */
     @JsonProperty("headless")
     public Optional<Boolean> getHeadless() {
@@ -80,7 +80,7 @@ public final class LinkTokenEuConfig {
         }
 
         /**
-         * <p>If <code>true</code>, open Link without an initial UI. Defaults to <code>false</code>.</p>
+         * <p>Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.</p>
          */
         @JsonSetter(value = "headless", nulls = Nulls.SKIP)
         public Builder headless(Optional<Boolean> headless) {

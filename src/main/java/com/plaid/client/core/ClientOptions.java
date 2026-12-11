@@ -62,10 +62,10 @@ public final class ClientOptions {
         this.headers.putAll(headers);
         this.headers.putAll(new HashMap<String, String>() {
             {
-                put("User-Agent", "Plaid Java v49.1.0");
+                put("User-Agent", "Plaid Java v49.2.0");
                 put("X-Fern-Language", "JAVA");
                 put("X-Fern-SDK-Name", "com.plaid:plaid-java");
-                put("X-Fern-SDK-Version", "49.1.0");
+                put("X-Fern-SDK-Version", "49.2.0");
             }
         });
         this.headerSuppliers = headerSuppliers;

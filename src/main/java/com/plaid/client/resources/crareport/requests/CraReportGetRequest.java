@@ -97,7 +97,7 @@ public final class CraReportGetRequest {
     }
 
     /**
-     * @return A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.
+     * @return A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.
      */
     @JsonProperty("report_id")
     public Optional<String> getReportId() {
@@ -190,7 +190,7 @@ public final class CraReportGetRequest {
         _FinalStage scope(CraReportScope scope);
 
         /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          */
         _FinalStage reportId(Optional<String> reportId);
 
@@ -262,7 +262,7 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -272,7 +272,7 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the most recent report matching the request is returned. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "report_id", nulls = Nulls.SKIP)

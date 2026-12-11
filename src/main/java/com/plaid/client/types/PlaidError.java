@@ -145,7 +145,7 @@ public final class PlaidError implements IPlaidError {
 
     /**
      * @return In this product, a request can pertain to more than one Item. If an error is returned for such a request, <code>causes</code> will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.
-     * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code> or <code>CHECK_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
+     * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code>, <code>CHECK_REPORT_ERROR</code>, or <code>CRA_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
      */
     @JsonProperty("causes")
     @java.lang.Override
@@ -340,7 +340,7 @@ public final class PlaidError implements IPlaidError {
 
         /**
          * <p>In this product, a request can pertain to more than one Item. If an error is returned for such a request, <code>causes</code> will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.</p>
-         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code> or <code>CHECK_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
+         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code>, <code>CHECK_REPORT_ERROR</code>, or <code>CRA_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
          */
         _FinalStage causes(Optional<List<Object>> causes);
 
@@ -596,7 +596,7 @@ public final class PlaidError implements IPlaidError {
 
         /**
          * <p>In this product, a request can pertain to more than one Item. If an error is returned for such a request, <code>causes</code> will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.</p>
-         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code> or <code>CHECK_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
+         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code>, <code>CHECK_REPORT_ERROR</code>, or <code>CRA_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -607,7 +607,7 @@ public final class PlaidError implements IPlaidError {
 
         /**
          * <p>In this product, a request can pertain to more than one Item. If an error is returned for such a request, <code>causes</code> will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.</p>
-         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code> or <code>CHECK_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
+         * <p><code>causes</code> will be provided for the <code>error_type</code> <code>ASSET_REPORT_ERROR</code>, <code>CHECK_REPORT_ERROR</code>, or <code>CRA_REPORT_ERROR</code>, and for the <code>USER_ERROR</code> codes <code>USER_ITEM_ASSOCIATION_FAILED</code> and <code>USER_ITEM_REMOVAL_FAILED</code>. <code>causes</code> will also not be populated inside an error nested within a <code>warning</code> object.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "causes", nulls = Nulls.SKIP)

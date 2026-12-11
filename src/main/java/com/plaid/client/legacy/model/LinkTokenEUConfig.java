@@ -26,9 +26,9 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 
 /**
- * Configuration parameters for EU flows
+ * Deprecated. Configured Modular Link, which is no longer supported.
  */
-@ApiModel(description = "Configuration parameters for EU flows")
+@ApiModel(description = "Deprecated. Configured Modular Link, which is no longer supported.")
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LinkTokenEUConfig {
   public static final String SERIALIZED_NAME_HEADLESS = "headless";
@@ -43,11 +43,11 @@ public class LinkTokenEUConfig {
   }
 
    /**
-   * If &#x60;true&#x60;, open Link without an initial UI. Defaults to &#x60;false&#x60;.
+   * Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.
    * @return headless
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "If `true`, open Link without an initial UI. Defaults to `false`.")
+  @ApiModelProperty(value = "Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.")
 
   public Boolean getHeadless() {
     return headless;

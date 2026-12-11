@@ -5631,11 +5631,11 @@ public interface PlaidApi {
 
   /**
    * Report a return recovery
-   * Use the &#x60;/transfer/return/recover&#x60; endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+   * Use the &#x60;/transfer/return/recover&#x60; endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.  This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
    * @param transferReturnRecoverRequest  (required)
    * @return Call&lt;TransferReturnRecoverResponse&gt;
    * 
-   * @see <a href="none">Report a return recovery Documentation</a>
+   * @see <a href="/api/products/transfer/guaranteed-payments/#transferreturnrecover">Report a return recovery Documentation</a>
    */
   @Headers({
     "Content-Type:application/json"
