@@ -28,10 +28,10 @@
       "testImplementation net.jcip:jcip-annotations:1.0"
     ]
   },
-  "originGitCommit": "9afd694054b8eaad37040f3f668a6ecadb8da47f",
+  "originGitCommit": "2da9016c964c788e25c3ca8e0e5e5dbe9b7f5679",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
-  "requestedVersion": "49.1.0",
+  "requestedVersion": "49.2.0",
   "ciProvider": "github",
-  "sdkVersion": "49.1.0"
+  "sdkVersion": "49.2.0"
 }

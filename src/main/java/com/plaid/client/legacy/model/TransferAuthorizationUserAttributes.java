@@ -27,9 +27,9 @@ import java.io.IOException;
 import java.time.OffsetDateTime;
 
 /**
- * Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use &#x60;custom_attributes&#x60; for any other risk-relevant context. 
+ * Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use &#x60;custom_attributes&#x60; for any other risk-relevant context. 
  */
-@ApiModel(description = "Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use `custom_attributes` for any other risk-relevant context. ")
+@ApiModel(description = "Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use `custom_attributes` for any other risk-relevant context. ")
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TransferAuthorizationUserAttributes {
   public static final String SERIALIZED_NAME_ACCOUNT_CREATED_TIME = "account_created_time";

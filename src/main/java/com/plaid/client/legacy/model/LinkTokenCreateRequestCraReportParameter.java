@@ -143,13 +143,13 @@ public class LinkTokenCreateRequestCraReportParameter {
   }
 
    /**
-   * The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+   * The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when &#x60;consumer_report_permissible_purpose&#x60; is set, unless the only Plaid Check product is &#x60;cra_network_insights&#x60; or the Link token is for update mode.
    * minimum: 0
    * maximum: 731
    * @return daysRequested
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.")
+  @ApiModelProperty(value = "The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode.")
 
   public Integer getDaysRequested() {
     return daysRequested;

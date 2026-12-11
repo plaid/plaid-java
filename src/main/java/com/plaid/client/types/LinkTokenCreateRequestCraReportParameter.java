@@ -89,7 +89,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
     }
 
     /**
-     * @return The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+     * @return The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <code>consumer_report_permissible_purpose</code> is set, unless the only Plaid Check product is <code>cra_network_insights</code> or the Link token is for update mode.
      */
     @JsonIgnore
     public Optional<Integer> getDaysRequested() {
@@ -245,7 +245,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         _FinalStage clientReportId(Nullable<String> clientReportId);
 
         /**
-         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <code>consumer_report_permissible_purpose</code> is set, unless the only Plaid Check product is <code>cra_network_insights</code> or the Link token is for update mode.</p>
          */
         _FinalStage daysRequested(Optional<Integer> daysRequested);
 
@@ -470,7 +470,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         }
 
         /**
-         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <code>consumer_report_permissible_purpose</code> is set, unless the only Plaid Check product is <code>cra_network_insights</code> or the Link token is for update mode.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -486,7 +486,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         }
 
         /**
-         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <code>consumer_report_permissible_purpose</code> is set, unless the only Plaid Check product is <code>cra_network_insights</code> or the Link token is for update mode.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -496,7 +496,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         }
 
         /**
-         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <code>consumer_report_permissible_purpose</code> is set, unless the only Plaid Check product is <code>cra_network_insights</code> or the Link token is for update mode.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "days_requested", nulls = Nulls.SKIP)

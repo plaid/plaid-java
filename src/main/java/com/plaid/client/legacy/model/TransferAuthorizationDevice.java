@@ -26,9 +26,9 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 
 /**
- * Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.
+ * Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.
  */
-@ApiModel(description = "Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.")
+@ApiModel(description = "Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.")
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class TransferAuthorizationDevice {
   public static final String SERIALIZED_NAME_IP_ADDRESS = "ip_address";
