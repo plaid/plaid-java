@@ -45,7 +45,7 @@ public final class BusinessRiskCheck {
     }
 
     /**
-     * @return A score from 0 to 100 indicating the risk assessment for the business. <code>null</code> if no risk score is available for this verification. Industry classification may still be available when the risk score is <code>null</code>. A completed check can have <code>status: failed</code> and a <code>null</code> score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read <code>status</code> separately to determine the check outcome; <code>null</code> does not mean the check is still running.
+     * @return Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind <code>status</code>: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use <code>status</code> to determine the check outcome. <code>null</code> means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence.
      */
     @JsonIgnore
     public Optional<Integer> getScore() {
@@ -104,7 +104,7 @@ public final class BusinessRiskCheck {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>A score from 0 to 100 indicating the risk assessment for the business. <code>null</code> if no risk score is available for this verification. Industry classification may still be available when the risk score is <code>null</code>. A completed check can have <code>status: failed</code> and a <code>null</code> score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read <code>status</code> separately to determine the check outcome; <code>null</code> does not mean the check is still running.</p>
+         * <p>Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind <code>status</code>: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use <code>status</code> to determine the check outcome. <code>null</code> means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence.</p>
          */
         _FinalStage score(Optional<Integer> score);
 
@@ -138,7 +138,7 @@ public final class BusinessRiskCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating the risk assessment for the business. <code>null</code> if no risk score is available for this verification. Industry classification may still be available when the risk score is <code>null</code>. A completed check can have <code>status: failed</code> and a <code>null</code> score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read <code>status</code> separately to determine the check outcome; <code>null</code> does not mean the check is still running.</p>
+         * <p>Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind <code>status</code>: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use <code>status</code> to determine the check outcome. <code>null</code> means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -154,7 +154,7 @@ public final class BusinessRiskCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating the risk assessment for the business. <code>null</code> if no risk score is available for this verification. Industry classification may still be available when the risk score is <code>null</code>. A completed check can have <code>status: failed</code> and a <code>null</code> score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read <code>status</code> separately to determine the check outcome; <code>null</code> does not mean the check is still running.</p>
+         * <p>Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind <code>status</code>: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use <code>status</code> to determine the check outcome. <code>null</code> means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -164,7 +164,7 @@ public final class BusinessRiskCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating the risk assessment for the business. <code>null</code> if no risk score is available for this verification. Industry classification may still be available when the risk score is <code>null</code>. A completed check can have <code>status: failed</code> and a <code>null</code> score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read <code>status</code> separately to determine the check outcome; <code>null</code> does not mean the check is still running.</p>
+         * <p>Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind <code>status</code>: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use <code>status</code> to determine the check outcome. <code>null</code> means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "score", nulls = Nulls.SKIP)

@@ -26,20 +26,35 @@ public final class BetaIssuesV1MatchResponse {
 
     private final List<BetaIssuesV1Issue> issues;
 
+    private final List<SupportApiIncident> incidents;
+
+    private final List<SupportApiPlannedMaintenance> plannedMaintenance;
+
+    private final List<SupportApiAnnouncement> announcements;
+
     private final String requestId;
 
     private final Map<String, Object> additionalProperties;
 
     private BetaIssuesV1MatchResponse(
-            String itemId, List<BetaIssuesV1Issue> issues, String requestId, Map<String, Object> additionalProperties) {
+            String itemId,
+            List<BetaIssuesV1Issue> issues,
+            List<SupportApiIncident> incidents,
+            List<SupportApiPlannedMaintenance> plannedMaintenance,
+            List<SupportApiAnnouncement> announcements,
+            String requestId,
+            Map<String, Object> additionalProperties) {
         this.itemId = itemId;
         this.issues = issues;
+        this.incidents = incidents;
+        this.plannedMaintenance = plannedMaintenance;
+        this.announcements = announcements;
         this.requestId = requestId;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return The identifier of the Item used to match issues.
+     * @return The identifier of the Item used to match support information.
      */
     @JsonProperty("item_id")
     public String getItemId() {
@@ -47,11 +62,35 @@ public final class BetaIssuesV1MatchResponse {
     }
 
     /**
-     * @return Issues matched to the Item. An empty list indicates that no matching issues were found.
+     * @return Known issues matched to the Item. May be empty.
      */
     @JsonProperty("issues")
     public List<BetaIssuesV1Issue> getIssues() {
         return issues;
+    }
+
+    /**
+     * @return Institution incidents matched to the Item. May be empty.
+     */
+    @JsonProperty("incidents")
+    public List<SupportApiIncident> getIncidents() {
+        return incidents;
+    }
+
+    /**
+     * @return Planned maintenance matched to the Item. May be empty.
+     */
+    @JsonProperty("planned_maintenance")
+    public List<SupportApiPlannedMaintenance> getPlannedMaintenance() {
+        return plannedMaintenance;
+    }
+
+    /**
+     * @return Announcements matched to the Item. May be empty.
+     */
+    @JsonProperty("announcements")
+    public List<SupportApiAnnouncement> getAnnouncements() {
+        return announcements;
     }
 
     @JsonProperty("request_id")
@@ -71,12 +110,18 @@ public final class BetaIssuesV1MatchResponse {
     }
 
     private boolean equalTo(BetaIssuesV1MatchResponse other) {
-        return itemId.equals(other.itemId) && issues.equals(other.issues) && requestId.equals(other.requestId);
+        return itemId.equals(other.itemId)
+                && issues.equals(other.issues)
+                && incidents.equals(other.incidents)
+                && plannedMaintenance.equals(other.plannedMaintenance)
+                && announcements.equals(other.announcements)
+                && requestId.equals(other.requestId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.itemId, this.issues, this.requestId);
+        return Objects.hash(
+                this.itemId, this.issues, this.incidents, this.plannedMaintenance, this.announcements, this.requestId);
     }
 
     @java.lang.Override
@@ -90,7 +135,7 @@ public final class BetaIssuesV1MatchResponse {
 
     public interface ItemIdStage {
         /**
-         * <p>The identifier of the Item used to match issues.</p>
+         * <p>The identifier of the Item used to match support information.</p>
          */
         RequestIdStage itemId(@NotNull String itemId);
 
@@ -109,13 +154,40 @@ public final class BetaIssuesV1MatchResponse {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Issues matched to the Item. An empty list indicates that no matching issues were found.</p>
+         * <p>Known issues matched to the Item. May be empty.</p>
          */
         _FinalStage issues(List<BetaIssuesV1Issue> issues);
 
         _FinalStage addIssues(BetaIssuesV1Issue issues);
 
         _FinalStage addAllIssues(List<BetaIssuesV1Issue> issues);
+
+        /**
+         * <p>Institution incidents matched to the Item. May be empty.</p>
+         */
+        _FinalStage incidents(List<SupportApiIncident> incidents);
+
+        _FinalStage addIncidents(SupportApiIncident incidents);
+
+        _FinalStage addAllIncidents(List<SupportApiIncident> incidents);
+
+        /**
+         * <p>Planned maintenance matched to the Item. May be empty.</p>
+         */
+        _FinalStage plannedMaintenance(List<SupportApiPlannedMaintenance> plannedMaintenance);
+
+        _FinalStage addPlannedMaintenance(SupportApiPlannedMaintenance plannedMaintenance);
+
+        _FinalStage addAllPlannedMaintenance(List<SupportApiPlannedMaintenance> plannedMaintenance);
+
+        /**
+         * <p>Announcements matched to the Item. May be empty.</p>
+         */
+        _FinalStage announcements(List<SupportApiAnnouncement> announcements);
+
+        _FinalStage addAnnouncements(SupportApiAnnouncement announcements);
+
+        _FinalStage addAllAnnouncements(List<SupportApiAnnouncement> announcements);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -123,6 +195,12 @@ public final class BetaIssuesV1MatchResponse {
         private String itemId;
 
         private String requestId;
+
+        private List<SupportApiAnnouncement> announcements = new ArrayList<>();
+
+        private List<SupportApiPlannedMaintenance> plannedMaintenance = new ArrayList<>();
+
+        private List<SupportApiIncident> incidents = new ArrayList<>();
 
         private List<BetaIssuesV1Issue> issues = new ArrayList<>();
 
@@ -134,12 +212,15 @@ public final class BetaIssuesV1MatchResponse {
         public Builder from(BetaIssuesV1MatchResponse other) {
             itemId(other.getItemId());
             issues(other.getIssues());
+            incidents(other.getIncidents());
+            plannedMaintenance(other.getPlannedMaintenance());
+            announcements(other.getAnnouncements());
             requestId(other.getRequestId());
             return this;
         }
 
         /**
-         * <p>The identifier of the Item used to match issues.</p>
+         * <p>The identifier of the Item used to match support information.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -157,7 +238,112 @@ public final class BetaIssuesV1MatchResponse {
         }
 
         /**
-         * <p>Issues matched to the Item. An empty list indicates that no matching issues were found.</p>
+         * <p>Announcements matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllAnnouncements(List<SupportApiAnnouncement> announcements) {
+            if (announcements != null) {
+                this.announcements.addAll(announcements);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Announcements matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAnnouncements(SupportApiAnnouncement announcements) {
+            this.announcements.add(announcements);
+            return this;
+        }
+
+        /**
+         * <p>Announcements matched to the Item. May be empty.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "announcements", nulls = Nulls.SKIP)
+        public _FinalStage announcements(List<SupportApiAnnouncement> announcements) {
+            this.announcements.clear();
+            if (announcements != null) {
+                this.announcements.addAll(announcements);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Planned maintenance matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllPlannedMaintenance(List<SupportApiPlannedMaintenance> plannedMaintenance) {
+            if (plannedMaintenance != null) {
+                this.plannedMaintenance.addAll(plannedMaintenance);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Planned maintenance matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addPlannedMaintenance(SupportApiPlannedMaintenance plannedMaintenance) {
+            this.plannedMaintenance.add(plannedMaintenance);
+            return this;
+        }
+
+        /**
+         * <p>Planned maintenance matched to the Item. May be empty.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "planned_maintenance", nulls = Nulls.SKIP)
+        public _FinalStage plannedMaintenance(List<SupportApiPlannedMaintenance> plannedMaintenance) {
+            this.plannedMaintenance.clear();
+            if (plannedMaintenance != null) {
+                this.plannedMaintenance.addAll(plannedMaintenance);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Institution incidents matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllIncidents(List<SupportApiIncident> incidents) {
+            if (incidents != null) {
+                this.incidents.addAll(incidents);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Institution incidents matched to the Item. May be empty.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addIncidents(SupportApiIncident incidents) {
+            this.incidents.add(incidents);
+            return this;
+        }
+
+        /**
+         * <p>Institution incidents matched to the Item. May be empty.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "incidents", nulls = Nulls.SKIP)
+        public _FinalStage incidents(List<SupportApiIncident> incidents) {
+            this.incidents.clear();
+            if (incidents != null) {
+                this.incidents.addAll(incidents);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Known issues matched to the Item. May be empty.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -169,7 +355,7 @@ public final class BetaIssuesV1MatchResponse {
         }
 
         /**
-         * <p>Issues matched to the Item. An empty list indicates that no matching issues were found.</p>
+         * <p>Known issues matched to the Item. May be empty.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -179,7 +365,7 @@ public final class BetaIssuesV1MatchResponse {
         }
 
         /**
-         * <p>Issues matched to the Item. An empty list indicates that no matching issues were found.</p>
+         * <p>Known issues matched to the Item. May be empty.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "issues", nulls = Nulls.SKIP)
@@ -193,13 +379,17 @@ public final class BetaIssuesV1MatchResponse {
 
         @java.lang.Override
         public BetaIssuesV1MatchResponse build() {
-            return new BetaIssuesV1MatchResponse(itemId, issues, requestId, additionalProperties);
+            return new BetaIssuesV1MatchResponse(
+                    itemId, issues, incidents, plannedMaintenance, announcements, requestId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("item_id")
                     || key.equalsIgnoreCase("issues")
+                    || key.equalsIgnoreCase("incidents")
+                    || key.equalsIgnoreCase("planned_maintenance")
+                    || key.equalsIgnoreCase("announcements")
                     || key.equalsIgnoreCase("request_id")) {
                 return;
             }

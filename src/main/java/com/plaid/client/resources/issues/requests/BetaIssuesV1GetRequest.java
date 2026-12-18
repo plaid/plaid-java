@@ -29,7 +29,7 @@ public final class BetaIssuesV1GetRequest {
     }
 
     /**
-     * @return The KI- or INC-prefixed identifier of the issue to retrieve.
+     * @return The KI-prefixed identifier of the known issue to retrieve.
      */
     @JsonProperty("issue_id")
     public String getIssueId() {
@@ -67,7 +67,7 @@ public final class BetaIssuesV1GetRequest {
 
     public interface IssueIdStage {
         /**
-         * <p>The KI- or INC-prefixed identifier of the issue to retrieve.</p>
+         * <p>The KI-prefixed identifier of the known issue to retrieve.</p>
          */
         _FinalStage issueId(@NotNull String issueId);
 
@@ -97,7 +97,7 @@ public final class BetaIssuesV1GetRequest {
         }
 
         /**
-         * <p>The KI- or INC-prefixed identifier of the issue to retrieve.</p>
+         * <p>The KI-prefixed identifier of the known issue to retrieve.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

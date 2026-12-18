@@ -36,6 +36,9 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
             new SandboxItemFireWebhookRequestWebhookCode(
                     Value.SMS_MICRODEPOSITS_VERIFICATION, "SMS_MICRODEPOSITS_VERIFICATION");
 
+    public static final SandboxItemFireWebhookRequestWebhookCode HISTORICAL_UPDATE =
+            new SandboxItemFireWebhookRequestWebhookCode(Value.HISTORICAL_UPDATE, "HISTORICAL_UPDATE");
+
     public static final SandboxItemFireWebhookRequestWebhookCode USER_ACCOUNT_REVOKED =
             new SandboxItemFireWebhookRequestWebhookCode(Value.USER_ACCOUNT_REVOKED, "USER_ACCOUNT_REVOKED");
 
@@ -102,6 +105,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
                 return visitor.visitDefaultUpdate();
             case SMS_MICRODEPOSITS_VERIFICATION:
                 return visitor.visitSmsMicrodepositsVerification();
+            case HISTORICAL_UPDATE:
+                return visitor.visitHistoricalUpdate();
             case USER_ACCOUNT_REVOKED:
                 return visitor.visitUserAccountRevoked();
             case USER_PERMISSION_REVOKED:
@@ -139,6 +144,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
                 return DEFAULT_UPDATE;
             case "SMS_MICRODEPOSITS_VERIFICATION":
                 return SMS_MICRODEPOSITS_VERIFICATION;
+            case "HISTORICAL_UPDATE":
+                return HISTORICAL_UPDATE;
             case "USER_ACCOUNT_REVOKED":
                 return USER_ACCOUNT_REVOKED;
             case "USER_PERMISSION_REVOKED":
@@ -156,6 +163,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
 
     public enum Value {
         DEFAULT_UPDATE,
+
+        HISTORICAL_UPDATE,
 
         NEW_ACCOUNTS_AVAILABLE,
 
@@ -188,6 +197,8 @@ public final class SandboxItemFireWebhookRequestWebhookCode {
 
     public interface Visitor<T> {
         T visitDefaultUpdate();
+
+        T visitHistoricalUpdate();
 
         T visitNewAccountsAvailable();
 

@@ -67,8 +67,7 @@ public final class ExternalPaymentScheduleBase {
     }
 
     /**
-     * @return A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will begin on the first <code>interval_execution_day</code> on or after the <code>start_date</code>.
-     * <p>If the first <code>interval_execution_day</code> on or after the start date is also the same day that <code>/payment_initiation/payment/create</code> was called, the bank <em>may</em> make the first payment on that day, but it is not guaranteed to do so.</p>
+     * @return A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will begin on the first <code>interval_execution_day</code> on or after the <code>start_date</code>. The <code>start_date</code> must be a future date (UTC).
      */
     @JsonProperty("start_date")
     public Optional<LocalDate> getStartDate() {
@@ -77,7 +76,6 @@ public final class ExternalPaymentScheduleBase {
 
     /**
      * @return A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will end on the last <code>interval_execution_day</code> on or before the <code>end_date</code>.
-     * If the only <code>interval_execution_day</code> between the start date and the end date (inclusive) is also the same day that <code>/payment_initiation/payment/create</code> was called, the bank <em>may</em> make a payment on that day, but it is not guaranteed to do so.
      */
     @JsonIgnore
     public Optional<LocalDate> getEndDate() {
@@ -197,8 +195,7 @@ public final class ExternalPaymentScheduleBase {
         }
 
         /**
-         * <p>A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will begin on the first <code>interval_execution_day</code> on or after the <code>start_date</code>.</p>
-         * <p>If the first <code>interval_execution_day</code> on or after the start date is also the same day that <code>/payment_initiation/payment/create</code> was called, the bank <em>may</em> make the first payment on that day, but it is not guaranteed to do so.</p>
+         * <p>A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will begin on the first <code>interval_execution_day</code> on or after the <code>start_date</code>. The <code>start_date</code> must be a future date (UTC).</p>
          */
         @JsonSetter(value = "start_date", nulls = Nulls.SKIP)
         public Builder startDate(Optional<LocalDate> startDate) {
@@ -212,8 +209,7 @@ public final class ExternalPaymentScheduleBase {
         }
 
         /**
-         * <p>A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will end on the last <code>interval_execution_day</code> on or before the <code>end_date</code>.
-         * If the only <code>interval_execution_day</code> between the start date and the end date (inclusive) is also the same day that <code>/payment_initiation/payment/create</code> was called, the bank <em>may</em> make a payment on that day, but it is not guaranteed to do so.</p>
+         * <p>A date in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (YYYY-MM-DD). Standing order payments will end on the last <code>interval_execution_day</code> on or before the <code>end_date</code>.</p>
          */
         @JsonSetter(value = "end_date", nulls = Nulls.SKIP)
         public Builder endDate(Optional<LocalDate> endDate) {

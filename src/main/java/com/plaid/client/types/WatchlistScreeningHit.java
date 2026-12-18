@@ -49,6 +49,8 @@ public final class WatchlistScreeningHit {
 
     private final Optional<ScreeningHitData> data;
 
+    private final Optional<ScreeningHitAdverseMedia> adverseMedia;
+
     private final Map<String, Object> additionalProperties;
 
     private WatchlistScreeningHit(
@@ -63,6 +65,7 @@ public final class WatchlistScreeningHit {
             List<String> subPrograms,
             Optional<ScreeningHitAnalysis> analysis,
             Optional<ScreeningHitData> data,
+            Optional<ScreeningHitAdverseMedia> adverseMedia,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.reviewStatus = reviewStatus;
@@ -75,6 +78,7 @@ public final class WatchlistScreeningHit {
         this.subPrograms = subPrograms;
         this.analysis = analysis;
         this.data = data;
+        this.adverseMedia = adverseMedia;
         this.additionalProperties = additionalProperties;
     }
 
@@ -149,6 +153,14 @@ public final class WatchlistScreeningHit {
         return data;
     }
 
+    @JsonIgnore
+    public Optional<ScreeningHitAdverseMedia> getAdverseMedia() {
+        if (adverseMedia == null) {
+            return Optional.empty();
+        }
+        return adverseMedia;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("inactive_since")
     private Optional<OffsetDateTime> _getInactiveSince() {
@@ -165,6 +177,12 @@ public final class WatchlistScreeningHit {
     @JsonProperty("source_uid")
     private Optional<String> _getSourceUid() {
         return sourceUid;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("adverse_media")
+    private Optional<ScreeningHitAdverseMedia> _getAdverseMedia() {
+        return adverseMedia;
     }
 
     @java.lang.Override
@@ -189,7 +207,8 @@ public final class WatchlistScreeningHit {
                 && sourceUid.equals(other.sourceUid)
                 && subPrograms.equals(other.subPrograms)
                 && analysis.equals(other.analysis)
-                && data.equals(other.data);
+                && data.equals(other.data)
+                && adverseMedia.equals(other.adverseMedia);
     }
 
     @java.lang.Override
@@ -205,7 +224,8 @@ public final class WatchlistScreeningHit {
                 this.sourceUid,
                 this.subPrograms,
                 this.analysis,
-                this.data);
+                this.data,
+                this.adverseMedia);
     }
 
     @java.lang.Override
@@ -284,6 +304,12 @@ public final class WatchlistScreeningHit {
         _FinalStage data(Optional<ScreeningHitData> data);
 
         _FinalStage data(ScreeningHitData data);
+
+        _FinalStage adverseMedia(Optional<ScreeningHitAdverseMedia> adverseMedia);
+
+        _FinalStage adverseMedia(ScreeningHitAdverseMedia adverseMedia);
+
+        _FinalStage adverseMedia(Nullable<ScreeningHitAdverseMedia> adverseMedia);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -298,6 +324,8 @@ public final class WatchlistScreeningHit {
         private IndividualWatchlistCode listCode;
 
         private String plaidUid;
+
+        private Optional<ScreeningHitAdverseMedia> adverseMedia = Optional.empty();
 
         private Optional<ScreeningHitData> data = Optional.empty();
 
@@ -328,6 +356,7 @@ public final class WatchlistScreeningHit {
             subPrograms(other.getSubPrograms());
             analysis(other.getAnalysis());
             data(other.getData());
+            adverseMedia(other.getAdverseMedia());
             return this;
         }
 
@@ -363,6 +392,31 @@ public final class WatchlistScreeningHit {
         @JsonSetter("plaid_uid")
         public _FinalStage plaidUid(@NotNull String plaidUid) {
             this.plaidUid = Objects.requireNonNull(plaidUid, "plaidUid must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage adverseMedia(Nullable<ScreeningHitAdverseMedia> adverseMedia) {
+            if (adverseMedia.isNull()) {
+                this.adverseMedia = null;
+            } else if (adverseMedia.isEmpty()) {
+                this.adverseMedia = Optional.empty();
+            } else {
+                this.adverseMedia = Optional.of(adverseMedia.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage adverseMedia(ScreeningHitAdverseMedia adverseMedia) {
+            this.adverseMedia = Optional.ofNullable(adverseMedia);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "adverse_media", nulls = Nulls.SKIP)
+        public _FinalStage adverseMedia(Optional<ScreeningHitAdverseMedia> adverseMedia) {
+            this.adverseMedia = adverseMedia;
             return this;
         }
 
@@ -528,6 +582,7 @@ public final class WatchlistScreeningHit {
                     subPrograms,
                     analysis,
                     data,
+                    adverseMedia,
                     additionalProperties);
         }
 
@@ -543,7 +598,8 @@ public final class WatchlistScreeningHit {
                     || key.equalsIgnoreCase("source_uid")
                     || key.equalsIgnoreCase("sub_programs")
                     || key.equalsIgnoreCase("analysis")
-                    || key.equalsIgnoreCase("data")) {
+                    || key.equalsIgnoreCase("data")
+                    || key.equalsIgnoreCase("adverse_media")) {
                 return;
             }
             this.additionalProperties.put(key, value);

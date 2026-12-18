@@ -1,0 +1,210 @@
+{
+  "id": "busver_52xR9LKo77r1Np",
+  "template": {
+    "id": "busvtmp_4FrXJvfQU3zGUR",
+    "version": 2
+  },
+  "client_user_id": "acme-widgets-sandbox-enriched-001",
+  "created_at": "2026-01-15T15:00:00Z",
+  "completed_at": null,
+  "redacted_at": null,
+  "status": "active",
+  "requested_checks": {
+    "include_website_analysis": true,
+    "include_industry_classification": true
+  },
+  "search_terms": {
+    "name": "ACME WIDGETS, LLC",
+    "alternative_names": [
+      "Acme Corporation"
+    ],
+    "address": {
+      "street": "123 Main St",
+      "street2": null,
+      "city": "Anytown",
+      "region": "CA",
+      "postal_code": "90210",
+      "country": "US"
+    },
+    "website": "https://acme.example.com",
+    "phone_number": null,
+    "email_address": null,
+    "tin": "123456789",
+    "officers": [
+      {
+        "name": "John Smith"
+      },
+      {
+        "name": "Jane Doe"
+      }
+    ]
+  },
+  "business_verification": {
+    "status": "waiting_for_prerequisite",
+    "score": null,
+    "name": {
+      "summary": "no_data"
+    },
+    "address": {
+      "summary": "no_data",
+      "validation": null
+    },
+    "tin": {
+      "summary": "no_data",
+      "tin_type": null
+    },
+    "officers": {
+      "summary": "no_data"
+    },
+    "registered_agent": {
+      "summary": "no_data"
+    },
+    "business_details": {
+      "name": null,
+      "alternative_names": [
+        "Acme Widgets"
+      ],
+      "entity_type": null,
+      "incorporation_date": null,
+      "incorporation_jurisdiction": null,
+      "addresses": [
+        {
+          "is_primary": true,
+          "street": "123 Main St.",
+          "street2": "Unit 42",
+          "city": "Pawnee",
+          "region": "IN",
+          "postal_code": "46001",
+          "country": "US",
+          "lat": 40.65,
+          "lon": -86.25,
+          "deliverability": {
+            "is_deliverable": true,
+            "is_cmra": false,
+            "residential_indicator": null,
+            "delivery_type": null
+          },
+          "sources": [
+            "secretary_of_state"
+          ]
+        }
+      ],
+      "phone_numbers": [
+        {
+          "number": "+12345678909"
+        }
+      ],
+      "email_addresses": [
+        {
+          "email_address": "business@example.com"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://example.com"
+        }
+      ],
+      "officers": [
+        {
+          "name": "Leslie Knope",
+          "titles": [
+            "President"
+          ],
+          "jurisdictions": [
+            "IN"
+          ],
+          "sources": [
+            "secretary_of_state"
+          ]
+        }
+      ],
+      "registrations": [
+        {
+          "name": "Acme Corporation",
+          "file_number": "199005290001",
+          "jurisdiction": "IN",
+          "type": null,
+          "status": null,
+          "standing": "In Good Standing",
+          "issue_date": "1990-05-29",
+          "inactive_date": "1990-05-29",
+          "dissolution_date": "1990-05-29",
+          "address": {
+            "street": "123 Main St.",
+            "street2": "Unit 42",
+            "city": "Pawnee",
+            "region": "IN",
+            "postal_code": "46001",
+            "country": "US",
+            "lat": 40.65,
+            "lon": -86.25,
+            "deliverability": {
+              "is_deliverable": true,
+              "is_cmra": false,
+              "residential_indicator": null,
+              "delivery_type": null
+            }
+          },
+          "registered_agent": {
+            "name": "Ron Swanson",
+            "address": {
+              "street": "123 Main St.",
+              "street2": "Unit 42",
+              "city": "Pawnee",
+              "region": "IN",
+              "postal_code": "46001",
+              "country": "US",
+              "lat": 40.65,
+              "lon": -86.25,
+              "deliverability": {
+                "is_deliverable": true,
+                "is_cmra": false,
+                "residential_indicator": null,
+                "delivery_type": null
+              }
+            }
+          },
+          "officers": [
+            {
+              "name": "Leslie Knope",
+              "titles": [
+                "President"
+              ]
+            }
+          ]
+        }
+      ],
+      "industry": {
+        "classification": null
+      },
+      "sec_registrations": [
+        {
+          "cik": "1234567",
+          "tickers": [
+            "ACME"
+          ],
+          "exchanges": [
+            "NYSE"
+          ],
+          "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001234567"
+        }
+      ],
+      "website_analysis": null
+    }
+  },
+  "risk_check": {
+    "status": "waiting_for_prerequisite",
+    "score": null
+  },
+  "watchlist_screening": {
+    "status": "waiting_for_prerequisite",
+    "entity_watchlist_screening_id": null
+  },
+  "request_id": "IhYw3R9KsL2f8Pq",
+  "shareable_url": "https://verify.plaid.com/verify/busver_52xR9LKo77r1Np?key=e004115db797f7cc3083bff3167cba30644ef630fb46f5b086cde6cc3b86a36f",
+  "warnings": [
+    {
+      "warning_code": "TIN_VERIFICATION_UNAVAILABLE"
+    }
+  ]
+}

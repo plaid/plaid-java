@@ -46,15 +46,13 @@ public class UserAccountWireTest {
                 .setBody(TestResources.loadResource("/wire-tests/UserAccountWireTest_testGetSession_response.json")));
         UserAccountSessionGetResponse response = client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build());
+                .getSession(UserAccountSessionGetRequest.builder().build());
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -123,15 +121,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -168,15 +164,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(401).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -213,15 +207,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(429).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -258,15 +250,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -303,15 +293,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
@@ -348,15 +336,13 @@ public class UserAccountWireTest {
         server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
         PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.user()
                 .account()
-                .getSession(UserAccountSessionGetRequest.builder()
-                        .publicToken("public_token")
-                        .build()));
+                .getSession(UserAccountSessionGetRequest.builder().build()));
         RecordedRequest request = server.takeRequest();
         Assertions.assertNotNull(request);
         Assertions.assertEquals("POST", request.getMethod());
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
-        String expectedRequestBody = "" + "{\n" + "  \"public_token\": \"public_token\"\n" + "}";
+        String expectedRequestBody = "" + "{}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");

@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class CraReportScope {
     public static final CraReportScope CLIENT_USER = new CraReportScope(Value.CLIENT_USER, "CLIENT_USER");
 
+    public static final CraReportScope ON_US = new CraReportScope(Value.ON_US, "ON_US");
+
     public static final CraReportScope PLAID_NETWORK = new CraReportScope(Value.PLAID_NETWORK, "PLAID_NETWORK");
 
     private final Value value;
@@ -45,6 +47,8 @@ public final class CraReportScope {
         switch (value) {
             case CLIENT_USER:
                 return visitor.visitClientUser();
+            case ON_US:
+                return visitor.visitOnUs();
             case PLAID_NETWORK:
                 return visitor.visitPlaidNetwork();
             case UNKNOWN:
@@ -58,6 +62,8 @@ public final class CraReportScope {
         switch (value) {
             case "CLIENT_USER":
                 return CLIENT_USER;
+            case "ON_US":
+                return ON_US;
             case "PLAID_NETWORK":
                 return PLAID_NETWORK;
             default:
@@ -70,6 +76,8 @@ public final class CraReportScope {
 
         CLIENT_USER,
 
+        ON_US,
+
         UNKNOWN
     }
 
@@ -77,6 +85,8 @@ public final class CraReportScope {
         T visitPlaidNetwork();
 
         T visitClientUser();
+
+        T visitOnUs();
 
         T visitUnknown(String unknownType);
     }

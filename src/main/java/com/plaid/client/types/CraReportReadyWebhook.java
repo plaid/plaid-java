@@ -153,7 +153,7 @@ public final class CraReportReadyWebhook {
     }
 
     /**
-     * @return Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code>.
+     * @return Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code> with at least one product that succeeded.
      */
     @JsonProperty("failed_products")
     public List<CreditProduct> getFailedProducts() {
@@ -341,7 +341,7 @@ public final class CraReportReadyWebhook {
         _FinalStage addAllSuccessfulProducts(List<CreditProduct> successfulProducts);
 
         /**
-         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code>.</p>
+         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code> with at least one product that succeeded.</p>
          */
         _FinalStage failedProducts(List<CreditProduct> failedProducts);
 
@@ -522,7 +522,7 @@ public final class CraReportReadyWebhook {
         }
 
         /**
-         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code>.</p>
+         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code> with at least one product that succeeded.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -534,7 +534,7 @@ public final class CraReportReadyWebhook {
         }
 
         /**
-         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code>.</p>
+         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code> with at least one product that succeeded.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -544,7 +544,7 @@ public final class CraReportReadyWebhook {
         }
 
         /**
-         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code>.</p>
+         * <p>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <code>errors</code> when calling <code>/cra/report/get</code> with at least one product that succeeded.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "failed_products", nulls = Nulls.SKIP)

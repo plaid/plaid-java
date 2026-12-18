@@ -65,6 +65,9 @@ public final class IdentityVerificationCreateRequest {
         this.additionalProperties = additionalProperties;
     }
 
+    /**
+     * @return A unique ID that identifies the end user in your system. Either a <code>user_id</code> or the <code>client_user_id</code> must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the <code>/link/token/create</code> <code>client_user_id</code> to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the <code>client_user_id</code>.
+     */
     @JsonProperty("client_user_id")
     public Optional<String> getClientUserId() {
         return clientUserId;
@@ -203,6 +206,9 @@ public final class IdentityVerificationCreateRequest {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>A unique ID that identifies the end user in your system. Either a <code>user_id</code> or the <code>client_user_id</code> must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the <code>/link/token/create</code> <code>client_user_id</code> to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the <code>client_user_id</code>.</p>
+         */
         _FinalStage clientUserId(Optional<String> clientUserId);
 
         _FinalStage clientUserId(String clientUserId);
@@ -378,12 +384,19 @@ public final class IdentityVerificationCreateRequest {
             return this;
         }
 
+        /**
+         * <p>A unique ID that identifies the end user in your system. Either a <code>user_id</code> or the <code>client_user_id</code> must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the <code>/link/token/create</code> <code>client_user_id</code> to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the <code>client_user_id</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage clientUserId(String clientUserId) {
             this.clientUserId = Optional.ofNullable(clientUserId);
             return this;
         }
 
+        /**
+         * <p>A unique ID that identifies the end user in your system. Either a <code>user_id</code> or the <code>client_user_id</code> must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the <code>/link/token/create</code> <code>client_user_id</code> to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the <code>client_user_id</code>.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "client_user_id", nulls = Nulls.SKIP)
         public _FinalStage clientUserId(Optional<String> clientUserId) {

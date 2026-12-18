@@ -48,8 +48,9 @@ public class AsyncRawWebhookEventsClient {
      * <code>/beta/webhook_events/list</code> returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first.
      * <p><code>TRANSACTIONS</code> webhooks are not included. To recover Transactions updates, use <a href="https://plaid.com/docs/api/products/transactions/#transactionssync"><code>/transactions/sync</code></a>.</p>
      * <p>To page through events, omit <code>cursor</code> on your first request, then pass the previous response's <code>next_cursor</code> on each later request. Store <code>next_cursor</code> even when <code>has_more</code> is <code>false</code>, so your next poll returns only newer events.</p>
-     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.</p>
+     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 <code>item_ids</code>, and up to 10 values each in <code>webhook_types</code> and <code>webhook_codes</code>.</p>
      * <p>Events older than 7 days are not retained. If your cursor or <code>start_time</code> is older than that, the request fails with <code>WEBHOOK_EVENTS_CURSOR_EXPIRED</code> or <code>WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE</code>.</p>
+     * <p>If a request takes too long, it fails with <code>REQUEST_TIMEOUT</code> (HTTP 504). Retry the request. If it keeps timing out, add <code>item_ids</code>, or remove <code>webhook_types</code>, <code>webhook_codes</code>, and <code>delivery_statuses</code> and filter the returned events yourself. You can keep using the same <code>cursor</code> when you change filters.</p>
      * <p>This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaWebhookEventsListResponse>> list() {
@@ -60,8 +61,9 @@ public class AsyncRawWebhookEventsClient {
      * <code>/beta/webhook_events/list</code> returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first.
      * <p><code>TRANSACTIONS</code> webhooks are not included. To recover Transactions updates, use <a href="https://plaid.com/docs/api/products/transactions/#transactionssync"><code>/transactions/sync</code></a>.</p>
      * <p>To page through events, omit <code>cursor</code> on your first request, then pass the previous response's <code>next_cursor</code> on each later request. Store <code>next_cursor</code> even when <code>has_more</code> is <code>false</code>, so your next poll returns only newer events.</p>
-     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.</p>
+     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 <code>item_ids</code>, and up to 10 values each in <code>webhook_types</code> and <code>webhook_codes</code>.</p>
      * <p>Events older than 7 days are not retained. If your cursor or <code>start_time</code> is older than that, the request fails with <code>WEBHOOK_EVENTS_CURSOR_EXPIRED</code> or <code>WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE</code>.</p>
+     * <p>If a request takes too long, it fails with <code>REQUEST_TIMEOUT</code> (HTTP 504). Retry the request. If it keeps timing out, add <code>item_ids</code>, or remove <code>webhook_types</code>, <code>webhook_codes</code>, and <code>delivery_statuses</code> and filter the returned events yourself. You can keep using the same <code>cursor</code> when you change filters.</p>
      * <p>This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaWebhookEventsListResponse>> list(
@@ -73,8 +75,9 @@ public class AsyncRawWebhookEventsClient {
      * <code>/beta/webhook_events/list</code> returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first.
      * <p><code>TRANSACTIONS</code> webhooks are not included. To recover Transactions updates, use <a href="https://plaid.com/docs/api/products/transactions/#transactionssync"><code>/transactions/sync</code></a>.</p>
      * <p>To page through events, omit <code>cursor</code> on your first request, then pass the previous response's <code>next_cursor</code> on each later request. Store <code>next_cursor</code> even when <code>has_more</code> is <code>false</code>, so your next poll returns only newer events.</p>
-     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.</p>
+     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 <code>item_ids</code>, and up to 10 values each in <code>webhook_types</code> and <code>webhook_codes</code>.</p>
      * <p>Events older than 7 days are not retained. If your cursor or <code>start_time</code> is older than that, the request fails with <code>WEBHOOK_EVENTS_CURSOR_EXPIRED</code> or <code>WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE</code>.</p>
+     * <p>If a request takes too long, it fails with <code>REQUEST_TIMEOUT</code> (HTTP 504). Retry the request. If it keeps timing out, add <code>item_ids</code>, or remove <code>webhook_types</code>, <code>webhook_codes</code>, and <code>delivery_statuses</code> and filter the returned events yourself. You can keep using the same <code>cursor</code> when you change filters.</p>
      * <p>This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaWebhookEventsListResponse>> list(
@@ -86,8 +89,9 @@ public class AsyncRawWebhookEventsClient {
      * <code>/beta/webhook_events/list</code> returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first.
      * <p><code>TRANSACTIONS</code> webhooks are not included. To recover Transactions updates, use <a href="https://plaid.com/docs/api/products/transactions/#transactionssync"><code>/transactions/sync</code></a>.</p>
      * <p>To page through events, omit <code>cursor</code> on your first request, then pass the previous response's <code>next_cursor</code> on each later request. Store <code>next_cursor</code> even when <code>has_more</code> is <code>false</code>, so your next poll returns only newer events.</p>
-     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.</p>
+     * <p>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 <code>item_ids</code>, and up to 10 values each in <code>webhook_types</code> and <code>webhook_codes</code>.</p>
      * <p>Events older than 7 days are not retained. If your cursor or <code>start_time</code> is older than that, the request fails with <code>WEBHOOK_EVENTS_CURSOR_EXPIRED</code> or <code>WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE</code>.</p>
+     * <p>If a request takes too long, it fails with <code>REQUEST_TIMEOUT</code> (HTTP 504). Retry the request. If it keeps timing out, add <code>item_ids</code>, or remove <code>webhook_types</code>, <code>webhook_codes</code>, and <code>delivery_statuses</code> and filter the returned events yourself. You can keep using the same <code>cursor</code> when you change filters.</p>
      * <p>This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaWebhookEventsListResponse>> list(

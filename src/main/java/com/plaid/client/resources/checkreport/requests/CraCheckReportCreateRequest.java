@@ -111,7 +111,7 @@ public final class CraCheckReportCreateRequest {
     }
 
     /**
-     * @return The destination URL to which webhooks will be sent
+     * @return The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.
      */
     @JsonProperty("webhook")
     public String getWebhook() {
@@ -119,7 +119,7 @@ public final class CraCheckReportCreateRequest {
     }
 
     /**
-     * @return The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+     * @return The number of days of data to request for the report. Maximum is 731.
      */
     @JsonProperty("days_requested")
     public int getDaysRequested() {
@@ -334,7 +334,7 @@ public final class CraCheckReportCreateRequest {
 
     public interface WebhookStage {
         /**
-         * <p>The destination URL to which webhooks will be sent</p>
+         * <p>The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.</p>
          */
         DaysRequestedStage webhook(@NotNull String webhook);
 
@@ -343,7 +343,7 @@ public final class CraCheckReportCreateRequest {
 
     public interface DaysRequestedStage {
         /**
-         * <p>The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of data to request for the report. Maximum is 731.</p>
          */
         ConsumerReportPermissiblePurposeStage daysRequested(int daysRequested);
     }
@@ -497,7 +497,7 @@ public final class CraCheckReportCreateRequest {
         }
 
         /**
-         * <p>The destination URL to which webhooks will be sent</p>
+         * <p>The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -508,7 +508,7 @@ public final class CraCheckReportCreateRequest {
         }
 
         /**
-         * <p>The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</p>
+         * <p>The number of days of data to request for the report. Maximum is 731.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

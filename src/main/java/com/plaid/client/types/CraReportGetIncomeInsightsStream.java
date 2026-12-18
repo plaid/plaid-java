@@ -41,6 +41,8 @@ public final class CraReportGetIncomeInsightsStream {
 
     private final List<CraIncomeTransaction> transactions;
 
+    private final int transactionCount;
+
     private final Map<String, Object> additionalProperties;
 
     private CraReportGetIncomeInsightsStream(
@@ -51,6 +53,7 @@ public final class CraReportGetIncomeInsightsStream {
             CraIncomeStreamInsights insights,
             CraIncomeMetrics incomeMetrics,
             List<CraIncomeTransaction> transactions,
+            int transactionCount,
             Map<String, Object> additionalProperties) {
         this.incomeStreamId = incomeStreamId;
         this.startDate = startDate;
@@ -59,6 +62,7 @@ public final class CraReportGetIncomeInsightsStream {
         this.insights = insights;
         this.incomeMetrics = incomeMetrics;
         this.transactions = transactions;
+        this.transactionCount = transactionCount;
         this.additionalProperties = additionalProperties;
     }
 
@@ -121,6 +125,14 @@ public final class CraReportGetIncomeInsightsStream {
         return transactions;
     }
 
+    /**
+     * @return The number of transactions that make up this income stream over the report's requested lookback window (<code>days_requested</code>). Unlike <code>transactions</code>, this is populated for every <code>scope</code>.
+     */
+    @JsonProperty("transaction_count")
+    public int getTransactionCount() {
+        return transactionCount;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("start_date")
     private Optional<LocalDate> _getStartDate() {
@@ -157,7 +169,8 @@ public final class CraReportGetIncomeInsightsStream {
                 && description.equals(other.description)
                 && insights.equals(other.insights)
                 && incomeMetrics.equals(other.incomeMetrics)
-                && transactions.equals(other.transactions);
+                && transactions.equals(other.transactions)
+                && transactionCount == other.transactionCount;
     }
 
     @java.lang.Override
@@ -169,7 +182,8 @@ public final class CraReportGetIncomeInsightsStream {
                 this.description,
                 this.insights,
                 this.incomeMetrics,
-                this.transactions);
+                this.transactions,
+                this.transactionCount);
     }
 
     @java.lang.Override
@@ -195,7 +209,14 @@ public final class CraReportGetIncomeInsightsStream {
     }
 
     public interface IncomeMetricsStage {
-        _FinalStage incomeMetrics(@NotNull CraIncomeMetrics incomeMetrics);
+        TransactionCountStage incomeMetrics(@NotNull CraIncomeMetrics incomeMetrics);
+    }
+
+    public interface TransactionCountStage {
+        /**
+         * <p>The number of transactions that make up this income stream over the report's requested lookback window (<code>days_requested</code>). Unlike <code>transactions</code>, this is populated for every <code>scope</code>.</p>
+         */
+        _FinalStage transactionCount(int transactionCount);
     }
 
     public interface _FinalStage {
@@ -243,12 +264,15 @@ public final class CraReportGetIncomeInsightsStream {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IncomeStreamIdStage, InsightsStage, IncomeMetricsStage, _FinalStage {
+    public static final class Builder
+            implements IncomeStreamIdStage, InsightsStage, IncomeMetricsStage, TransactionCountStage, _FinalStage {
         private String incomeStreamId;
 
         private CraIncomeStreamInsights insights;
 
         private CraIncomeMetrics incomeMetrics;
+
+        private int transactionCount;
 
         private List<CraIncomeTransaction> transactions = new ArrayList<>();
 
@@ -271,6 +295,7 @@ public final class CraReportGetIncomeInsightsStream {
             insights(other.getInsights());
             incomeMetrics(other.getIncomeMetrics());
             transactions(other.getTransactions());
+            transactionCount(other.getTransactionCount());
             return this;
         }
 
@@ -294,8 +319,19 @@ public final class CraReportGetIncomeInsightsStream {
 
         @java.lang.Override
         @JsonSetter("income_metrics")
-        public _FinalStage incomeMetrics(@NotNull CraIncomeMetrics incomeMetrics) {
+        public TransactionCountStage incomeMetrics(@NotNull CraIncomeMetrics incomeMetrics) {
             this.incomeMetrics = Objects.requireNonNull(incomeMetrics, "incomeMetrics must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The number of transactions that make up this income stream over the report's requested lookback window (<code>days_requested</code>). Unlike <code>transactions</code>, this is populated for every <code>scope</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("transaction_count")
+        public _FinalStage transactionCount(int transactionCount) {
+            this.transactionCount = transactionCount;
             return this;
         }
 
@@ -452,6 +488,7 @@ public final class CraReportGetIncomeInsightsStream {
                     insights,
                     incomeMetrics,
                     transactions,
+                    transactionCount,
                     additionalProperties);
         }
 
@@ -463,7 +500,8 @@ public final class CraReportGetIncomeInsightsStream {
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("insights")
                     || key.equalsIgnoreCase("income_metrics")
-                    || key.equalsIgnoreCase("transactions")) {
+                    || key.equalsIgnoreCase("transactions")
+                    || key.equalsIgnoreCase("transaction_count")) {
                 return;
             }
             this.additionalProperties.put(key, value);

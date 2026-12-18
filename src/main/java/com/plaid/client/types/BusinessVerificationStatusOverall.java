@@ -13,6 +13,9 @@ public final class BusinessVerificationStatusOverall {
     public static final BusinessVerificationStatusOverall FAILED =
             new BusinessVerificationStatusOverall(Value.FAILED, "failed");
 
+    public static final BusinessVerificationStatusOverall PENDING_REVIEW =
+            new BusinessVerificationStatusOverall(Value.PENDING_REVIEW, "pending_review");
+
     public static final BusinessVerificationStatusOverall ACTIVE =
             new BusinessVerificationStatusOverall(Value.ACTIVE, "active");
 
@@ -53,6 +56,8 @@ public final class BusinessVerificationStatusOverall {
                 return visitor.visitSuccess();
             case FAILED:
                 return visitor.visitFailed();
+            case PENDING_REVIEW:
+                return visitor.visitPendingReview();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -68,6 +73,8 @@ public final class BusinessVerificationStatusOverall {
                 return SUCCESS;
             case "failed":
                 return FAILED;
+            case "pending_review":
+                return PENDING_REVIEW;
             case "active":
                 return ACTIVE;
             default:
@@ -82,6 +89,8 @@ public final class BusinessVerificationStatusOverall {
 
         FAILED,
 
+        PENDING_REVIEW,
+
         UNKNOWN
     }
 
@@ -91,6 +100,8 @@ public final class BusinessVerificationStatusOverall {
         T visitSuccess();
 
         T visitFailed();
+
+        T visitPendingReview();
 
         T visitUnknown(String unknownType);
     }

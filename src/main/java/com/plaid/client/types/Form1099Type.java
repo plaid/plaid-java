@@ -13,6 +13,8 @@ public final class Form1099Type {
     public static final Form1099Type FORM1099TYPE_MISC =
             new Form1099Type(Value.FORM1099TYPE_MISC, "FORM_1099_TYPE_MISC");
 
+    public static final Form1099Type FORM1099TYPE_NEC = new Form1099Type(Value.FORM1099TYPE_NEC, "FORM_1099_TYPE_NEC");
+
     public static final Form1099Type FORM1099TYPE_K = new Form1099Type(Value.FORM1099TYPE_K, "FORM_1099_TYPE_K");
 
     private final Value value;
@@ -50,6 +52,8 @@ public final class Form1099Type {
                 return visitor.visitForm1099TypeUnknown();
             case FORM1099TYPE_MISC:
                 return visitor.visitForm1099TypeMisc();
+            case FORM1099TYPE_NEC:
+                return visitor.visitForm1099TypeNec();
             case FORM1099TYPE_K:
                 return visitor.visitForm1099TypeK();
             case UNKNOWN:
@@ -65,6 +69,8 @@ public final class Form1099Type {
                 return FORM1099TYPE_UNKNOWN;
             case "FORM_1099_TYPE_MISC":
                 return FORM1099TYPE_MISC;
+            case "FORM_1099_TYPE_NEC":
+                return FORM1099TYPE_NEC;
             case "FORM_1099_TYPE_K":
                 return FORM1099TYPE_K;
             default:
@@ -79,6 +85,8 @@ public final class Form1099Type {
 
         FORM1099TYPE_K,
 
+        FORM1099TYPE_NEC,
+
         UNKNOWN
     }
 
@@ -88,6 +96,8 @@ public final class Form1099Type {
         T visitForm1099TypeMisc();
 
         T visitForm1099TypeK();
+
+        T visitForm1099TypeNec();
 
         T visitUnknown(String unknownType);
     }

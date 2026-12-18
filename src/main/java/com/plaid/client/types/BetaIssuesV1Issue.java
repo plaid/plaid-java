@@ -224,7 +224,7 @@ public final class BetaIssuesV1Issue implements IBetaIssuesV1Issue {
     }
 
     /**
-     * @return The time the issue began, or null when it is unknown. Only populated for incidents.
+     * @return The time the issue began, or null when it is unknown.
      */
     @JsonIgnore
     @java.lang.Override
@@ -479,7 +479,7 @@ public final class BetaIssuesV1Issue implements IBetaIssuesV1Issue {
         _FinalStage estimatedResolutionTime(Nullable<OffsetDateTime> estimatedResolutionTime);
 
         /**
-         * <p>The time the issue began, or null when it is unknown. Only populated for incidents.</p>
+         * <p>The time the issue began, or null when it is unknown.</p>
          */
         _FinalStage startTime(Optional<OffsetDateTime> startTime);
 
@@ -799,7 +799,7 @@ public final class BetaIssuesV1Issue implements IBetaIssuesV1Issue {
         }
 
         /**
-         * <p>The time the issue began, or null when it is unknown. Only populated for incidents.</p>
+         * <p>The time the issue began, or null when it is unknown.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -815,7 +815,7 @@ public final class BetaIssuesV1Issue implements IBetaIssuesV1Issue {
         }
 
         /**
-         * <p>The time the issue began, or null when it is unknown. Only populated for incidents.</p>
+         * <p>The time the issue began, or null when it is unknown.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -825,7 +825,7 @@ public final class BetaIssuesV1Issue implements IBetaIssuesV1Issue {
         }
 
         /**
-         * <p>The time the issue began, or null when it is unknown. Only populated for incidents.</p>
+         * <p>The time the issue began, or null when it is unknown.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "start_time", nulls = Nulls.SKIP)

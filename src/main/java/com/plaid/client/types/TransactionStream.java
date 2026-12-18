@@ -229,6 +229,9 @@ public final class TransactionStream {
         return status;
     }
 
+    /**
+     * @return The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <code>confidence_level</code> is always <code>UNKNOWN</code>. <code>version</code> is the taxonomy version of the returned category. If <code>v2</code> is requested and the category can't be mapped to the <code>v2</code> taxonomy, <code>version</code> is <code>v1</code>.
+     */
     @JsonIgnore
     public Optional<PersonalFinanceCategory> getPersonalFinanceCategory() {
         if (personalFinanceCategory == null) {
@@ -468,6 +471,9 @@ public final class TransactionStream {
 
         _FinalStage addAllTransactionIds(List<String> transactionIds);
 
+        /**
+         * <p>The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <code>confidence_level</code> is always <code>UNKNOWN</code>. <code>version</code> is the taxonomy version of the returned category. If <code>v2</code> is requested and the category can't be mapped to the <code>v2</code> taxonomy, <code>version</code> is <code>v1</code>.</p>
+         */
         _FinalStage personalFinanceCategory(Optional<PersonalFinanceCategory> personalFinanceCategory);
 
         _FinalStage personalFinanceCategory(PersonalFinanceCategory personalFinanceCategory);
@@ -684,6 +690,10 @@ public final class TransactionStream {
             return this;
         }
 
+        /**
+         * <p>The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <code>confidence_level</code> is always <code>UNKNOWN</code>. <code>version</code> is the taxonomy version of the returned category. If <code>v2</code> is requested and the category can't be mapped to the <code>v2</code> taxonomy, <code>version</code> is <code>v1</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage personalFinanceCategory(Nullable<PersonalFinanceCategory> personalFinanceCategory) {
             if (personalFinanceCategory.isNull()) {
@@ -696,12 +706,19 @@ public final class TransactionStream {
             return this;
         }
 
+        /**
+         * <p>The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <code>confidence_level</code> is always <code>UNKNOWN</code>. <code>version</code> is the taxonomy version of the returned category. If <code>v2</code> is requested and the category can't be mapped to the <code>v2</code> taxonomy, <code>version</code> is <code>v1</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage personalFinanceCategory(PersonalFinanceCategory personalFinanceCategory) {
             this.personalFinanceCategory = Optional.ofNullable(personalFinanceCategory);
             return this;
         }
 
+        /**
+         * <p>The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <code>confidence_level</code> is always <code>UNKNOWN</code>. <code>version</code> is the taxonomy version of the returned category. If <code>v2</code> is requested and the category can't be mapped to the <code>v2</code> taxonomy, <code>version</code> is <code>v1</code>.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "personal_finance_category", nulls = Nulls.SKIP)
         public _FinalStage personalFinanceCategory(Optional<PersonalFinanceCategory> personalFinanceCategory) {

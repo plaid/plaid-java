@@ -28,9 +28,15 @@ public final class CheckReportRepairableItem {
 
     private final String errorCode;
 
+    private final Optional<String> errorCodeReason;
+
     private final String errorMessage;
 
     private final Optional<String> displayMessage;
+
+    private final Optional<String> documentationUrl;
+
+    private final Optional<String> suggestedAction;
 
     private final String itemId;
 
@@ -39,14 +45,20 @@ public final class CheckReportRepairableItem {
     private CheckReportRepairableItem(
             PlaidErrorType errorType,
             String errorCode,
+            Optional<String> errorCodeReason,
             String errorMessage,
             Optional<String> displayMessage,
+            Optional<String> documentationUrl,
+            Optional<String> suggestedAction,
             String itemId,
             Map<String, Object> additionalProperties) {
         this.errorType = errorType;
         this.errorCode = errorCode;
+        this.errorCodeReason = errorCodeReason;
         this.errorMessage = errorMessage;
         this.displayMessage = displayMessage;
+        this.documentationUrl = documentationUrl;
+        this.suggestedAction = suggestedAction;
         this.itemId = itemId;
         this.additionalProperties = additionalProperties;
     }
@@ -62,6 +74,22 @@ public final class CheckReportRepairableItem {
     @JsonProperty("error_code")
     public String getErrorCode() {
         return errorCode;
+    }
+
+    /**
+     * @return The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.
+     * <p>Possible values:</p>
+     * <p><code>OAUTH_INVALID_TOKEN</code>: The user's OAuth connection to this institution has been invalidated.</p>
+     * <p><code>OAUTH_CONSENT_EXPIRED</code>: The user's access consent for this OAuth connection to this institution has expired.</p>
+     * <p><code>OAUTH_USER_REVOKED</code>: The user's OAuth connection to this institution is invalid because the user revoked their connection.</p>
+     * <p><code>SANDBOX_ITEM_EXPIRED</code>: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.</p>
+     */
+    @JsonIgnore
+    public Optional<String> getErrorCodeReason() {
+        if (errorCodeReason == null) {
+            return Optional.empty();
+        }
+        return errorCodeReason;
     }
 
     /**
@@ -83,15 +111,46 @@ public final class CheckReportRepairableItem {
         return displayMessage;
     }
 
+    /**
+     * @return The URL of a Plaid documentation page with more information about the error
+     */
+    @JsonProperty("documentation_url")
+    public Optional<String> getDocumentationUrl() {
+        return documentationUrl;
+    }
+
+    /**
+     * @return Suggested steps for resolving the error
+     */
+    @JsonIgnore
+    public Optional<String> getSuggestedAction() {
+        if (suggestedAction == null) {
+            return Optional.empty();
+        }
+        return suggestedAction;
+    }
+
     @JsonProperty("item_id")
     public String getItemId() {
         return itemId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("error_code_reason")
+    private Optional<String> _getErrorCodeReason() {
+        return errorCodeReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("display_message")
     private Optional<String> _getDisplayMessage() {
         return displayMessage;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("suggested_action")
+    private Optional<String> _getSuggestedAction() {
+        return suggestedAction;
     }
 
     @java.lang.Override
@@ -108,14 +167,25 @@ public final class CheckReportRepairableItem {
     private boolean equalTo(CheckReportRepairableItem other) {
         return errorType.equals(other.errorType)
                 && errorCode.equals(other.errorCode)
+                && errorCodeReason.equals(other.errorCodeReason)
                 && errorMessage.equals(other.errorMessage)
                 && displayMessage.equals(other.displayMessage)
+                && documentationUrl.equals(other.documentationUrl)
+                && suggestedAction.equals(other.suggestedAction)
                 && itemId.equals(other.itemId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.errorType, this.errorCode, this.errorMessage, this.displayMessage, this.itemId);
+        return Objects.hash(
+                this.errorType,
+                this.errorCode,
+                this.errorCodeReason,
+                this.errorMessage,
+                this.displayMessage,
+                this.documentationUrl,
+                this.suggestedAction,
+                this.itemId);
     }
 
     @java.lang.Override
@@ -159,6 +229,20 @@ public final class CheckReportRepairableItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.</p>
+         * <p>Possible values:</p>
+         * <p><code>OAUTH_INVALID_TOKEN</code>: The user's OAuth connection to this institution has been invalidated.</p>
+         * <p><code>OAUTH_CONSENT_EXPIRED</code>: The user's access consent for this OAuth connection to this institution has expired.</p>
+         * <p><code>OAUTH_USER_REVOKED</code>: The user's OAuth connection to this institution is invalid because the user revoked their connection.</p>
+         * <p><code>SANDBOX_ITEM_EXPIRED</code>: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.</p>
+         */
+        _FinalStage errorCodeReason(Optional<String> errorCodeReason);
+
+        _FinalStage errorCodeReason(String errorCodeReason);
+
+        _FinalStage errorCodeReason(Nullable<String> errorCodeReason);
+
+        /**
          * <p>A user-friendly representation of the error code. <code>null</code> if the error is not related to user action.</p>
          */
         _FinalStage displayMessage(Optional<String> displayMessage);
@@ -166,6 +250,22 @@ public final class CheckReportRepairableItem {
         _FinalStage displayMessage(String displayMessage);
 
         _FinalStage displayMessage(Nullable<String> displayMessage);
+
+        /**
+         * <p>The URL of a Plaid documentation page with more information about the error</p>
+         */
+        _FinalStage documentationUrl(Optional<String> documentationUrl);
+
+        _FinalStage documentationUrl(String documentationUrl);
+
+        /**
+         * <p>Suggested steps for resolving the error</p>
+         */
+        _FinalStage suggestedAction(Optional<String> suggestedAction);
+
+        _FinalStage suggestedAction(String suggestedAction);
+
+        _FinalStage suggestedAction(Nullable<String> suggestedAction);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -179,7 +279,13 @@ public final class CheckReportRepairableItem {
 
         private String itemId;
 
+        private Optional<String> suggestedAction = Optional.empty();
+
+        private Optional<String> documentationUrl = Optional.empty();
+
         private Optional<String> displayMessage = Optional.empty();
+
+        private Optional<String> errorCodeReason = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -189,8 +295,11 @@ public final class CheckReportRepairableItem {
         public Builder from(CheckReportRepairableItem other) {
             errorType(other.getErrorType());
             errorCode(other.getErrorCode());
+            errorCodeReason(other.getErrorCodeReason());
             errorMessage(other.getErrorMessage());
             displayMessage(other.getDisplayMessage());
+            documentationUrl(other.getDocumentationUrl());
+            suggestedAction(other.getSuggestedAction());
             itemId(other.getItemId());
             return this;
         }
@@ -232,6 +341,62 @@ public final class CheckReportRepairableItem {
         }
 
         /**
+         * <p>Suggested steps for resolving the error</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suggestedAction(Nullable<String> suggestedAction) {
+            if (suggestedAction.isNull()) {
+                this.suggestedAction = null;
+            } else if (suggestedAction.isEmpty()) {
+                this.suggestedAction = Optional.empty();
+            } else {
+                this.suggestedAction = Optional.of(suggestedAction.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Suggested steps for resolving the error</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suggestedAction(String suggestedAction) {
+            this.suggestedAction = Optional.ofNullable(suggestedAction);
+            return this;
+        }
+
+        /**
+         * <p>Suggested steps for resolving the error</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "suggested_action", nulls = Nulls.SKIP)
+        public _FinalStage suggestedAction(Optional<String> suggestedAction) {
+            this.suggestedAction = suggestedAction;
+            return this;
+        }
+
+        /**
+         * <p>The URL of a Plaid documentation page with more information about the error</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage documentationUrl(String documentationUrl) {
+            this.documentationUrl = Optional.ofNullable(documentationUrl);
+            return this;
+        }
+
+        /**
+         * <p>The URL of a Plaid documentation page with more information about the error</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "documentation_url", nulls = Nulls.SKIP)
+        public _FinalStage documentationUrl(Optional<String> documentationUrl) {
+            this.documentationUrl = documentationUrl;
+            return this;
+        }
+
+        /**
          * <p>A user-friendly representation of the error code. <code>null</code> if the error is not related to user action.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -267,18 +432,80 @@ public final class CheckReportRepairableItem {
             return this;
         }
 
+        /**
+         * <p>The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.</p>
+         * <p>Possible values:</p>
+         * <p><code>OAUTH_INVALID_TOKEN</code>: The user's OAuth connection to this institution has been invalidated.</p>
+         * <p><code>OAUTH_CONSENT_EXPIRED</code>: The user's access consent for this OAuth connection to this institution has expired.</p>
+         * <p><code>OAUTH_USER_REVOKED</code>: The user's OAuth connection to this institution is invalid because the user revoked their connection.</p>
+         * <p><code>SANDBOX_ITEM_EXPIRED</code>: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage errorCodeReason(Nullable<String> errorCodeReason) {
+            if (errorCodeReason.isNull()) {
+                this.errorCodeReason = null;
+            } else if (errorCodeReason.isEmpty()) {
+                this.errorCodeReason = Optional.empty();
+            } else {
+                this.errorCodeReason = Optional.of(errorCodeReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.</p>
+         * <p>Possible values:</p>
+         * <p><code>OAUTH_INVALID_TOKEN</code>: The user's OAuth connection to this institution has been invalidated.</p>
+         * <p><code>OAUTH_CONSENT_EXPIRED</code>: The user's access consent for this OAuth connection to this institution has expired.</p>
+         * <p><code>OAUTH_USER_REVOKED</code>: The user's OAuth connection to this institution is invalid because the user revoked their connection.</p>
+         * <p><code>SANDBOX_ITEM_EXPIRED</code>: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage errorCodeReason(String errorCodeReason) {
+            this.errorCodeReason = Optional.ofNullable(errorCodeReason);
+            return this;
+        }
+
+        /**
+         * <p>The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.</p>
+         * <p>Possible values:</p>
+         * <p><code>OAUTH_INVALID_TOKEN</code>: The user's OAuth connection to this institution has been invalidated.</p>
+         * <p><code>OAUTH_CONSENT_EXPIRED</code>: The user's access consent for this OAuth connection to this institution has expired.</p>
+         * <p><code>OAUTH_USER_REVOKED</code>: The user's OAuth connection to this institution is invalid because the user revoked their connection.</p>
+         * <p><code>SANDBOX_ITEM_EXPIRED</code>: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "error_code_reason", nulls = Nulls.SKIP)
+        public _FinalStage errorCodeReason(Optional<String> errorCodeReason) {
+            this.errorCodeReason = errorCodeReason;
+            return this;
+        }
+
         @java.lang.Override
         public CheckReportRepairableItem build() {
             return new CheckReportRepairableItem(
-                    errorType, errorCode, errorMessage, displayMessage, itemId, additionalProperties);
+                    errorType,
+                    errorCode,
+                    errorCodeReason,
+                    errorMessage,
+                    displayMessage,
+                    documentationUrl,
+                    suggestedAction,
+                    itemId,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("error_type")
                     || key.equalsIgnoreCase("error_code")
+                    || key.equalsIgnoreCase("error_code_reason")
                     || key.equalsIgnoreCase("error_message")
                     || key.equalsIgnoreCase("display_message")
+                    || key.equalsIgnoreCase("documentation_url")
+                    || key.equalsIgnoreCase("suggested_action")
                     || key.equalsIgnoreCase("item_id")) {
                 return;
             }

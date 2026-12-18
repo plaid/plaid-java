@@ -5,76 +5,137 @@ package com.plaid.client.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.plaid.client.core.Nullable;
+import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = Owner.Builder.class)
 public final class Owner {
-    private final List<String> names;
+    private final Optional<List<String>> names;
 
-    private final List<PhoneNumber> phoneNumbers;
+    private final Optional<List<PhoneNumber>> phoneNumbers;
 
-    private final List<Email> emails;
+    private final Optional<List<Email>> emails;
 
-    private final List<Address> addresses;
+    private final Optional<List<Address>> addresses;
+
+    private final Optional<String> documentId;
 
     private final Map<String, Object> additionalProperties;
 
     private Owner(
-            List<String> names,
-            List<PhoneNumber> phoneNumbers,
-            List<Email> emails,
-            List<Address> addresses,
+            Optional<List<String>> names,
+            Optional<List<PhoneNumber>> phoneNumbers,
+            Optional<List<Email>> emails,
+            Optional<List<Address>> addresses,
+            Optional<String> documentId,
             Map<String, Object> additionalProperties) {
         this.names = names;
         this.phoneNumbers = phoneNumbers;
         this.emails = emails;
         this.addresses = addresses;
+        this.documentId = documentId;
         this.additionalProperties = additionalProperties;
     }
 
     /**
      * @return A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders.
      * <p>If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's <code>names</code> array.</p>
+     * <p>May be <code>null</code> in Base Reports if no names are returned.</p>
      */
-    @JsonProperty("names")
-    public List<String> getNames() {
+    @JsonIgnore
+    public Optional<List<String>> getNames() {
+        if (names == null) {
+            return Optional.empty();
+        }
         return names;
     }
 
     /**
-     * @return A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
+     * @return A list of phone numbers associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.
      */
-    @JsonProperty("phone_numbers")
-    public List<PhoneNumber> getPhoneNumbers() {
+    @JsonIgnore
+    public Optional<List<PhoneNumber>> getPhoneNumbers() {
+        if (phoneNumbers == null) {
+            return Optional.empty();
+        }
         return phoneNumbers;
     }
 
     /**
-     * @return A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
+     * @return A list of email addresses associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.
      */
-    @JsonProperty("emails")
-    public List<Email> getEmails() {
+    @JsonIgnore
+    public Optional<List<Email>> getEmails() {
+        if (emails == null) {
+            return Optional.empty();
+        }
         return emails;
     }
 
     /**
-     * @return Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.
+     * @return Data about the various addresses associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.
      */
-    @JsonProperty("addresses")
-    public List<Address> getAddresses() {
+    @JsonIgnore
+    public Optional<List<Address>> getAddresses() {
+        if (addresses == null) {
+            return Optional.empty();
+        }
         return addresses;
+    }
+
+    /**
+     * @return Only returned by <code>/identity/documents/uploads/get</code>. The <code>document_id</code> of the entry in <code>documents</code> that this owner information came from, or <code>null</code> if it didn't come from an uploaded document.
+     */
+    @JsonIgnore
+    public Optional<String> getDocumentId() {
+        if (documentId == null) {
+            return Optional.empty();
+        }
+        return documentId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("names")
+    private Optional<List<String>> _getNames() {
+        return names;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("phone_numbers")
+    private Optional<List<PhoneNumber>> _getPhoneNumbers() {
+        return phoneNumbers;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("emails")
+    private Optional<List<Email>> _getEmails() {
+        return emails;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("addresses")
+    private Optional<List<Address>> _getAddresses() {
+        return addresses;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("document_id")
+    private Optional<String> _getDocumentId() {
+        return documentId;
     }
 
     @java.lang.Override
@@ -92,12 +153,13 @@ public final class Owner {
         return names.equals(other.names)
                 && phoneNumbers.equals(other.phoneNumbers)
                 && emails.equals(other.emails)
-                && addresses.equals(other.addresses);
+                && addresses.equals(other.addresses)
+                && documentId.equals(other.documentId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.names, this.phoneNumbers, this.emails, this.addresses);
+        return Objects.hash(this.names, this.phoneNumbers, this.emails, this.addresses, this.documentId);
     }
 
     @java.lang.Override
@@ -111,13 +173,15 @@ public final class Owner {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private List<String> names = new ArrayList<>();
+        private Optional<List<String>> names = Optional.empty();
 
-        private List<PhoneNumber> phoneNumbers = new ArrayList<>();
+        private Optional<List<PhoneNumber>> phoneNumbers = Optional.empty();
 
-        private List<Email> emails = new ArrayList<>();
+        private Optional<List<Email>> emails = Optional.empty();
 
-        private List<Address> addresses = new ArrayList<>();
+        private Optional<List<Address>> addresses = Optional.empty();
+
+        private Optional<String> documentId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -128,108 +192,139 @@ public final class Owner {
             phoneNumbers(other.getPhoneNumbers());
             emails(other.getEmails());
             addresses(other.getAddresses());
+            documentId(other.getDocumentId());
             return this;
         }
 
         /**
          * <p>A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders.</p>
          * <p>If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's <code>names</code> array.</p>
+         * <p>May be <code>null</code> in Base Reports if no names are returned.</p>
          */
         @JsonSetter(value = "names", nulls = Nulls.SKIP)
+        public Builder names(Optional<List<String>> names) {
+            this.names = names;
+            return this;
+        }
+
         public Builder names(List<String> names) {
-            this.names.clear();
-            if (names != null) {
-                this.names.addAll(names);
-            }
+            this.names = Optional.ofNullable(names);
             return this;
         }
 
-        public Builder addNames(String names) {
-            this.names.add(names);
-            return this;
-        }
-
-        public Builder addAllNames(List<String> names) {
-            if (names != null) {
-                this.names.addAll(names);
+        public Builder names(Nullable<List<String>> names) {
+            if (names.isNull()) {
+                this.names = null;
+            } else if (names.isEmpty()) {
+                this.names = Optional.empty();
+            } else {
+                this.names = Optional.of(names.get());
             }
             return this;
         }
 
         /**
-         * <p>A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.</p>
+         * <p>A list of phone numbers associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.</p>
          */
         @JsonSetter(value = "phone_numbers", nulls = Nulls.SKIP)
+        public Builder phoneNumbers(Optional<List<PhoneNumber>> phoneNumbers) {
+            this.phoneNumbers = phoneNumbers;
+            return this;
+        }
+
         public Builder phoneNumbers(List<PhoneNumber> phoneNumbers) {
-            this.phoneNumbers.clear();
-            if (phoneNumbers != null) {
-                this.phoneNumbers.addAll(phoneNumbers);
-            }
+            this.phoneNumbers = Optional.ofNullable(phoneNumbers);
             return this;
         }
 
-        public Builder addPhoneNumbers(PhoneNumber phoneNumbers) {
-            this.phoneNumbers.add(phoneNumbers);
-            return this;
-        }
-
-        public Builder addAllPhoneNumbers(List<PhoneNumber> phoneNumbers) {
-            if (phoneNumbers != null) {
-                this.phoneNumbers.addAll(phoneNumbers);
+        public Builder phoneNumbers(Nullable<List<PhoneNumber>> phoneNumbers) {
+            if (phoneNumbers.isNull()) {
+                this.phoneNumbers = null;
+            } else if (phoneNumbers.isEmpty()) {
+                this.phoneNumbers = Optional.empty();
+            } else {
+                this.phoneNumbers = Optional.of(phoneNumbers.get());
             }
             return this;
         }
 
         /**
-         * <p>A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.</p>
+         * <p>A list of email addresses associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.</p>
          */
         @JsonSetter(value = "emails", nulls = Nulls.SKIP)
+        public Builder emails(Optional<List<Email>> emails) {
+            this.emails = emails;
+            return this;
+        }
+
         public Builder emails(List<Email> emails) {
-            this.emails.clear();
-            if (emails != null) {
-                this.emails.addAll(emails);
-            }
+            this.emails = Optional.ofNullable(emails);
             return this;
         }
 
-        public Builder addEmails(Email emails) {
-            this.emails.add(emails);
-            return this;
-        }
-
-        public Builder addAllEmails(List<Email> emails) {
-            if (emails != null) {
-                this.emails.addAll(emails);
+        public Builder emails(Nullable<List<Email>> emails) {
+            if (emails.isNull()) {
+                this.emails = null;
+            } else if (emails.isEmpty()) {
+                this.emails = Optional.empty();
+            } else {
+                this.emails = Optional.of(emails.get());
             }
             return this;
         }
 
         /**
-         * <p>Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution.</p>
+         * <p>Data about the various addresses associated with the account by the financial institution. May be an empty array, or <code>null</code> in some responses, if no relevant information is returned from the financial institution.</p>
          */
         @JsonSetter(value = "addresses", nulls = Nulls.SKIP)
+        public Builder addresses(Optional<List<Address>> addresses) {
+            this.addresses = addresses;
+            return this;
+        }
+
         public Builder addresses(List<Address> addresses) {
-            this.addresses.clear();
-            if (addresses != null) {
-                this.addresses.addAll(addresses);
+            this.addresses = Optional.ofNullable(addresses);
+            return this;
+        }
+
+        public Builder addresses(Nullable<List<Address>> addresses) {
+            if (addresses.isNull()) {
+                this.addresses = null;
+            } else if (addresses.isEmpty()) {
+                this.addresses = Optional.empty();
+            } else {
+                this.addresses = Optional.of(addresses.get());
             }
             return this;
         }
 
-        public Builder addAddresses(Address addresses) {
-            this.addresses.add(addresses);
+        /**
+         * <p>Only returned by <code>/identity/documents/uploads/get</code>. The <code>document_id</code> of the entry in <code>documents</code> that this owner information came from, or <code>null</code> if it didn't come from an uploaded document.</p>
+         */
+        @JsonSetter(value = "document_id", nulls = Nulls.SKIP)
+        public Builder documentId(Optional<String> documentId) {
+            this.documentId = documentId;
             return this;
         }
 
-        public Builder addAllAddresses(List<Address> addresses) {
-            if (addresses != null) {
-                this.addresses.addAll(addresses);
+        public Builder documentId(String documentId) {
+            this.documentId = Optional.ofNullable(documentId);
+            return this;
+        }
+
+        public Builder documentId(Nullable<String> documentId) {
+            if (documentId.isNull()) {
+                this.documentId = null;
+            } else if (documentId.isEmpty()) {
+                this.documentId = Optional.empty();
+            } else {
+                this.documentId = Optional.of(documentId.get());
             }
             return this;
         }
 
         public Owner build() {
-            return new Owner(names, phoneNumbers, emails, addresses, additionalProperties);
+            return new Owner(names, phoneNumbers, emails, addresses, documentId, additionalProperties);
         }
 
         @JsonAnySetter
@@ -237,7 +332,8 @@ public final class Owner {
             if (key.equalsIgnoreCase("names")
                     || key.equalsIgnoreCase("phone_numbers")
                     || key.equalsIgnoreCase("emails")
-                    || key.equalsIgnoreCase("addresses")) {
+                    || key.equalsIgnoreCase("addresses")
+                    || key.equalsIgnoreCase("document_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -53,7 +53,6 @@ public class AsyncRawCashflowReportClient {
     /**
      * <code>/cashflow_report/refresh</code> is an endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item (given an <code>item_id</code>). The Item must already have Cashflow Report added as a product in order to call <code>/cashflow_report/refresh</code>.
      * <p>After calling <code>/cashflow_report/refresh</code>, Plaid will fire a webhook <code>CASHFLOW_REPORT_READY</code> alerting clients that new transactions data can then be ingested via <code>/cashflow_report/get</code> or the webhook will contain an error code informing there was an error in refreshing transactions data.</p>
-     * <p>Note that the <code>/cashflow_report/refresh</code> endpoint is not supported for Capital One (<code>ins_128026</code>) non-depository accounts and will result in a <code>PRODUCTS_NOT_SUPPORTED</code> error if called on an Item that contains only non-depository accounts from that institution.</p>
      * <p>As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but up to 30 seconds or more). If you encounter errors, you may find it necessary to adjust your timeout period for requests.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<CashflowReportRefreshResponse>> refresh(
@@ -64,7 +63,6 @@ public class AsyncRawCashflowReportClient {
     /**
      * <code>/cashflow_report/refresh</code> is an endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item (given an <code>item_id</code>). The Item must already have Cashflow Report added as a product in order to call <code>/cashflow_report/refresh</code>.
      * <p>After calling <code>/cashflow_report/refresh</code>, Plaid will fire a webhook <code>CASHFLOW_REPORT_READY</code> alerting clients that new transactions data can then be ingested via <code>/cashflow_report/get</code> or the webhook will contain an error code informing there was an error in refreshing transactions data.</p>
-     * <p>Note that the <code>/cashflow_report/refresh</code> endpoint is not supported for Capital One (<code>ins_128026</code>) non-depository accounts and will result in a <code>PRODUCTS_NOT_SUPPORTED</code> error if called on an Item that contains only non-depository accounts from that institution.</p>
      * <p>As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but up to 30 seconds or more). If you encounter errors, you may find it necessary to adjust your timeout period for requests.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<CashflowReportRefreshResponse>> refresh(

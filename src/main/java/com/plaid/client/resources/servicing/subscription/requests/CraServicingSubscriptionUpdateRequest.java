@@ -15,8 +15,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.plaid.client.core.Nullable;
 import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
+import com.plaid.client.types.CraReportProduct;
 import com.plaid.client.types.CraServicingSubscriptionUpdateRequestResettableField;
-import com.plaid.client.types.CraSubscriptionProductConfig;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +31,9 @@ public final class CraServicingSubscriptionUpdateRequest {
 
     private final Optional<String> webhook;
 
-    private final Optional<List<CraSubscriptionProductConfig>> products;
+    private final Optional<List<CraReportProduct>> products;
+
+    private final Optional<Integer> daysRequested;
 
     private final Optional<List<CraServicingSubscriptionUpdateRequestResettableField>> resetFields;
 
@@ -40,12 +42,14 @@ public final class CraServicingSubscriptionUpdateRequest {
     private CraServicingSubscriptionUpdateRequest(
             String subscriptionId,
             Optional<String> webhook,
-            Optional<List<CraSubscriptionProductConfig>> products,
+            Optional<List<CraReportProduct>> products,
+            Optional<Integer> daysRequested,
             Optional<List<CraServicingSubscriptionUpdateRequestResettableField>> resetFields,
             Map<String, Object> additionalProperties) {
         this.subscriptionId = subscriptionId;
         this.webhook = webhook;
         this.products = products;
+        this.daysRequested = daysRequested;
         this.resetFields = resetFields;
         this.additionalProperties = additionalProperties;
     }
@@ -64,11 +68,22 @@ public final class CraServicingSubscriptionUpdateRequest {
     }
 
     /**
-     * @return The products included in this subscription. If provided, this replaces the subscription's entire product list.
+     * @return The products included in this subscription. If provided, this replaces the subscription's entire product list. <code>options</code> are not supported for <code>cra_base_report</code> on servicing subscriptions.
      */
     @JsonProperty("products")
-    public Optional<List<CraSubscriptionProductConfig>> getProducts() {
+    public Optional<List<CraReportProduct>> getProducts() {
         return products;
+    }
+
+    /**
+     * @return The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <code>cadence</code>; must be null or omitted otherwise.
+     */
+    @JsonIgnore
+    public Optional<Integer> getDaysRequested() {
+        if (daysRequested == null) {
+            return Optional.empty();
+        }
+        return daysRequested;
     }
 
     @JsonIgnore
@@ -77,6 +92,12 @@ public final class CraServicingSubscriptionUpdateRequest {
             return Optional.empty();
         }
         return resetFields;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("days_requested")
+    private Optional<Integer> _getDaysRequested() {
+        return daysRequested;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -101,12 +122,13 @@ public final class CraServicingSubscriptionUpdateRequest {
         return subscriptionId.equals(other.subscriptionId)
                 && webhook.equals(other.webhook)
                 && products.equals(other.products)
+                && daysRequested.equals(other.daysRequested)
                 && resetFields.equals(other.resetFields);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.subscriptionId, this.webhook, this.products, this.resetFields);
+        return Objects.hash(this.subscriptionId, this.webhook, this.products, this.daysRequested, this.resetFields);
     }
 
     @java.lang.Override
@@ -139,11 +161,20 @@ public final class CraServicingSubscriptionUpdateRequest {
         _FinalStage webhook(String webhook);
 
         /**
-         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list.</p>
+         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list. <code>options</code> are not supported for <code>cra_base_report</code> on servicing subscriptions.</p>
          */
-        _FinalStage products(Optional<List<CraSubscriptionProductConfig>> products);
+        _FinalStage products(Optional<List<CraReportProduct>> products);
 
-        _FinalStage products(List<CraSubscriptionProductConfig> products);
+        _FinalStage products(List<CraReportProduct> products);
+
+        /**
+         * <p>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <code>cadence</code>; must be null or omitted otherwise.</p>
+         */
+        _FinalStage daysRequested(Optional<Integer> daysRequested);
+
+        _FinalStage daysRequested(Integer daysRequested);
+
+        _FinalStage daysRequested(Nullable<Integer> daysRequested);
 
         _FinalStage resetFields(Optional<List<CraServicingSubscriptionUpdateRequestResettableField>> resetFields);
 
@@ -158,7 +189,9 @@ public final class CraServicingSubscriptionUpdateRequest {
 
         private Optional<List<CraServicingSubscriptionUpdateRequestResettableField>> resetFields = Optional.empty();
 
-        private Optional<List<CraSubscriptionProductConfig>> products = Optional.empty();
+        private Optional<Integer> daysRequested = Optional.empty();
+
+        private Optional<List<CraReportProduct>> products = Optional.empty();
 
         private Optional<String> webhook = Optional.empty();
 
@@ -171,6 +204,7 @@ public final class CraServicingSubscriptionUpdateRequest {
             subscriptionId(other.getSubscriptionId());
             webhook(other.getWebhook());
             products(other.getProducts());
+            daysRequested(other.getDaysRequested());
             resetFields(other.getResetFields());
             return this;
         }
@@ -210,21 +244,57 @@ public final class CraServicingSubscriptionUpdateRequest {
         }
 
         /**
-         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list.</p>
+         * <p>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <code>cadence</code>; must be null or omitted otherwise.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage products(List<CraSubscriptionProductConfig> products) {
+        public _FinalStage daysRequested(Nullable<Integer> daysRequested) {
+            if (daysRequested.isNull()) {
+                this.daysRequested = null;
+            } else if (daysRequested.isEmpty()) {
+                this.daysRequested = Optional.empty();
+            } else {
+                this.daysRequested = Optional.of(daysRequested.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <code>cadence</code>; must be null or omitted otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage daysRequested(Integer daysRequested) {
+            this.daysRequested = Optional.ofNullable(daysRequested);
+            return this;
+        }
+
+        /**
+         * <p>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <code>cadence</code>; must be null or omitted otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "days_requested", nulls = Nulls.SKIP)
+        public _FinalStage daysRequested(Optional<Integer> daysRequested) {
+            this.daysRequested = daysRequested;
+            return this;
+        }
+
+        /**
+         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list. <code>options</code> are not supported for <code>cra_base_report</code> on servicing subscriptions.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage products(List<CraReportProduct> products) {
             this.products = Optional.ofNullable(products);
             return this;
         }
 
         /**
-         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list.</p>
+         * <p>The products included in this subscription. If provided, this replaces the subscription's entire product list. <code>options</code> are not supported for <code>cra_base_report</code> on servicing subscriptions.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "products", nulls = Nulls.SKIP)
-        public _FinalStage products(Optional<List<CraSubscriptionProductConfig>> products) {
+        public _FinalStage products(Optional<List<CraReportProduct>> products) {
             this.products = products;
             return this;
         }
@@ -252,7 +322,7 @@ public final class CraServicingSubscriptionUpdateRequest {
         @java.lang.Override
         public CraServicingSubscriptionUpdateRequest build() {
             return new CraServicingSubscriptionUpdateRequest(
-                    subscriptionId, webhook, products, resetFields, additionalProperties);
+                    subscriptionId, webhook, products, daysRequested, resetFields, additionalProperties);
         }
 
         @JsonAnySetter
@@ -260,6 +330,7 @@ public final class CraServicingSubscriptionUpdateRequest {
             if (key.equalsIgnoreCase("subscription_id")
                     || key.equalsIgnoreCase("webhook")
                     || key.equalsIgnoreCase("products")
+                    || key.equalsIgnoreCase("days_requested")
                     || key.equalsIgnoreCase("reset_fields")) {
                 return;
             }

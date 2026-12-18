@@ -37,7 +37,7 @@ public final class CraReportGetReport {
 
     private final CraReportDecisionStage decisionStage;
 
-    private final CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose;
+    private final Optional<CraReportGetReportConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose;
 
     private final List<CraReportGetResponseProduct> products;
 
@@ -49,7 +49,7 @@ public final class CraReportGetReport {
             OffsetDateTime retrievedTime,
             CraReportScope scope,
             CraReportDecisionStage decisionStage,
-            CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose,
+            Optional<CraReportGetReportConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose,
             List<CraReportGetResponseProduct> products,
             Map<String, Object> additionalProperties) {
         this.reportId = reportId;
@@ -104,6 +104,8 @@ public final class CraReportGetReport {
 
     /**
      * @return Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.
+     * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+     * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
      * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
      * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
      * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
@@ -111,9 +113,10 @@ public final class CraReportGetReport {
      * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
      * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
      * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+     * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
      */
     @JsonProperty("consumer_report_permissible_purpose")
-    public CraReportGetReportConsumerReportPermissiblePurpose getConsumerReportPermissiblePurpose() {
+    public Optional<CraReportGetReportConsumerReportPermissiblePurpose> getConsumerReportPermissiblePurpose() {
         return consumerReportPermissiblePurpose;
     }
 
@@ -193,22 +196,7 @@ public final class CraReportGetReport {
     }
 
     public interface DecisionStageStage {
-        ConsumerReportPermissiblePurposeStage decisionStage(@NotNull CraReportDecisionStage decisionStage);
-    }
-
-    public interface ConsumerReportPermissiblePurposeStage {
-        /**
-         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
-         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
-         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
-         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
-         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
-         */
-        _FinalStage consumerReportPermissiblePurpose(
-                @NotNull CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose);
+        _FinalStage decisionStage(@NotNull CraReportDecisionStage decisionStage);
     }
 
     public interface _FinalStage {
@@ -237,6 +225,25 @@ public final class CraReportGetReport {
         _FinalStage clientReportId(Nullable<String> clientReportId);
 
         /**
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         */
+        _FinalStage consumerReportPermissiblePurpose(
+                Optional<CraReportGetReportConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose);
+
+        _FinalStage consumerReportPermissiblePurpose(
+                CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose);
+
+        /**
          * <p>Per-product report data. Each entry corresponds to one requested product.</p>
          */
         _FinalStage products(List<CraReportGetResponseProduct> products);
@@ -247,21 +254,17 @@ public final class CraReportGetReport {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements RetrievedTimeStage,
-                    ScopeStage,
-                    DecisionStageStage,
-                    ConsumerReportPermissiblePurposeStage,
-                    _FinalStage {
+    public static final class Builder implements RetrievedTimeStage, ScopeStage, DecisionStageStage, _FinalStage {
         private OffsetDateTime retrievedTime;
 
         private CraReportScope scope;
 
         private CraReportDecisionStage decisionStage;
 
-        private CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose;
-
         private List<CraReportGetResponseProduct> products = new ArrayList<>();
+
+        private Optional<CraReportGetReportConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose =
+                Optional.empty();
 
         private Optional<String> clientReportId = Optional.empty();
 
@@ -303,28 +306,8 @@ public final class CraReportGetReport {
 
         @java.lang.Override
         @JsonSetter("decision_stage")
-        public ConsumerReportPermissiblePurposeStage decisionStage(@NotNull CraReportDecisionStage decisionStage) {
+        public _FinalStage decisionStage(@NotNull CraReportDecisionStage decisionStage) {
             this.decisionStage = Objects.requireNonNull(decisionStage, "decisionStage must not be null");
-            return this;
-        }
-
-        /**
-         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
-         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
-         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
-         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
-         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("consumer_report_permissible_purpose")
-        public _FinalStage consumerReportPermissiblePurpose(
-                @NotNull CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose) {
-            this.consumerReportPermissiblePurpose = Objects.requireNonNull(
-                    consumerReportPermissiblePurpose, "consumerReportPermissiblePurpose must not be null");
             return this;
         }
 
@@ -360,6 +343,48 @@ public final class CraReportGetReport {
             if (products != null) {
                 this.products.addAll(products);
             }
+            return this;
+        }
+
+        /**
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage consumerReportPermissiblePurpose(
+                CraReportGetReportConsumerReportPermissiblePurpose consumerReportPermissiblePurpose) {
+            this.consumerReportPermissiblePurpose = Optional.ofNullable(consumerReportPermissiblePurpose);
+            return this;
+        }
+
+        /**
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "consumer_report_permissible_purpose", nulls = Nulls.SKIP)
+        public _FinalStage consumerReportPermissiblePurpose(
+                Optional<CraReportGetReportConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose) {
+            this.consumerReportPermissiblePurpose = consumerReportPermissiblePurpose;
             return this;
         }
 

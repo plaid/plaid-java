@@ -40,7 +40,7 @@ public final class AssetReportAuditCopyCreateRequest {
     }
 
     /**
-     * @return The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report.
+     * @return The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.
      */
     @JsonProperty("auditor_id")
     public Optional<String> getAuditorId() {
@@ -90,7 +90,7 @@ public final class AssetReportAuditCopyCreateRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report.</p>
+         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.</p>
          */
         _FinalStage auditorId(Optional<String> auditorId);
 
@@ -122,7 +122,7 @@ public final class AssetReportAuditCopyCreateRequest {
         }
 
         /**
-         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report.</p>
+         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -132,7 +132,7 @@ public final class AssetReportAuditCopyCreateRequest {
         }
 
         /**
-         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report.</p>
+         * <p>The <code>auditor_id</code> of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "auditor_id", nulls = Nulls.SKIP)

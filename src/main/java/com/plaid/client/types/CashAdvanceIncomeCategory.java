@@ -33,7 +33,7 @@ public final class CashAdvanceIncomeCategory {
     }
 
     /**
-     * @return The primary income category, for example <code>EARNED_INCOME</code>, <code>RETIREMENT</code>, or <code>BENEFITS</code>. <code>null</code> if the category could not be determined.
+     * @return The primary income category: <code>EARNED_INCOME</code>, <code>RETIREMENT</code>, or <code>BENEFITS</code>. Only streams in these categories are returned.
      */
     @JsonIgnore
     public Optional<String> getPrimary() {
@@ -92,7 +92,7 @@ public final class CashAdvanceIncomeCategory {
         }
 
         /**
-         * <p>The primary income category, for example <code>EARNED_INCOME</code>, <code>RETIREMENT</code>, or <code>BENEFITS</code>. <code>null</code> if the category could not be determined.</p>
+         * <p>The primary income category: <code>EARNED_INCOME</code>, <code>RETIREMENT</code>, or <code>BENEFITS</code>. Only streams in these categories are returned.</p>
          */
         @JsonSetter(value = "primary", nulls = Nulls.SKIP)
         public Builder primary(Optional<String> primary) {

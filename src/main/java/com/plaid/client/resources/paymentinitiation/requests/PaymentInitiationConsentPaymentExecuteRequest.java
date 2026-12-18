@@ -77,7 +77,7 @@ public final class PaymentInitiationConsentPaymentExecuteRequest {
     }
 
     /**
-     * @return A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+     * @return A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <code>reference</code> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <code>reference</code> and returns the value it sent as <code>adjusted_reference</code> in <code>/payment_initiation/payment/get</code> and the <code>PAYMENT_STATUS_UPDATE</code> webhook.
      * If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
      * Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
      * Both the originally provided and automatically adjusted references (if any) can be found in the <code>reference</code> and <code>adjusted_reference</code> fields, respectively.
@@ -181,7 +181,7 @@ public final class PaymentInitiationConsentPaymentExecuteRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <code>reference</code> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <code>reference</code> and returns the value it sent as <code>adjusted_reference</code> in <code>/payment_initiation/payment/get</code> and the <code>PAYMENT_STATUS_UPDATE</code> webhook.
          * If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
          * Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
          * Both the originally provided and automatically adjusted references (if any) can be found in the <code>reference</code> and <code>adjusted_reference</code> fields, respectively.</p>
@@ -318,7 +318,7 @@ public final class PaymentInitiationConsentPaymentExecuteRequest {
         }
 
         /**
-         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <code>reference</code> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <code>reference</code> and returns the value it sent as <code>adjusted_reference</code> in <code>/payment_initiation/payment/get</code> and the <code>PAYMENT_STATUS_UPDATE</code> webhook.
          * If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
          * Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
          * Both the originally provided and automatically adjusted references (if any) can be found in the <code>reference</code> and <code>adjusted_reference</code> fields, respectively.</p>
@@ -337,7 +337,7 @@ public final class PaymentInitiationConsentPaymentExecuteRequest {
         }
 
         /**
-         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <code>reference</code> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <code>reference</code> and returns the value it sent as <code>adjusted_reference</code> in <code>/payment_initiation/payment/get</code> and the <code>PAYMENT_STATUS_UPDATE</code> webhook.
          * If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
          * Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
          * Both the originally provided and automatically adjusted references (if any) can be found in the <code>reference</code> and <code>adjusted_reference</code> fields, respectively.</p>
@@ -350,7 +350,7 @@ public final class PaymentInitiationConsentPaymentExecuteRequest {
         }
 
         /**
-         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).
+         * <p>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <code>reference</code> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <code>reference</code> and returns the value it sent as <code>adjusted_reference</code> in <code>/payment_initiation/payment/get</code> and the <code>PAYMENT_STATUS_UPDATE</code> webhook.
          * If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.
          * Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.
          * Both the originally provided and automatically adjusted references (if any) can be found in the <code>reference</code> and <code>adjusted_reference</code> fields, respectively.</p>

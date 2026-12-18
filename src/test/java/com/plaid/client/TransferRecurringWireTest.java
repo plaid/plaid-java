@@ -615,7 +615,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -639,7 +639,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"
@@ -694,7 +694,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -718,7 +718,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"
@@ -773,7 +773,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -797,7 +797,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"
@@ -852,7 +852,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -876,7 +876,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"
@@ -931,7 +931,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -955,7 +955,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"
@@ -1010,7 +1010,7 @@ public class TransferRecurringWireTest {
                                 .type(TransferType.DEBIT)
                                 .network(TransferRecurringNetwork.ACH)
                                 .amount("amount")
-                                .description("description")
+                                .description("x")
                                 .schedule(TransferRecurringSchedule.builder()
                                         .intervalUnit(TransferScheduleIntervalUnit.WEEK)
                                         .intervalCount(1)
@@ -1034,7 +1034,7 @@ public class TransferRecurringWireTest {
                 + "  \"type\": \"debit\",\n"
                 + "  \"network\": \"ach\",\n"
                 + "  \"amount\": \"amount\",\n"
-                + "  \"description\": \"description\",\n"
+                + "  \"description\": \"x\",\n"
                 + "  \"schedule\": {\n"
                 + "    \"interval_unit\": \"week\",\n"
                 + "    \"interval_count\": 1,\n"

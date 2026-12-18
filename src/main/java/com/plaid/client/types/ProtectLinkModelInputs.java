@@ -43,7 +43,7 @@ public final class ProtectLinkModelInputs {
     }
 
     /**
-     * @return Controls whether transaction extraction must be complete before scoring. If <code>false</code> (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If <code>true</code>, returns HTTP 400 with <code>error_type</code> = <code>INVALID_REQUEST</code> and <code>error_code</code> = <code>FAILED_PRECONDITION</code> if extraction is still in progress; once data is ready a score will be returned normally.
+     * @return Deprecated. For Trust Index Link session models, Plaid ignores this field.
      */
     @JsonProperty("require_extracted_data")
     public Optional<Boolean> getRequireExtractedData() {
@@ -96,7 +96,7 @@ public final class ProtectLinkModelInputs {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Controls whether transaction extraction must be complete before scoring. If <code>false</code> (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If <code>true</code>, returns HTTP 400 with <code>error_type</code> = <code>INVALID_REQUEST</code> and <code>error_code</code> = <code>FAILED_PRECONDITION</code> if extraction is still in progress; once data is ready a score will be returned normally.</p>
+         * <p>Deprecated. For Trust Index Link session models, Plaid ignores this field.</p>
          */
         _FinalStage requireExtractedData(Optional<Boolean> requireExtractedData);
 
@@ -132,7 +132,7 @@ public final class ProtectLinkModelInputs {
         }
 
         /**
-         * <p>Controls whether transaction extraction must be complete before scoring. If <code>false</code> (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If <code>true</code>, returns HTTP 400 with <code>error_type</code> = <code>INVALID_REQUEST</code> and <code>error_code</code> = <code>FAILED_PRECONDITION</code> if extraction is still in progress; once data is ready a score will be returned normally.</p>
+         * <p>Deprecated. For Trust Index Link session models, Plaid ignores this field.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -142,7 +142,7 @@ public final class ProtectLinkModelInputs {
         }
 
         /**
-         * <p>Controls whether transaction extraction must be complete before scoring. If <code>false</code> (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If <code>true</code>, returns HTTP 400 with <code>error_type</code> = <code>INVALID_REQUEST</code> and <code>error_code</code> = <code>FAILED_PRECONDITION</code> if extraction is still in progress; once data is ready a score will be returned normally.</p>
+         * <p>Deprecated. For Trust Index Link session models, Plaid ignores this field.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "require_extracted_data", nulls = Nulls.SKIP)

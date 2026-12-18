@@ -29,7 +29,7 @@ public final class BetaIssuesV1UnsubscribeRequest {
     }
 
     /**
-     * @return The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.
+     * @return The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.
      */
     @JsonProperty("issue_id")
     public String getIssueId() {
@@ -67,7 +67,7 @@ public final class BetaIssuesV1UnsubscribeRequest {
 
     public interface IssueIdStage {
         /**
-         * <p>The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.</p>
+         * <p>The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.</p>
          */
         _FinalStage issueId(@NotNull String issueId);
 
@@ -97,7 +97,7 @@ public final class BetaIssuesV1UnsubscribeRequest {
         }
 
         /**
-         * <p>The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from.</p>
+         * <p>The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

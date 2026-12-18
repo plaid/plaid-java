@@ -88,7 +88,7 @@ public class AsyncSandboxClient {
 
     /**
      * Use the <code>/sandbox/transactions/create</code> endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time.
-     * <p>This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to <code>/transactions/get</code> and <code>/transactions/sync</code>.</p>
+     * <p>This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next <code>/transactions/sync</code> response without a call to <code>/transactions/refresh</code>, and persist across subsequent calls to <code>/transactions/get</code> and <code>/transactions/sync</code>.</p>
      * <p>Each transaction is added to the account named by its <code>account_id</code>. When <code>account_id</code> is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its <code>override_accounts</code>, or its first account if it has no depository account.</p>
      */
     public CompletableFuture<SandboxTransactionsCreateResponse> createTransactions(
@@ -106,7 +106,7 @@ public class AsyncSandboxClient {
 
     /**
      * Use the <code>/sandbox/transactions/create</code> endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time.
-     * <p>This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to <code>/transactions/get</code> and <code>/transactions/sync</code>.</p>
+     * <p>This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next <code>/transactions/sync</code> response without a call to <code>/transactions/refresh</code>, and persist across subsequent calls to <code>/transactions/get</code> and <code>/transactions/sync</code>.</p>
      * <p>Each transaction is added to the account named by its <code>account_id</code>. When <code>account_id</code> is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its <code>override_accounts</code>, or its first account if it has no depository account.</p>
      */
     public CompletableFuture<SandboxTransactionsCreateResponse> createTransactions(
@@ -191,6 +191,7 @@ public class AsyncSandboxClient {
     /**
      * The <code>/sandbox/item/fire_webhook</code> endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:
      * <p><code>DEFAULT_UPDATE</code>: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the <code>webhook_type</code> in the request body. Valid Sandbox <code>DEFAULT_UPDATE</code> webhook types include: <code>AUTH</code>, <code>IDENTITY</code>, <code>TRANSACTIONS</code>, <code>INVESTMENTS_TRANSACTIONS</code>, <code>LIABILITIES</code>, <code>HOLDINGS</code>. If the Item does not support the product, a <code>SANDBOX_PRODUCT_NOT_ENABLED</code> error will result.</p>
+     * <p><code>HISTORICAL_UPDATE</code>: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. <code>webhook_type</code> must be <code>INVESTMENTS_TRANSACTIONS</code>, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a <code>SANDBOX_PRODUCT_NOT_ENABLED</code> error will result.</p>
      * <p><code>NEW_ACCOUNTS_AVAILABLE</code>: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.</p>
      * <p><code>SMS_MICRODEPOSITS_VERIFICATION</code>: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification.</p>
      * <p><code>LOGIN_REPAIRED</code>: Fired when an Item recovers from the <code>ITEM_LOGIN_REQUIRED</code> without the user going through update mode in your app.</p>
@@ -220,6 +221,7 @@ public class AsyncSandboxClient {
     /**
      * The <code>/sandbox/item/fire_webhook</code> endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:
      * <p><code>DEFAULT_UPDATE</code>: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the <code>webhook_type</code> in the request body. Valid Sandbox <code>DEFAULT_UPDATE</code> webhook types include: <code>AUTH</code>, <code>IDENTITY</code>, <code>TRANSACTIONS</code>, <code>INVESTMENTS_TRANSACTIONS</code>, <code>LIABILITIES</code>, <code>HOLDINGS</code>. If the Item does not support the product, a <code>SANDBOX_PRODUCT_NOT_ENABLED</code> error will result.</p>
+     * <p><code>HISTORICAL_UPDATE</code>: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. <code>webhook_type</code> must be <code>INVESTMENTS_TRANSACTIONS</code>, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a <code>SANDBOX_PRODUCT_NOT_ENABLED</code> error will result.</p>
      * <p><code>NEW_ACCOUNTS_AVAILABLE</code>: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.</p>
      * <p><code>SMS_MICRODEPOSITS_VERIFICATION</code>: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification.</p>
      * <p><code>LOGIN_REPAIRED</code>: Fired when an Item recovers from the <code>ITEM_LOGIN_REQUIRED</code> without the user going through update mode in your app.</p>
@@ -589,7 +591,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/transfer/simulate</code> endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+     * Use the <code>/sandbox/transfer/simulate</code> endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
      */
     public CompletableFuture<SandboxTransferSimulateResponse> simulateTransfer(SandboxTransferSimulateRequest request) {
         CompletableFuture<PlaidClientHttpResponse<SandboxTransferSimulateResponse>> rawFuture =
@@ -604,7 +606,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/transfer/simulate</code> endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+     * Use the <code>/sandbox/transfer/simulate</code> endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
      */
     public CompletableFuture<SandboxTransferSimulateResponse> simulateTransfer(
             SandboxTransferSimulateRequest request, RequestOptions requestOptions) {
@@ -620,7 +622,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/transfer/refund/simulate</code> endpoint to simulate a refund event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+     * Use the <code>/sandbox/transfer/refund/simulate</code> endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
      */
     public CompletableFuture<SandboxTransferRefundSimulateResponse> simulateTransferRefund(
             SandboxTransferRefundSimulateRequest request) {
@@ -637,7 +639,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/transfer/refund/simulate</code> endpoint to simulate a refund event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.
+     * Use the <code>/sandbox/transfer/refund/simulate</code> endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as <code>/transfer/event/sync</code> or <code>/transfer/event/list</code>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.
      */
     public CompletableFuture<SandboxTransferRefundSimulateResponse> simulateTransferRefund(
             SandboxTransferRefundSimulateRequest request, RequestOptions requestOptions) {
@@ -1277,7 +1279,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/cra/servicing/simulate</code> endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a <code>report_id</code> that can be fetched via <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. This endpoint also fires a <code>CRA_REPORT_UPDATED</code> webhook, mirroring the notification a live subscription would emit.
+     * Use the <code>/sandbox/cra/servicing/simulate</code> endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a <code>report_id</code> that can be fetched via <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>, and fires a <code>CRA_REPORT_UPDATED</code> webhook, mirroring the notification a live subscription would emit.
      */
     public CompletableFuture<SandboxCraServicingSimulateResponse> simulateCraServicing(
             SandboxCraServicingSimulateRequest request) {
@@ -1294,7 +1296,7 @@ public class AsyncSandboxClient {
     }
 
     /**
-     * Use the <code>/sandbox/cra/servicing/simulate</code> endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a <code>report_id</code> that can be fetched via <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. This endpoint also fires a <code>CRA_REPORT_UPDATED</code> webhook, mirroring the notification a live subscription would emit.
+     * Use the <code>/sandbox/cra/servicing/simulate</code> endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a <code>report_id</code> that can be fetched via <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>, and fires a <code>CRA_REPORT_UPDATED</code> webhook, mirroring the notification a live subscription would emit.
      */
     public CompletableFuture<SandboxCraServicingSimulateResponse> simulateCraServicing(
             SandboxCraServicingSimulateRequest request, RequestOptions requestOptions) {

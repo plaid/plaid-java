@@ -16,7 +16,9 @@ import com.plaid.client.core.Nullable;
 import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,6 +28,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = BusinessVerificationGetResponse.Builder.class)
 public final class BusinessVerificationGetResponse {
     private final String id;
+
+    private final BusinessVerificationTemplateReference template;
 
     private final String clientUserId;
 
@@ -45,16 +49,19 @@ public final class BusinessVerificationGetResponse {
 
     private final Optional<BusinessRiskCheck> riskCheck;
 
-    private final Optional<BusinessDigitalPresenceCheck> digitalPresenceCheck;
+    private final Optional<BusinessWatchlistScreeningCheck> watchlistScreening;
 
     private final String requestId;
 
     private final Optional<String> shareableUrl;
 
+    private final List<BusinessVerificationWarning> warnings;
+
     private final Map<String, Object> additionalProperties;
 
     private BusinessVerificationGetResponse(
             String id,
+            BusinessVerificationTemplateReference template,
             String clientUserId,
             OffsetDateTime createdAt,
             Optional<OffsetDateTime> completedAt,
@@ -64,11 +71,13 @@ public final class BusinessVerificationGetResponse {
             BusinessSearchTerms searchTerms,
             Optional<BusinessVerificationCheck> businessVerification,
             Optional<BusinessRiskCheck> riskCheck,
-            Optional<BusinessDigitalPresenceCheck> digitalPresenceCheck,
+            Optional<BusinessWatchlistScreeningCheck> watchlistScreening,
             String requestId,
             Optional<String> shareableUrl,
+            List<BusinessVerificationWarning> warnings,
             Map<String, Object> additionalProperties) {
         this.id = id;
+        this.template = template;
         this.clientUserId = clientUserId;
         this.createdAt = createdAt;
         this.completedAt = completedAt;
@@ -78,15 +87,21 @@ public final class BusinessVerificationGetResponse {
         this.searchTerms = searchTerms;
         this.businessVerification = businessVerification;
         this.riskCheck = riskCheck;
-        this.digitalPresenceCheck = digitalPresenceCheck;
+        this.watchlistScreening = watchlistScreening;
         this.requestId = requestId;
         this.shareableUrl = shareableUrl;
+        this.warnings = warnings;
         this.additionalProperties = additionalProperties;
     }
 
     @JsonProperty("id")
     public String getId() {
         return id;
+    }
+
+    @JsonProperty("template")
+    public BusinessVerificationTemplateReference getTemplate() {
+        return template;
     }
 
     @JsonProperty("client_user_id")
@@ -147,11 +162,11 @@ public final class BusinessVerificationGetResponse {
     }
 
     @JsonIgnore
-    public Optional<BusinessDigitalPresenceCheck> getDigitalPresenceCheck() {
-        if (digitalPresenceCheck == null) {
+    public Optional<BusinessWatchlistScreeningCheck> getWatchlistScreening() {
+        if (watchlistScreening == null) {
             return Optional.empty();
         }
-        return digitalPresenceCheck;
+        return watchlistScreening;
     }
 
     @JsonProperty("request_id")
@@ -165,6 +180,14 @@ public final class BusinessVerificationGetResponse {
             return Optional.empty();
         }
         return shareableUrl;
+    }
+
+    /**
+     * @return Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.
+     */
+    @JsonProperty("warnings")
+    public List<BusinessVerificationWarning> getWarnings() {
+        return warnings;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -192,9 +215,9 @@ public final class BusinessVerificationGetResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("digital_presence_check")
-    private Optional<BusinessDigitalPresenceCheck> _getDigitalPresenceCheck() {
-        return digitalPresenceCheck;
+    @JsonProperty("watchlist_screening")
+    private Optional<BusinessWatchlistScreeningCheck> _getWatchlistScreening() {
+        return watchlistScreening;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -216,6 +239,7 @@ public final class BusinessVerificationGetResponse {
 
     private boolean equalTo(BusinessVerificationGetResponse other) {
         return id.equals(other.id)
+                && template.equals(other.template)
                 && clientUserId.equals(other.clientUserId)
                 && createdAt.equals(other.createdAt)
                 && completedAt.equals(other.completedAt)
@@ -225,15 +249,17 @@ public final class BusinessVerificationGetResponse {
                 && searchTerms.equals(other.searchTerms)
                 && businessVerification.equals(other.businessVerification)
                 && riskCheck.equals(other.riskCheck)
-                && digitalPresenceCheck.equals(other.digitalPresenceCheck)
+                && watchlistScreening.equals(other.watchlistScreening)
                 && requestId.equals(other.requestId)
-                && shareableUrl.equals(other.shareableUrl);
+                && shareableUrl.equals(other.shareableUrl)
+                && warnings.equals(other.warnings);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
                 this.id,
+                this.template,
                 this.clientUserId,
                 this.createdAt,
                 this.completedAt,
@@ -243,9 +269,10 @@ public final class BusinessVerificationGetResponse {
                 this.searchTerms,
                 this.businessVerification,
                 this.riskCheck,
-                this.digitalPresenceCheck,
+                this.watchlistScreening,
                 this.requestId,
-                this.shareableUrl);
+                this.shareableUrl,
+                this.warnings);
     }
 
     @java.lang.Override
@@ -258,9 +285,13 @@ public final class BusinessVerificationGetResponse {
     }
 
     public interface IdStage {
-        ClientUserIdStage id(@NotNull String id);
+        TemplateStage id(@NotNull String id);
 
         Builder from(BusinessVerificationGetResponse other);
+    }
+
+    public interface TemplateStage {
+        ClientUserIdStage template(@NotNull BusinessVerificationTemplateReference template);
     }
 
     public interface ClientUserIdStage {
@@ -318,22 +349,32 @@ public final class BusinessVerificationGetResponse {
 
         _FinalStage riskCheck(Nullable<BusinessRiskCheck> riskCheck);
 
-        _FinalStage digitalPresenceCheck(Optional<BusinessDigitalPresenceCheck> digitalPresenceCheck);
+        _FinalStage watchlistScreening(Optional<BusinessWatchlistScreeningCheck> watchlistScreening);
 
-        _FinalStage digitalPresenceCheck(BusinessDigitalPresenceCheck digitalPresenceCheck);
+        _FinalStage watchlistScreening(BusinessWatchlistScreeningCheck watchlistScreening);
 
-        _FinalStage digitalPresenceCheck(Nullable<BusinessDigitalPresenceCheck> digitalPresenceCheck);
+        _FinalStage watchlistScreening(Nullable<BusinessWatchlistScreeningCheck> watchlistScreening);
 
         _FinalStage shareableUrl(Optional<String> shareableUrl);
 
         _FinalStage shareableUrl(String shareableUrl);
 
         _FinalStage shareableUrl(Nullable<String> shareableUrl);
+
+        /**
+         * <p>Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.</p>
+         */
+        _FinalStage warnings(List<BusinessVerificationWarning> warnings);
+
+        _FinalStage addWarnings(BusinessVerificationWarning warnings);
+
+        _FinalStage addAllWarnings(List<BusinessVerificationWarning> warnings);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements IdStage,
+                    TemplateStage,
                     ClientUserIdStage,
                     CreatedAtStage,
                     StatusStage,
@@ -342,6 +383,8 @@ public final class BusinessVerificationGetResponse {
                     RequestIdStage,
                     _FinalStage {
         private String id;
+
+        private BusinessVerificationTemplateReference template;
 
         private String clientUserId;
 
@@ -355,9 +398,11 @@ public final class BusinessVerificationGetResponse {
 
         private String requestId;
 
+        private List<BusinessVerificationWarning> warnings = new ArrayList<>();
+
         private Optional<String> shareableUrl = Optional.empty();
 
-        private Optional<BusinessDigitalPresenceCheck> digitalPresenceCheck = Optional.empty();
+        private Optional<BusinessWatchlistScreeningCheck> watchlistScreening = Optional.empty();
 
         private Optional<BusinessRiskCheck> riskCheck = Optional.empty();
 
@@ -374,6 +419,7 @@ public final class BusinessVerificationGetResponse {
         @java.lang.Override
         public Builder from(BusinessVerificationGetResponse other) {
             id(other.getId());
+            template(other.getTemplate());
             clientUserId(other.getClientUserId());
             createdAt(other.getCreatedAt());
             completedAt(other.getCompletedAt());
@@ -383,16 +429,24 @@ public final class BusinessVerificationGetResponse {
             searchTerms(other.getSearchTerms());
             businessVerification(other.getBusinessVerification());
             riskCheck(other.getRiskCheck());
-            digitalPresenceCheck(other.getDigitalPresenceCheck());
+            watchlistScreening(other.getWatchlistScreening());
             requestId(other.getRequestId());
             shareableUrl(other.getShareableUrl());
+            warnings(other.getWarnings());
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("id")
-        public ClientUserIdStage id(@NotNull String id) {
+        public TemplateStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter("template")
+        public ClientUserIdStage template(@NotNull BusinessVerificationTemplateReference template) {
+            this.template = Objects.requireNonNull(template, "template must not be null");
             return this;
         }
 
@@ -438,6 +492,41 @@ public final class BusinessVerificationGetResponse {
             return this;
         }
 
+        /**
+         * <p>Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllWarnings(List<BusinessVerificationWarning> warnings) {
+            if (warnings != null) {
+                this.warnings.addAll(warnings);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addWarnings(BusinessVerificationWarning warnings) {
+            this.warnings.add(warnings);
+            return this;
+        }
+
+        /**
+         * <p>Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "warnings", nulls = Nulls.SKIP)
+        public _FinalStage warnings(List<BusinessVerificationWarning> warnings) {
+            this.warnings.clear();
+            if (warnings != null) {
+                this.warnings.addAll(warnings);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage shareableUrl(Nullable<String> shareableUrl) {
             if (shareableUrl.isNull()) {
@@ -464,27 +553,27 @@ public final class BusinessVerificationGetResponse {
         }
 
         @java.lang.Override
-        public _FinalStage digitalPresenceCheck(Nullable<BusinessDigitalPresenceCheck> digitalPresenceCheck) {
-            if (digitalPresenceCheck.isNull()) {
-                this.digitalPresenceCheck = null;
-            } else if (digitalPresenceCheck.isEmpty()) {
-                this.digitalPresenceCheck = Optional.empty();
+        public _FinalStage watchlistScreening(Nullable<BusinessWatchlistScreeningCheck> watchlistScreening) {
+            if (watchlistScreening.isNull()) {
+                this.watchlistScreening = null;
+            } else if (watchlistScreening.isEmpty()) {
+                this.watchlistScreening = Optional.empty();
             } else {
-                this.digitalPresenceCheck = Optional.of(digitalPresenceCheck.get());
+                this.watchlistScreening = Optional.of(watchlistScreening.get());
             }
             return this;
         }
 
         @java.lang.Override
-        public _FinalStage digitalPresenceCheck(BusinessDigitalPresenceCheck digitalPresenceCheck) {
-            this.digitalPresenceCheck = Optional.ofNullable(digitalPresenceCheck);
+        public _FinalStage watchlistScreening(BusinessWatchlistScreeningCheck watchlistScreening) {
+            this.watchlistScreening = Optional.ofNullable(watchlistScreening);
             return this;
         }
 
         @java.lang.Override
-        @JsonSetter(value = "digital_presence_check", nulls = Nulls.SKIP)
-        public _FinalStage digitalPresenceCheck(Optional<BusinessDigitalPresenceCheck> digitalPresenceCheck) {
-            this.digitalPresenceCheck = digitalPresenceCheck;
+        @JsonSetter(value = "watchlist_screening", nulls = Nulls.SKIP)
+        public _FinalStage watchlistScreening(Optional<BusinessWatchlistScreeningCheck> watchlistScreening) {
+            this.watchlistScreening = watchlistScreening;
             return this;
         }
 
@@ -592,6 +681,7 @@ public final class BusinessVerificationGetResponse {
         public BusinessVerificationGetResponse build() {
             return new BusinessVerificationGetResponse(
                     id,
+                    template,
                     clientUserId,
                     createdAt,
                     completedAt,
@@ -601,15 +691,17 @@ public final class BusinessVerificationGetResponse {
                     searchTerms,
                     businessVerification,
                     riskCheck,
-                    digitalPresenceCheck,
+                    watchlistScreening,
                     requestId,
                     shareableUrl,
+                    warnings,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("template")
                     || key.equalsIgnoreCase("client_user_id")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("completed_at")
@@ -619,9 +711,10 @@ public final class BusinessVerificationGetResponse {
                     || key.equalsIgnoreCase("search_terms")
                     || key.equalsIgnoreCase("business_verification")
                     || key.equalsIgnoreCase("risk_check")
-                    || key.equalsIgnoreCase("digital_presence_check")
+                    || key.equalsIgnoreCase("watchlist_screening")
                     || key.equalsIgnoreCase("request_id")
-                    || key.equalsIgnoreCase("shareable_url")) {
+                    || key.equalsIgnoreCase("shareable_url")
+                    || key.equalsIgnoreCase("warnings")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -74,7 +74,7 @@ public final class CashflowReportPaymentMeta {
     }
 
     /**
-     * @return The ACH PPD ID for the payer.
+     * @return The ACH PPD ID for the payer. This field is not currently populated and is always <code>null</code>.
      */
     @JsonIgnore
     public Optional<String> getPpdId() {
@@ -85,7 +85,7 @@ public final class CashflowReportPaymentMeta {
     }
 
     /**
-     * @return For transfers, the party that is receiving the transaction.
+     * @return For transfers, the party that is receiving the transaction. This field is not currently populated and is always <code>null</code>.
      */
     @JsonIgnore
     public Optional<String> getPayee() {
@@ -96,7 +96,7 @@ public final class CashflowReportPaymentMeta {
     }
 
     /**
-     * @return The party initiating a wire transfer. Will be <code>null</code> if the transaction is not a wire transfer.
+     * @return The party initiating a wire transfer. This field is not currently populated and is always <code>null</code>.
      */
     @JsonIgnore
     public Optional<String> getByOrderOf() {
@@ -107,7 +107,7 @@ public final class CashflowReportPaymentMeta {
     }
 
     /**
-     * @return For transfers, the party that is paying the transaction.
+     * @return For transfers, the party that is paying the transaction. This field is not currently populated and is always <code>null</code>.
      */
     @JsonIgnore
     public Optional<String> getPayer() {
@@ -140,7 +140,7 @@ public final class CashflowReportPaymentMeta {
     }
 
     /**
-     * @return The payer-supplied description of the transfer.
+     * @return The payer-supplied description of the transfer. This field is not currently populated and is always <code>null</code>.
      */
     @JsonIgnore
     public Optional<String> getReason() {
@@ -302,7 +302,7 @@ public final class CashflowReportPaymentMeta {
         }
 
         /**
-         * <p>The ACH PPD ID for the payer.</p>
+         * <p>The ACH PPD ID for the payer. This field is not currently populated and is always <code>null</code>.</p>
          */
         @JsonSetter(value = "ppd_id", nulls = Nulls.SKIP)
         public Builder ppdId(Optional<String> ppdId) {
@@ -327,7 +327,7 @@ public final class CashflowReportPaymentMeta {
         }
 
         /**
-         * <p>For transfers, the party that is receiving the transaction.</p>
+         * <p>For transfers, the party that is receiving the transaction. This field is not currently populated and is always <code>null</code>.</p>
          */
         @JsonSetter(value = "payee", nulls = Nulls.SKIP)
         public Builder payee(Optional<String> payee) {
@@ -352,7 +352,7 @@ public final class CashflowReportPaymentMeta {
         }
 
         /**
-         * <p>The party initiating a wire transfer. Will be <code>null</code> if the transaction is not a wire transfer.</p>
+         * <p>The party initiating a wire transfer. This field is not currently populated and is always <code>null</code>.</p>
          */
         @JsonSetter(value = "by_order_of", nulls = Nulls.SKIP)
         public Builder byOrderOf(Optional<String> byOrderOf) {
@@ -377,7 +377,7 @@ public final class CashflowReportPaymentMeta {
         }
 
         /**
-         * <p>For transfers, the party that is paying the transaction.</p>
+         * <p>For transfers, the party that is paying the transaction. This field is not currently populated and is always <code>null</code>.</p>
          */
         @JsonSetter(value = "payer", nulls = Nulls.SKIP)
         public Builder payer(Optional<String> payer) {
@@ -452,7 +452,7 @@ public final class CashflowReportPaymentMeta {
         }
 
         /**
-         * <p>The payer-supplied description of the transfer.</p>
+         * <p>The payer-supplied description of the transfer. This field is not currently populated and is always <code>null</code>.</p>
          */
         @JsonSetter(value = "reason", nulls = Nulls.SKIP)
         public Builder reason(Optional<String> reason) {

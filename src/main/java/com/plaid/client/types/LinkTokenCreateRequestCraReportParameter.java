@@ -39,6 +39,8 @@ public final class LinkTokenCreateRequestCraReportParameter {
 
     private final Optional<Boolean> includeIdentityMatch;
 
+    private final Optional<Boolean> isEmbeddedCraConsent;
+
     private final Optional<List<CraReportProduct>> products;
 
     private final Map<String, Object> additionalProperties;
@@ -51,6 +53,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
             Optional<Integer> daysRequired,
             Optional<Boolean> includeInvestments,
             Optional<Boolean> includeIdentityMatch,
+            Optional<Boolean> isEmbeddedCraConsent,
             Optional<List<CraReportProduct>> products,
             Map<String, Object> additionalProperties) {
         this.scope = scope;
@@ -60,6 +63,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         this.daysRequired = daysRequired;
         this.includeInvestments = includeInvestments;
         this.includeIdentityMatch = includeIdentityMatch;
+        this.isEmbeddedCraConsent = isEmbeddedCraConsent;
         this.products = products;
         this.additionalProperties = additionalProperties;
     }
@@ -133,7 +137,18 @@ public final class LinkTokenCreateRequestCraReportParameter {
     }
 
     /**
-     * @return The Plaid Check products, versions, and options to generate for the report.
+     * @return Set to <code>true</code> to request an Embedded CRA Consent session. Defaults to <code>false</code>.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getIsEmbeddedCraConsent() {
+        if (isEmbeddedCraConsent == null) {
+            return Optional.empty();
+        }
+        return isEmbeddedCraConsent;
+    }
+
+    /**
+     * @return The Plaid Check products, versions, and options to generate for the report. Required for <code>cra_prism</code> and <code>cra_ultrafico</code>.
      */
     @JsonProperty("products")
     public Optional<List<CraReportProduct>> getProducts() {
@@ -170,6 +185,12 @@ public final class LinkTokenCreateRequestCraReportParameter {
         return includeIdentityMatch;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("is_embedded_cra_consent")
+    private Optional<Boolean> _getIsEmbeddedCraConsent() {
+        return isEmbeddedCraConsent;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -190,6 +211,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
                 && daysRequired.equals(other.daysRequired)
                 && includeInvestments.equals(other.includeInvestments)
                 && includeIdentityMatch.equals(other.includeIdentityMatch)
+                && isEmbeddedCraConsent.equals(other.isEmbeddedCraConsent)
                 && products.equals(other.products);
     }
 
@@ -203,6 +225,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
                 this.daysRequired,
                 this.includeInvestments,
                 this.includeIdentityMatch,
+                this.isEmbeddedCraConsent,
                 this.products);
     }
 
@@ -281,7 +304,16 @@ public final class LinkTokenCreateRequestCraReportParameter {
         _FinalStage includeIdentityMatch(Nullable<Boolean> includeIdentityMatch);
 
         /**
-         * <p>The Plaid Check products, versions, and options to generate for the report.</p>
+         * <p>Set to <code>true</code> to request an Embedded CRA Consent session. Defaults to <code>false</code>.</p>
+         */
+        _FinalStage isEmbeddedCraConsent(Optional<Boolean> isEmbeddedCraConsent);
+
+        _FinalStage isEmbeddedCraConsent(Boolean isEmbeddedCraConsent);
+
+        _FinalStage isEmbeddedCraConsent(Nullable<Boolean> isEmbeddedCraConsent);
+
+        /**
+         * <p>The Plaid Check products, versions, and options to generate for the report. Required for <code>cra_prism</code> and <code>cra_ultrafico</code>.</p>
          */
         _FinalStage products(Optional<List<CraReportProduct>> products);
 
@@ -295,6 +327,8 @@ public final class LinkTokenCreateRequestCraReportParameter {
         private CraReportDecisionStage decisionStage;
 
         private Optional<List<CraReportProduct>> products = Optional.empty();
+
+        private Optional<Boolean> isEmbeddedCraConsent = Optional.empty();
 
         private Optional<Boolean> includeIdentityMatch = Optional.empty();
 
@@ -319,6 +353,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
             daysRequired(other.getDaysRequired());
             includeInvestments(other.getIncludeInvestments());
             includeIdentityMatch(other.getIncludeIdentityMatch());
+            isEmbeddedCraConsent(other.getIsEmbeddedCraConsent());
             products(other.getProducts());
             return this;
         }
@@ -342,7 +377,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
         }
 
         /**
-         * <p>The Plaid Check products, versions, and options to generate for the report.</p>
+         * <p>The Plaid Check products, versions, and options to generate for the report. Required for <code>cra_prism</code> and <code>cra_ultrafico</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -352,12 +387,48 @@ public final class LinkTokenCreateRequestCraReportParameter {
         }
 
         /**
-         * <p>The Plaid Check products, versions, and options to generate for the report.</p>
+         * <p>The Plaid Check products, versions, and options to generate for the report. Required for <code>cra_prism</code> and <code>cra_ultrafico</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "products", nulls = Nulls.SKIP)
         public _FinalStage products(Optional<List<CraReportProduct>> products) {
             this.products = products;
+            return this;
+        }
+
+        /**
+         * <p>Set to <code>true</code> to request an Embedded CRA Consent session. Defaults to <code>false</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage isEmbeddedCraConsent(Nullable<Boolean> isEmbeddedCraConsent) {
+            if (isEmbeddedCraConsent.isNull()) {
+                this.isEmbeddedCraConsent = null;
+            } else if (isEmbeddedCraConsent.isEmpty()) {
+                this.isEmbeddedCraConsent = Optional.empty();
+            } else {
+                this.isEmbeddedCraConsent = Optional.of(isEmbeddedCraConsent.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Set to <code>true</code> to request an Embedded CRA Consent session. Defaults to <code>false</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage isEmbeddedCraConsent(Boolean isEmbeddedCraConsent) {
+            this.isEmbeddedCraConsent = Optional.ofNullable(isEmbeddedCraConsent);
+            return this;
+        }
+
+        /**
+         * <p>Set to <code>true</code> to request an Embedded CRA Consent session. Defaults to <code>false</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "is_embedded_cra_consent", nulls = Nulls.SKIP)
+        public _FinalStage isEmbeddedCraConsent(Optional<Boolean> isEmbeddedCraConsent) {
+            this.isEmbeddedCraConsent = isEmbeddedCraConsent;
             return this;
         }
 
@@ -551,6 +622,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
                     daysRequired,
                     includeInvestments,
                     includeIdentityMatch,
+                    isEmbeddedCraConsent,
                     products,
                     additionalProperties);
         }
@@ -564,6 +636,7 @@ public final class LinkTokenCreateRequestCraReportParameter {
                     || key.equalsIgnoreCase("days_required")
                     || key.equalsIgnoreCase("include_investments")
                     || key.equalsIgnoreCase("include_identity_match")
+                    || key.equalsIgnoreCase("is_embedded_cra_consent")
                     || key.equalsIgnoreCase("products")) {
                 return;
             }

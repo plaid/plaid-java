@@ -78,7 +78,7 @@ public final class IndustryClassification {
     }
 
     /**
-     * @return Related Merchant Category Codes. Empty when no codes are available.
+     * @return Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.
      */
     @JsonProperty("mcc_codes")
     public List<BusinessMerchantCategoryCode> getMccCodes() {
@@ -162,7 +162,7 @@ public final class IndustryClassification {
         _FinalStage confidence(Nullable<BusinessIndustryConfidence> confidence);
 
         /**
-         * <p>Related Merchant Category Codes. Empty when no codes are available.</p>
+         * <p>Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.</p>
          */
         _FinalStage mccCodes(List<BusinessMerchantCategoryCode> mccCodes);
 
@@ -264,7 +264,7 @@ public final class IndustryClassification {
         }
 
         /**
-         * <p>Related Merchant Category Codes. Empty when no codes are available.</p>
+         * <p>Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -276,7 +276,7 @@ public final class IndustryClassification {
         }
 
         /**
-         * <p>Related Merchant Category Codes. Empty when no codes are available.</p>
+         * <p>Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -286,7 +286,7 @@ public final class IndustryClassification {
         }
 
         /**
-         * <p>Related Merchant Category Codes. Empty when no codes are available.</p>
+         * <p>Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "mcc_codes", nulls = Nulls.SKIP)

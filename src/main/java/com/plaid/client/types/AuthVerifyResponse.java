@@ -53,7 +53,7 @@ public final class AuthVerifyResponse {
     }
 
     /**
-     * @return The <code>item_id</code> value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.
+     * @return The <code>item_id</code> value of the Item created for verification. An Item is created for every successful request, including when <code>verification_status</code> is <code>database_insights_fail</code>.
      */
     @JsonIgnore
     public Optional<String> getItemId() {
@@ -145,7 +145,7 @@ public final class AuthVerifyResponse {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The <code>item_id</code> value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.</p>
+         * <p>The <code>item_id</code> value of the Item created for verification. An Item is created for every successful request, including when <code>verification_status</code> is <code>database_insights_fail</code>.</p>
          */
         _FinalStage itemId(Optional<String> itemId);
 
@@ -208,7 +208,7 @@ public final class AuthVerifyResponse {
         }
 
         /**
-         * <p>The <code>item_id</code> value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.</p>
+         * <p>The <code>item_id</code> value of the Item created for verification. An Item is created for every successful request, including when <code>verification_status</code> is <code>database_insights_fail</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -224,7 +224,7 @@ public final class AuthVerifyResponse {
         }
 
         /**
-         * <p>The <code>item_id</code> value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.</p>
+         * <p>The <code>item_id</code> value of the Item created for verification. An Item is created for every successful request, including when <code>verification_status</code> is <code>database_insights_fail</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -234,7 +234,7 @@ public final class AuthVerifyResponse {
         }
 
         /**
-         * <p>The <code>item_id</code> value of the Item created for verification. If numbers data provided is invalid, an Item may not be created.</p>
+         * <p>The <code>item_id</code> value of the Item created for verification. An Item is created for every successful request, including when <code>verification_status</code> is <code>database_insights_fail</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "item_id", nulls = Nulls.SKIP)

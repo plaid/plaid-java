@@ -59,7 +59,7 @@ public final class LinkTokenInvestments {
     }
 
     /**
-     * @return If <code>true</code>, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an <code>INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE</code> webhook will be sent. If <code>false</code>, Link pulls the full history before the session completes. Only applies when <code>investments</code> is initialized in the <code>products</code> array. This field is configurable only for clients created before November 30, 2026, and will default to <code>false</code> if omitted. For newer clients created on or after that date, this field is ignored and is automatically <code>true</code>.
+     * @return If <code>true</code>, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an <code>INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE</code> webhook will be sent. If <code>false</code>, Plaid pulls the full history before the Link session completes. Only applies when <code>investments</code> is initialized in the <code>products</code> array. This field is configurable only for Plaid teams created before November 18, 2026, and will default to <code>false</code> if omitted. For Plaid teams created on or after that date, this field is ignored, and the full history is always pulled asynchronously after Link.
      */
     @JsonIgnore
     public Optional<Boolean> getAsyncUpdate() {
@@ -154,7 +154,7 @@ public final class LinkTokenInvestments {
         }
 
         /**
-         * <p>If <code>true</code>, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an <code>INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE</code> webhook will be sent. If <code>false</code>, Link pulls the full history before the session completes. Only applies when <code>investments</code> is initialized in the <code>products</code> array. This field is configurable only for clients created before November 30, 2026, and will default to <code>false</code> if omitted. For newer clients created on or after that date, this field is ignored and is automatically <code>true</code>.</p>
+         * <p>If <code>true</code>, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an <code>INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE</code> webhook will be sent. If <code>false</code>, Plaid pulls the full history before the Link session completes. Only applies when <code>investments</code> is initialized in the <code>products</code> array. This field is configurable only for Plaid teams created before November 18, 2026, and will default to <code>false</code> if omitted. For Plaid teams created on or after that date, this field is ignored, and the full history is always pulled asynchronously after Link.</p>
          */
         @JsonSetter(value = "async_update", nulls = Nulls.SKIP)
         public Builder asyncUpdate(Optional<Boolean> asyncUpdate) {

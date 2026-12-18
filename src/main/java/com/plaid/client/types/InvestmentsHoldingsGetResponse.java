@@ -64,6 +64,7 @@ public final class InvestmentsHoldingsGetResponse {
 
     /**
      * @return The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <code>securities</code> field.
+     * <p>An account can contain multiple holdings with the same <code>security_id</code>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <code>quantity</code>, <code>institution_value</code>, and <code>cost_basis</code> of the holdings that share an <code>account_id</code> and <code>security_id</code>.</p>
      */
     @JsonProperty("holdings")
     public List<Holding> getHoldings() {
@@ -164,6 +165,7 @@ public final class InvestmentsHoldingsGetResponse {
 
         /**
          * <p>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <code>securities</code> field.</p>
+         * <p>An account can contain multiple holdings with the same <code>security_id</code>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <code>quantity</code>, <code>institution_value</code>, and <code>cost_basis</code> of the holdings that share an <code>account_id</code> and <code>security_id</code>.</p>
          */
         _FinalStage holdings(List<Holding> holdings);
 
@@ -288,6 +290,7 @@ public final class InvestmentsHoldingsGetResponse {
 
         /**
          * <p>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <code>securities</code> field.</p>
+         * <p>An account can contain multiple holdings with the same <code>security_id</code>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <code>quantity</code>, <code>institution_value</code>, and <code>cost_basis</code> of the holdings that share an <code>account_id</code> and <code>security_id</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -300,6 +303,7 @@ public final class InvestmentsHoldingsGetResponse {
 
         /**
          * <p>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <code>securities</code> field.</p>
+         * <p>An account can contain multiple holdings with the same <code>security_id</code>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <code>quantity</code>, <code>institution_value</code>, and <code>cost_basis</code> of the holdings that share an <code>account_id</code> and <code>security_id</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -310,6 +314,7 @@ public final class InvestmentsHoldingsGetResponse {
 
         /**
          * <p>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <code>securities</code> field.</p>
+         * <p>An account can contain multiple holdings with the same <code>security_id</code>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <code>quantity</code>, <code>institution_value</code>, and <code>cost_basis</code> of the holdings that share an <code>account_id</code> and <code>security_id</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "holdings", nulls = Nulls.SKIP)

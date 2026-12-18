@@ -1,0 +1,97 @@
+{
+  "item_id": "example-item-id",
+  "issues": [
+    {
+      "issue_id": "issue_id",
+      "issue_type": "ERROR",
+      "severity": "CRITICAL",
+      "institution_id": "institution_id",
+      "institution_name": "institution_name",
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+      ],
+      "issue_error_type": "INSTITUTION_ERROR",
+      "issue_error_code": "INSTITUTION_NOT_RESPONDING",
+      "description": "description",
+      "attribution": "USER",
+      "status": "USER_ACTION_REQUIRED",
+      "user_guidance": "user_guidance",
+      "estimated_resolution_time": "2024-01-15T09:30:00Z",
+      "start_time": "2024-01-15T09:30:00Z",
+      "end_time": "2024-01-15T09:30:00Z",
+      "impact": {
+        "affected_new_item_count": 1,
+        "affected_existing_item_count": 1
+      },
+      "affected_products": [
+        "assets"
+      ],
+      "resolution_log": [
+        {
+          "resolution_time": "2024-01-15T09:30:00Z",
+          "type": "MANUAL_RESOLUTION"
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-12345",
+      "incident_type": "CONNECTION_ERROR",
+      "institutions": [
+        {
+          "institution_id": "ins_123",
+          "name": "Example Bank"
+        }
+      ],
+      "attribution": "DATA_PARTNER",
+      "status": "INVESTIGATING",
+      "title": "Connection failures at Example Bank",
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED",
+        "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES"
+      ],
+      "updates": [
+        {
+          "update_time": "2026-11-10T15:00:00Z",
+          "description": "We are investigating connection failures at Example Bank.",
+          "status": "INVESTIGATING"
+        }
+      ],
+      "open_time": "2026-11-10T15:00:00Z",
+      "close_time": null,
+      "impact_start_time": "2026-11-10T14:55:00Z",
+      "impact_end_time": null
+    }
+  ],
+  "planned_maintenance": [
+    {
+      "institutions": [
+        {
+          "institution_id": "institution_id",
+          "name": "name"
+        }
+      ],
+      "attribution": "DATA_PARTNER",
+      "status": "SCHEDULED",
+      "start_time": "2024-01-15T09:30:00Z",
+      "end_time": "2024-01-15T09:30:00Z",
+      "is_recurring": true,
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "announcement_id": "123",
+      "institution_id": "ins_123",
+      "institution_name": "Example Bank",
+      "title": "Account migration at Example Bank",
+      "description": "Some accounts are moving to a new banking platform. Affected customers will need to reconnect their accounts.",
+      "start_time": "2026-11-01T00:00:00Z",
+      "end_time": null
+    }
+  ],
+  "request_id": "example-request-id"
+}

@@ -23,6 +23,9 @@ public final class EntityWatchlistCode {
 
     public static final EntityWatchlistCode US_CAP = new EntityWatchlistCode(Value.US_CAP, "US_CAP");
 
+    public static final EntityWatchlistCode ADVERSE_MEDIA =
+            new EntityWatchlistCode(Value.ADVERSE_MEDIA, "ADVERSE_MEDIA");
+
     public static final EntityWatchlistCode IZ_SOE = new EntityWatchlistCode(Value.IZ_SOE, "IZ_SOE");
 
     public static final EntityWatchlistCode US_FSE = new EntityWatchlistCode(Value.US_FSE, "US_FSE");
@@ -87,6 +90,8 @@ public final class EntityWatchlistCode {
                 return visitor.visitIzUnc();
             case US_CAP:
                 return visitor.visitUsCap();
+            case ADVERSE_MEDIA:
+                return visitor.visitAdverseMedia();
             case IZ_SOE:
                 return visitor.visitIzSoe();
             case US_FSE:
@@ -128,6 +133,8 @@ public final class EntityWatchlistCode {
                 return IZ_UNC;
             case "US_CAP":
                 return US_CAP;
+            case "ADVERSE_MEDIA":
+                return ADVERSE_MEDIA;
             case "IZ_SOE":
                 return IZ_SOE;
             case "US_FSE":
@@ -182,6 +189,8 @@ public final class EntityWatchlistCode {
 
         UK_HMC,
 
+        ADVERSE_MEDIA,
+
         UNKNOWN
     }
 
@@ -217,6 +226,8 @@ public final class EntityWatchlistCode {
         T visitAuCon();
 
         T visitUkHmc();
+
+        T visitAdverseMedia();
 
         T visitUnknown(String unknownType);
     }

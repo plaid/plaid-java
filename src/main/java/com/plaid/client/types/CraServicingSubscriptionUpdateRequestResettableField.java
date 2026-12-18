@@ -10,6 +10,9 @@ public final class CraServicingSubscriptionUpdateRequestResettableField {
     public static final CraServicingSubscriptionUpdateRequestResettableField WEBHOOK =
             new CraServicingSubscriptionUpdateRequestResettableField(Value.WEBHOOK, "webhook");
 
+    public static final CraServicingSubscriptionUpdateRequestResettableField DAYS_REQUESTED =
+            new CraServicingSubscriptionUpdateRequestResettableField(Value.DAYS_REQUESTED, "days_requested");
+
     private final Value value;
 
     private final String string;
@@ -45,6 +48,8 @@ public final class CraServicingSubscriptionUpdateRequestResettableField {
         switch (value) {
             case WEBHOOK:
                 return visitor.visitWebhook();
+            case DAYS_REQUESTED:
+                return visitor.visitDaysRequested();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -56,6 +61,8 @@ public final class CraServicingSubscriptionUpdateRequestResettableField {
         switch (value) {
             case "webhook":
                 return WEBHOOK;
+            case "days_requested":
+                return DAYS_REQUESTED;
             default:
                 return new CraServicingSubscriptionUpdateRequestResettableField(Value.UNKNOWN, value);
         }
@@ -64,11 +71,15 @@ public final class CraServicingSubscriptionUpdateRequestResettableField {
     public enum Value {
         WEBHOOK,
 
+        DAYS_REQUESTED,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitWebhook();
+
+        T visitDaysRequested();
 
         T visitUnknown(String unknownType);
     }

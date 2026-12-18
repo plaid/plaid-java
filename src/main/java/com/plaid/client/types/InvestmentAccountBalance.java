@@ -60,7 +60,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
     }
 
     /**
-     * @return The amount of funds available to be withdrawn from the account, as determined by the financial institution.
+     * @return The amount of funds available to be withdrawn from the account, as determined by the financial institution. If an institution reports only one balance, Plaid may return that value as both <code>available</code> and <code>current</code>.
      * <p>For <code>credit</code>-type accounts, the <code>available</code> balance typically equals the <code>limit</code> less the <code>current</code> balance, less any pending outflows plus any pending inflows.</p>
      * <p>For <code>depository</code>-type accounts, the <code>available</code> balance typically equals the <code>current</code> balance less any pending outflows plus any pending inflows. For <code>depository</code>-type accounts, the <code>available</code> balance does not include the overdraft limit.</p>
      * <p>For <code>investment</code>-type accounts (or <code>brokerage</code>-type accounts for API versions 2018-05-22 and earlier), the <code>available</code> balance is the total cash available to withdraw as presented by the institution.</p>
@@ -78,7 +78,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
     }
 
     /**
-     * @return The total amount of funds in or owed by the account.
+     * @return The total amount of funds in or owed by the account. If an institution reports only one balance, Plaid may return that value as both <code>available</code> and <code>current</code>.
      * <p>For <code>credit</code>-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder.</p>
      * <p>For <code>loan</code>-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (<code>ins_116944</code>). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to <code>credit</code>-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder.</p>
      * <p>For <code>investment</code>-type accounts (or <code>brokerage</code>-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution.</p>
@@ -135,7 +135,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
 
     /**
      * @return Timestamp in <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (<code>YYYY-MM-DDTHH:mm:ssZ</code>) indicating the last time the balance was updated.
-     * <p>This field is returned only when the institution is <code>ins_128026</code> (Capital One) or <code>ins_136439</code> (Apple Card).</p>
+     * <p>This field is returned only when the institution is <code>ins_136439</code> (Apple Card).</p>
      */
     @JsonIgnore
     @java.lang.Override
@@ -275,7 +275,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
         }
 
         /**
-         * <p>The amount of funds available to be withdrawn from the account, as determined by the financial institution.</p>
+         * <p>The amount of funds available to be withdrawn from the account, as determined by the financial institution. If an institution reports only one balance, Plaid may return that value as both <code>available</code> and <code>current</code>.</p>
          * <p>For <code>credit</code>-type accounts, the <code>available</code> balance typically equals the <code>limit</code> less the <code>current</code> balance, less any pending outflows plus any pending inflows.</p>
          * <p>For <code>depository</code>-type accounts, the <code>available</code> balance typically equals the <code>current</code> balance less any pending outflows plus any pending inflows. For <code>depository</code>-type accounts, the <code>available</code> balance does not include the overdraft limit.</p>
          * <p>For <code>investment</code>-type accounts (or <code>brokerage</code>-type accounts for API versions 2018-05-22 and earlier), the <code>available</code> balance is the total cash available to withdraw as presented by the institution.</p>
@@ -306,7 +306,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
         }
 
         /**
-         * <p>The total amount of funds in or owed by the account.</p>
+         * <p>The total amount of funds in or owed by the account. If an institution reports only one balance, Plaid may return that value as both <code>available</code> and <code>current</code>.</p>
          * <p>For <code>credit</code>-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder.</p>
          * <p>For <code>loan</code>-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (<code>ins_116944</code>). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to <code>credit</code>-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder.</p>
          * <p>For <code>investment</code>-type accounts (or <code>brokerage</code>-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution.</p>
@@ -415,7 +415,7 @@ public final class InvestmentAccountBalance implements IAccountBalance {
 
         /**
          * <p>Timestamp in <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format (<code>YYYY-MM-DDTHH:mm:ssZ</code>) indicating the last time the balance was updated.</p>
-         * <p>This field is returned only when the institution is <code>ins_128026</code> (Capital One) or <code>ins_136439</code> (Apple Card).</p>
+         * <p>This field is returned only when the institution is <code>ins_136439</code> (Apple Card).</p>
          */
         @JsonSetter(value = "last_updated_datetime", nulls = Nulls.SKIP)
         public Builder lastUpdatedDatetime(Optional<OffsetDateTime> lastUpdatedDatetime) {

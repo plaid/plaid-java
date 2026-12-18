@@ -75,7 +75,7 @@ public final class CreditDocumentMetadata {
      * @return Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).
      * <p>For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be <code>null</code>. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. <a href="https://plaid.com/documents/plaid-generated-mock-paystub.pdf">Example generated pay stub</a>.</p>
      * <p>For Document Income, this field will not be <code>null</code>, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the <a href="https://plaid.com/docs/income/document-income">Document Income</a> documentation.</p>
-     * <p>This download URL can only be used once and expires after two minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
+     * <p>This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
      */
     @JsonIgnore
     public Optional<String> getDownloadUrl() {
@@ -212,7 +212,7 @@ public final class CreditDocumentMetadata {
          * <p>Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).</p>
          * <p>For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be <code>null</code>. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. <a href="https://plaid.com/documents/plaid-generated-mock-paystub.pdf">Example generated pay stub</a>.</p>
          * <p>For Document Income, this field will not be <code>null</code>, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the <a href="https://plaid.com/docs/income/document-income">Document Income</a> documentation.</p>
-         * <p>This download URL can only be used once and expires after two minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
+         * <p>This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
          */
         _FinalStage downloadUrl(Optional<String> downloadUrl);
 
@@ -412,7 +412,7 @@ public final class CreditDocumentMetadata {
          * <p>Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).</p>
          * <p>For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be <code>null</code>. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. <a href="https://plaid.com/documents/plaid-generated-mock-paystub.pdf">Example generated pay stub</a>.</p>
          * <p>For Document Income, this field will not be <code>null</code>, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the <a href="https://plaid.com/docs/income/document-income">Document Income</a> documentation.</p>
-         * <p>This download URL can only be used once and expires after two minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
+         * <p>This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -431,7 +431,7 @@ public final class CreditDocumentMetadata {
          * <p>Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).</p>
          * <p>For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be <code>null</code>. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. <a href="https://plaid.com/documents/plaid-generated-mock-paystub.pdf">Example generated pay stub</a>.</p>
          * <p>For Document Income, this field will not be <code>null</code>, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the <a href="https://plaid.com/docs/income/document-income">Document Income</a> documentation.</p>
-         * <p>This download URL can only be used once and expires after two minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
+         * <p>This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -444,7 +444,7 @@ public final class CreditDocumentMetadata {
          * <p>Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).</p>
          * <p>For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be <code>null</code>. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. <a href="https://plaid.com/documents/plaid-generated-mock-paystub.pdf">Example generated pay stub</a>.</p>
          * <p>For Document Income, this field will not be <code>null</code>, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the <a href="https://plaid.com/docs/income/document-income">Document Income</a> documentation.</p>
-         * <p>This download URL can only be used once and expires after two minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
+         * <p>This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call <code>/credit/payroll_income/get</code> again.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "download_url", nulls = Nulls.SKIP)

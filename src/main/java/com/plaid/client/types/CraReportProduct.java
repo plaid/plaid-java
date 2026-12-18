@@ -74,6 +74,10 @@ public final class CraReportProduct {
         return new CraReportProduct(new CraIncomeCompleteValue(value));
     }
 
+    public static CraReportProduct craHomeLendingInsights(CraReportCreateHomeLendingInsightsProductConfig value) {
+        return new CraReportProduct(new CraHomeLendingInsightsValue(value));
+    }
+
     public boolean isCraBaseReport() {
         return value instanceof CraBaseReportValue;
     }
@@ -120,6 +124,10 @@ public final class CraReportProduct {
 
     public boolean isCraIncomeComplete() {
         return value instanceof CraIncomeCompleteValue;
+    }
+
+    public boolean isCraHomeLendingInsights() {
+        return value instanceof CraHomeLendingInsightsValue;
     }
 
     public boolean _isUnknown() {
@@ -210,6 +218,13 @@ public final class CraReportProduct {
         return Optional.empty();
     }
 
+    public Optional<CraReportCreateHomeLendingInsightsProductConfig> getCraHomeLendingInsights() {
+        if (isCraHomeLendingInsights()) {
+            return Optional.of(((CraHomeLendingInsightsValue) value).value);
+        }
+        return Optional.empty();
+    }
+
     public Optional<Object> _getUnknown() {
         if (_isUnknown()) {
             return Optional.of(((_UnknownValue) value).value);
@@ -263,6 +278,8 @@ public final class CraReportProduct {
 
         T visitCraIncomeComplete(CraReportCreateIncomeCompleteBundleProductConfig craIncomeComplete);
 
+        T visitCraHomeLendingInsights(CraReportCreateHomeLendingInsightsProductConfig craHomeLendingInsights);
+
         T _visitUnknown(Object unknownType);
     }
 
@@ -279,7 +296,8 @@ public final class CraReportProduct {
         @JsonSubTypes.Type(CraUltraficoValue.class),
         @JsonSubTypes.Type(CraQualifyValue.class),
         @JsonSubTypes.Type(CraLendScoreCompleteValue.class),
-        @JsonSubTypes.Type(CraIncomeCompleteValue.class)
+        @JsonSubTypes.Type(CraIncomeCompleteValue.class),
+        @JsonSubTypes.Type(CraHomeLendingInsightsValue.class)
     })
     @JsonIgnoreProperties(ignoreUnknown = true)
     private interface Value {
@@ -752,6 +770,46 @@ public final class CraReportProduct {
         }
 
         private boolean equalTo(CraIncomeCompleteValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "CraReportProduct{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("cra_home_lending_insights")
+    @JsonIgnoreProperties("product")
+    private static final class CraHomeLendingInsightsValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "product", allowSetters = true)
+        private CraReportCreateHomeLendingInsightsProductConfig value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private CraHomeLendingInsightsValue() {}
+
+        private CraHomeLendingInsightsValue(CraReportCreateHomeLendingInsightsProductConfig value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitCraHomeLendingInsights(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof CraHomeLendingInsightsValue && equalTo((CraHomeLendingInsightsValue) other);
+        }
+
+        private boolean equalTo(CraHomeLendingInsightsValue other) {
             return value.equals(other.value);
         }
 

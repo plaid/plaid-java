@@ -72,7 +72,7 @@ public final class PaymentInitiationPaymentReverseRequest {
     }
 
     /**
-     * @return A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+     * @return A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
      */
     @JsonProperty("reference")
     public String getReference() {
@@ -171,7 +171,7 @@ public final class PaymentInitiationPaymentReverseRequest {
 
     public interface ReferenceStage {
         /**
-         * <p>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.</p>
+         * <p>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.</p>
          */
         _FinalStage reference(@NotNull String reference);
     }
@@ -251,7 +251,7 @@ public final class PaymentInitiationPaymentReverseRequest {
         }
 
         /**
-         * <p>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.</p>
+         * <p>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

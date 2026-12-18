@@ -395,13 +395,13 @@ public class BusinessVerificationWireTest {
 
     @Test
     public void testCreate() throws Exception {
-        server.enqueue(
-                new MockResponse()
-                        .setResponseCode(200)
-                        .setBody(
-                                "{\"id\":\"busver_52xR9LKo77r1Np\",\"client_user_id\":\"acme-widgets-sandbox-enriched-001\",\"created_at\":\"2026-01-15T15:00:00Z\",\"completed_at\":null,\"redacted_at\":null,\"status\":\"active\",\"requested_checks\":{\"include_website_analysis\":true,\"include_industry_classification\":true},\"search_terms\":{\"name\":\"ACME WIDGETS, LLC\",\"alternative_names\":[\"Acme Corporation\"],\"address\":{\"street\":\"123 Main St\",\"street2\":null,\"city\":\"Anytown\",\"region\":\"CA\",\"postal_code\":\"90210\",\"country\":\"US\"},\"website\":\"https://acme.example.com\",\"phone_number\":null,\"email_address\":null,\"tin\":\"123456789\",\"officers\":[{\"name\":\"John Smith\"},{\"name\":\"Jane Doe\"}]},\"business_verification\":null,\"risk_check\":null,\"digital_presence_check\":null,\"request_id\":\"IhYw3R9KsL2f8Pq\",\"shareable_url\":\"https://verify.plaid.com/verify/busver_52xR9LKo77r1Np?key=e004115db797f7cc3083bff3167cba30644ef630fb46f5b086cde6cc3b86a36f\"}"));
+        server.enqueue(new MockResponse()
+                .setResponseCode(200)
+                .setBody(TestResources.loadResource(
+                        "/wire-tests/BusinessVerificationWireTest_testCreate_response.json")));
         BusinessVerificationCreateResponse response = client.businessVerification()
                 .create(BusinessVerificationCreateRequest.builder()
+                        .templateId("busvtmp_4FrXJvfQU3zGUR")
                         .clientUserId("your-db-id-3b24110")
                         .business(BusinessVerificationCreateRequestBusiness.builder()
                                 .name("Acme Corporation")
@@ -419,6 +419,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"busvtmp_4FrXJvfQU3zGUR\",\n"
                 + "  \"client_user_id\": \"your-db-id-3b24110\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"Acme Corporation\",\n"
@@ -459,50 +460,8 @@ public class BusinessVerificationWireTest {
         // Validate response body
         Assertions.assertNotNull(response, "Response should not be null");
         String actualResponseJson = objectMapper.writeValueAsString(response);
-        String expectedResponseBody = ""
-                + "{\n"
-                + "  \"id\": \"busver_52xR9LKo77r1Np\",\n"
-                + "  \"client_user_id\": \"acme-widgets-sandbox-enriched-001\",\n"
-                + "  \"created_at\": \"2026-01-15T15:00:00Z\",\n"
-                + "  \"completed_at\": null,\n"
-                + "  \"redacted_at\": null,\n"
-                + "  \"status\": \"active\",\n"
-                + "  \"requested_checks\": {\n"
-                + "    \"include_website_analysis\": true,\n"
-                + "    \"include_industry_classification\": true\n"
-                + "  },\n"
-                + "  \"search_terms\": {\n"
-                + "    \"name\": \"ACME WIDGETS, LLC\",\n"
-                + "    \"alternative_names\": [\n"
-                + "      \"Acme Corporation\"\n"
-                + "    ],\n"
-                + "    \"address\": {\n"
-                + "      \"street\": \"123 Main St\",\n"
-                + "      \"street2\": null,\n"
-                + "      \"city\": \"Anytown\",\n"
-                + "      \"region\": \"CA\",\n"
-                + "      \"postal_code\": \"90210\",\n"
-                + "      \"country\": \"US\"\n"
-                + "    },\n"
-                + "    \"website\": \"https://acme.example.com\",\n"
-                + "    \"phone_number\": null,\n"
-                + "    \"email_address\": null,\n"
-                + "    \"tin\": \"123456789\",\n"
-                + "    \"officers\": [\n"
-                + "      {\n"
-                + "        \"name\": \"John Smith\"\n"
-                + "      },\n"
-                + "      {\n"
-                + "        \"name\": \"Jane Doe\"\n"
-                + "      }\n"
-                + "    ]\n"
-                + "  },\n"
-                + "  \"business_verification\": null,\n"
-                + "  \"risk_check\": null,\n"
-                + "  \"digital_presence_check\": null,\n"
-                + "  \"request_id\": \"IhYw3R9KsL2f8Pq\",\n"
-                + "  \"shareable_url\": \"https://verify.plaid.com/verify/busver_52xR9LKo77r1Np?key=e004115db797f7cc3083bff3167cba30644ef630fb46f5b086cde6cc3b86a36f\"\n"
-                + "}";
+        String expectedResponseBody =
+                TestResources.loadResource("/wire-tests/BusinessVerificationWireTest_testCreate_response.json");
         JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
         JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
         Assertions.assertTrue(
@@ -540,6 +499,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -557,6 +517,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"
@@ -604,6 +565,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -621,6 +583,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"
@@ -668,6 +631,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -685,6 +649,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"
@@ -732,6 +697,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -749,6 +715,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"
@@ -796,6 +763,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -813,6 +781,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"
@@ -860,6 +829,7 @@ public class BusinessVerificationWireTest {
         PlaidClientApiException exception =
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.businessVerification()
                         .create(BusinessVerificationCreateRequest.builder()
+                                .templateId("x")
                                 .clientUserId("client_user_id")
                                 .business(BusinessVerificationCreateRequestBusiness.builder()
                                         .name("name")
@@ -877,6 +847,7 @@ public class BusinessVerificationWireTest {
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = ""
                 + "{\n"
+                + "  \"template_id\": \"x\",\n"
                 + "  \"client_user_id\": \"client_user_id\",\n"
                 + "  \"business\": {\n"
                 + "    \"name\": \"name\",\n"

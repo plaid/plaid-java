@@ -61,7 +61,7 @@ public final class StandaloneInvestmentTransactionType {
     }
 
     /**
-     * @return A cancellation of a pending transaction
+     * @return Not returned. Plaid removes cancellation records before returning investment transactions.
      */
     @JsonProperty("cancel")
     public String getCancel() {
@@ -130,7 +130,7 @@ public final class StandaloneInvestmentTransactionType {
 
     public interface CancelStage {
         /**
-         * <p>A cancellation of a pending transaction</p>
+         * <p>Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          */
         CashStage cancel(@NotNull String cancel);
     }
@@ -200,7 +200,7 @@ public final class StandaloneInvestmentTransactionType {
         }
 
         /**
-         * <p>A cancellation of a pending transaction</p>
+         * <p>Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

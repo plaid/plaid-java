@@ -50,7 +50,7 @@ public final class CraReportCreateUltraFicoScoreRequest {
     }
 
     /**
-     * @return Client-generated identifier used to correlate a scoring request with its result.
+     * @return Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within <code>ultrafico_score_requests</code>.
      */
     @JsonProperty("request_correlation_id")
     public Optional<String> getRequestCorrelationId() {
@@ -122,7 +122,7 @@ public final class CraReportCreateUltraFicoScoreRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Client-generated identifier used to correlate a scoring request with its result.</p>
+         * <p>Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within <code>ultrafico_score_requests</code>.</p>
          */
         _FinalStage requestCorrelationId(Optional<String> requestCorrelationId);
 
@@ -195,7 +195,7 @@ public final class CraReportCreateUltraFicoScoreRequest {
         }
 
         /**
-         * <p>Client-generated identifier used to correlate a scoring request with its result.</p>
+         * <p>Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within <code>ultrafico_score_requests</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -205,7 +205,7 @@ public final class CraReportCreateUltraFicoScoreRequest {
         }
 
         /**
-         * <p>Client-generated identifier used to correlate a scoring request with its result.</p>
+         * <p>Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within <code>ultrafico_score_requests</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "request_correlation_id", nulls = Nulls.SKIP)

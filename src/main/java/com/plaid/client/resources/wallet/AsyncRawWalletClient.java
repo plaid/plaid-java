@@ -24,6 +24,8 @@ import com.plaid.client.errors.UnauthorizedError;
 import com.plaid.client.resources.wallet.requests.WalletCreateRequest;
 import com.plaid.client.resources.wallet.requests.WalletGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletListRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationCreateRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionExecuteRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionListRequest;
@@ -32,6 +34,8 @@ import com.plaid.client.types.Wallet;
 import com.plaid.client.types.WalletCreateResponse;
 import com.plaid.client.types.WalletGetResponse;
 import com.plaid.client.types.WalletListResponse;
+import com.plaid.client.types.WalletPayeeVerificationCreateResponse;
+import com.plaid.client.types.WalletPayeeVerificationGetResponse;
 import com.plaid.client.types.WalletTransaction;
 import com.plaid.client.types.WalletTransactionExecuteResponse;
 import com.plaid.client.types.WalletTransactionGetResponse;
@@ -839,6 +843,276 @@ public class AsyncRawWalletClient {
                                                 throw new RuntimeException(e);
                                             }
                                         }),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 429:
+                                future.completeExceptionally(new TooManyRequestsError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                        }
+                        if (response.code() >= 400 && response.code() < 500) {
+                            future.completeExceptionally(new ClientRequestError(
+                                    ObjectMappers.JSON_MAPPER.readValue(
+                                            responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                    response));
+                            return;
+                        }
+                        if (response.code() >= 500 && response.code() < 600) {
+                            future.completeExceptionally(new ServerError(
+                                    ObjectMappers.JSON_MAPPER.readValue(
+                                            responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new PlaidClientApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new PlaidClientException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new PlaidClientException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new PlaidClientException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+     * <p>The check does not create a payout or move any funds. To use the result for a later payout, pass the returned <code>payee_verification_id</code> to <code>/wallet/transaction/execute</code>.</p>
+     */
+    public CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationCreateResponse>> createPayeeVerification(
+            WalletPayeeVerificationCreateRequest request) {
+        return createPayeeVerification(request, null);
+    }
+
+    /**
+     * Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+     * <p>The check does not create a payout or move any funds. To use the result for a later payout, pass the returned <code>payee_verification_id</code> to <code>/wallet/transaction/execute</code>.</p>
+     */
+    public CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationCreateResponse>> createPayeeVerification(
+            WalletPayeeVerificationCreateRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("wallet/payee/verification/create");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new PlaidClientException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationCreateResponse>> future =
+                new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new PlaidClientHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, WalletPayeeVerificationCreateResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 429:
+                                future.completeExceptionally(new TooManyRequestsError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                            case 500:
+                                future.completeExceptionally(new InternalServerError(
+                                        ObjectMappers.JSON_MAPPER.readValue(
+                                                responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                        response));
+                                return;
+                        }
+                        if (response.code() >= 400 && response.code() < 500) {
+                            future.completeExceptionally(new ClientRequestError(
+                                    ObjectMappers.JSON_MAPPER.readValue(
+                                            responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                    response));
+                            return;
+                        }
+                        if (response.code() >= 500 && response.code() < 600) {
+                            future.completeExceptionally(new ServerError(
+                                    ObjectMappers.JSON_MAPPER.readValue(
+                                            responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                    response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new PlaidClientApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new PlaidClientException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new PlaidClientException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new PlaidClientException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Fetch a payee verification that was created with <code>/wallet/payee/verification/create</code>. This returns the stored check and does not run a new one.
+     */
+    public CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationGetResponse>> getPayeeVerification(
+            WalletPayeeVerificationGetRequest request) {
+        return getPayeeVerification(request, null);
+    }
+
+    /**
+     * Fetch a payee verification that was created with <code>/wallet/payee/verification/create</code>. This returns the stored check and does not run a new one.
+     */
+    public CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationGetResponse>> getPayeeVerification(
+            WalletPayeeVerificationGetRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("wallet/payee/verification/get");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new PlaidClientException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationGetResponse>> future =
+                new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new PlaidClientHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, WalletPayeeVerificationGetResponse.class),
                                 response));
                         return;
                     }

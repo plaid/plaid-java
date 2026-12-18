@@ -16,6 +16,7 @@ import com.plaid.client.core.Nullable;
 import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -35,6 +36,8 @@ public final class SandboxPublicTokenCreateRequestOptions {
 
     private final Optional<SandboxPublicTokenCreateRequestOptionsIncomeVerification> incomeVerification;
 
+    private final Optional<List<Products>> additionalConsentedProducts;
+
     private final Map<String, Object> additionalProperties;
 
     private SandboxPublicTokenCreateRequestOptions(
@@ -44,6 +47,7 @@ public final class SandboxPublicTokenCreateRequestOptions {
             Optional<SandboxPublicTokenCreateRequestOptionsTransactions> transactions,
             Optional<SandboxPublicTokenCreateRequestOptionsStatements> statements,
             Optional<SandboxPublicTokenCreateRequestOptionsIncomeVerification> incomeVerification,
+            Optional<List<Products>> additionalConsentedProducts,
             Map<String, Object> additionalProperties) {
         this.webhook = webhook;
         this.overrideUsername = overrideUsername;
@@ -51,6 +55,7 @@ public final class SandboxPublicTokenCreateRequestOptions {
         this.transactions = transactions;
         this.statements = statements;
         this.incomeVerification = incomeVerification;
+        this.additionalConsentedProducts = additionalConsentedProducts;
         this.additionalProperties = additionalProperties;
     }
 
@@ -99,6 +104,15 @@ public final class SandboxPublicTokenCreateRequestOptions {
         return incomeVerification;
     }
 
+    /**
+     * @return Additional Plaid products the Item consents to, matching <a href="https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products"><code>additional_consented_products</code></a> on <code>/link/token/create</code>. If you omit this field, the Item gets the consent a Link session with the same <code>initial_products</code> would give, so calling another product's endpoint later can return <code>ADDITIONAL_CONSENT_REQUIRED</code>, as it would for an Item created through Link.
+     * <p>Applies only when Link would show Data Transparency Messaging for the session.</p>
+     */
+    @JsonProperty("additional_consented_products")
+    public Optional<List<Products>> getAdditionalConsentedProducts() {
+        return additionalConsentedProducts;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("override_username")
     private Optional<String> _getOverrideUsername() {
@@ -141,7 +155,8 @@ public final class SandboxPublicTokenCreateRequestOptions {
                 && overridePassword.equals(other.overridePassword)
                 && transactions.equals(other.transactions)
                 && statements.equals(other.statements)
-                && incomeVerification.equals(other.incomeVerification);
+                && incomeVerification.equals(other.incomeVerification)
+                && additionalConsentedProducts.equals(other.additionalConsentedProducts);
     }
 
     @java.lang.Override
@@ -152,7 +167,8 @@ public final class SandboxPublicTokenCreateRequestOptions {
                 this.overridePassword,
                 this.transactions,
                 this.statements,
-                this.incomeVerification);
+                this.incomeVerification,
+                this.additionalConsentedProducts);
     }
 
     @java.lang.Override
@@ -179,6 +195,8 @@ public final class SandboxPublicTokenCreateRequestOptions {
         private Optional<SandboxPublicTokenCreateRequestOptionsIncomeVerification> incomeVerification =
                 Optional.empty();
 
+        private Optional<List<Products>> additionalConsentedProducts = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -190,6 +208,7 @@ public final class SandboxPublicTokenCreateRequestOptions {
             transactions(other.getTransactions());
             statements(other.getStatements());
             incomeVerification(other.getIncomeVerification());
+            additionalConsentedProducts(other.getAdditionalConsentedProducts());
             return this;
         }
 
@@ -307,6 +326,21 @@ public final class SandboxPublicTokenCreateRequestOptions {
             return this;
         }
 
+        /**
+         * <p>Additional Plaid products the Item consents to, matching <a href="https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products"><code>additional_consented_products</code></a> on <code>/link/token/create</code>. If you omit this field, the Item gets the consent a Link session with the same <code>initial_products</code> would give, so calling another product's endpoint later can return <code>ADDITIONAL_CONSENT_REQUIRED</code>, as it would for an Item created through Link.</p>
+         * <p>Applies only when Link would show Data Transparency Messaging for the session.</p>
+         */
+        @JsonSetter(value = "additional_consented_products", nulls = Nulls.SKIP)
+        public Builder additionalConsentedProducts(Optional<List<Products>> additionalConsentedProducts) {
+            this.additionalConsentedProducts = additionalConsentedProducts;
+            return this;
+        }
+
+        public Builder additionalConsentedProducts(List<Products> additionalConsentedProducts) {
+            this.additionalConsentedProducts = Optional.ofNullable(additionalConsentedProducts);
+            return this;
+        }
+
         public SandboxPublicTokenCreateRequestOptions build() {
             return new SandboxPublicTokenCreateRequestOptions(
                     webhook,
@@ -315,6 +349,7 @@ public final class SandboxPublicTokenCreateRequestOptions {
                     transactions,
                     statements,
                     incomeVerification,
+                    additionalConsentedProducts,
                     additionalProperties);
         }
 
@@ -325,7 +360,8 @@ public final class SandboxPublicTokenCreateRequestOptions {
                     || key.equalsIgnoreCase("override_password")
                     || key.equalsIgnoreCase("transactions")
                     || key.equalsIgnoreCase("statements")
-                    || key.equalsIgnoreCase("income_verification")) {
+                    || key.equalsIgnoreCase("income_verification")
+                    || key.equalsIgnoreCase("additional_consented_products")) {
                 return;
             }
             this.additionalProperties.put(key, value);

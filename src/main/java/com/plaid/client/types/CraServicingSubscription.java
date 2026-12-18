@@ -36,7 +36,9 @@ public final class CraServicingSubscription {
 
     private final Optional<String> webhook;
 
-    private final List<CraSubscriptionProductConfig> products;
+    private final List<CraReportProduct> products;
+
+    private final Optional<Integer> daysRequested;
 
     private final Map<String, Object> additionalProperties;
 
@@ -46,7 +48,8 @@ public final class CraServicingSubscription {
             CraReportScope scope,
             Optional<CraSubscriptionCadence> cadence,
             Optional<String> webhook,
-            List<CraSubscriptionProductConfig> products,
+            List<CraReportProduct> products,
+            Optional<Integer> daysRequested,
             Map<String, Object> additionalProperties) {
         this.subscriptionId = subscriptionId;
         this.userId = userId;
@@ -54,6 +57,7 @@ public final class CraServicingSubscription {
         this.cadence = cadence;
         this.webhook = webhook;
         this.products = products;
+        this.daysRequested = daysRequested;
         this.additionalProperties = additionalProperties;
     }
 
@@ -95,8 +99,19 @@ public final class CraServicingSubscription {
      * @return The products this subscription covers, each with the options it is configured with.
      */
     @JsonProperty("products")
-    public List<CraSubscriptionProductConfig> getProducts() {
+    public List<CraReportProduct> getProducts() {
         return products;
+    }
+
+    /**
+     * @return The number of days of history included in each report the subscription generates. Null for subscriptions without a <code>cadence</code>.
+     */
+    @JsonIgnore
+    public Optional<Integer> getDaysRequested() {
+        if (daysRequested == null) {
+            return Optional.empty();
+        }
+        return daysRequested;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -109,6 +124,12 @@ public final class CraServicingSubscription {
     @JsonProperty("webhook")
     private Optional<String> _getWebhook() {
         return webhook;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("days_requested")
+    private Optional<Integer> _getDaysRequested() {
+        return daysRequested;
     }
 
     @java.lang.Override
@@ -128,12 +149,20 @@ public final class CraServicingSubscription {
                 && scope.equals(other.scope)
                 && cadence.equals(other.cadence)
                 && webhook.equals(other.webhook)
-                && products.equals(other.products);
+                && products.equals(other.products)
+                && daysRequested.equals(other.daysRequested);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.subscriptionId, this.userId, this.scope, this.cadence, this.webhook, this.products);
+        return Objects.hash(
+                this.subscriptionId,
+                this.userId,
+                this.scope,
+                this.cadence,
+                this.webhook,
+                this.products,
+                this.daysRequested);
     }
 
     @java.lang.Override
@@ -184,11 +213,20 @@ public final class CraServicingSubscription {
         /**
          * <p>The products this subscription covers, each with the options it is configured with.</p>
          */
-        _FinalStage products(List<CraSubscriptionProductConfig> products);
+        _FinalStage products(List<CraReportProduct> products);
 
-        _FinalStage addProducts(CraSubscriptionProductConfig products);
+        _FinalStage addProducts(CraReportProduct products);
 
-        _FinalStage addAllProducts(List<CraSubscriptionProductConfig> products);
+        _FinalStage addAllProducts(List<CraReportProduct> products);
+
+        /**
+         * <p>The number of days of history included in each report the subscription generates. Null for subscriptions without a <code>cadence</code>.</p>
+         */
+        _FinalStage daysRequested(Optional<Integer> daysRequested);
+
+        _FinalStage daysRequested(Integer daysRequested);
+
+        _FinalStage daysRequested(Nullable<Integer> daysRequested);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -199,7 +237,9 @@ public final class CraServicingSubscription {
 
         private CraReportScope scope;
 
-        private List<CraSubscriptionProductConfig> products = new ArrayList<>();
+        private Optional<Integer> daysRequested = Optional.empty();
+
+        private List<CraReportProduct> products = new ArrayList<>();
 
         private Optional<String> webhook = Optional.empty();
 
@@ -217,6 +257,7 @@ public final class CraServicingSubscription {
             cadence(other.getCadence());
             webhook(other.getWebhook());
             products(other.getProducts());
+            daysRequested(other.getDaysRequested());
             return this;
         }
 
@@ -242,11 +283,47 @@ public final class CraServicingSubscription {
         }
 
         /**
+         * <p>The number of days of history included in each report the subscription generates. Null for subscriptions without a <code>cadence</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage daysRequested(Nullable<Integer> daysRequested) {
+            if (daysRequested.isNull()) {
+                this.daysRequested = null;
+            } else if (daysRequested.isEmpty()) {
+                this.daysRequested = Optional.empty();
+            } else {
+                this.daysRequested = Optional.of(daysRequested.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The number of days of history included in each report the subscription generates. Null for subscriptions without a <code>cadence</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage daysRequested(Integer daysRequested) {
+            this.daysRequested = Optional.ofNullable(daysRequested);
+            return this;
+        }
+
+        /**
+         * <p>The number of days of history included in each report the subscription generates. Null for subscriptions without a <code>cadence</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "days_requested", nulls = Nulls.SKIP)
+        public _FinalStage daysRequested(Optional<Integer> daysRequested) {
+            this.daysRequested = daysRequested;
+            return this;
+        }
+
+        /**
          * <p>The products this subscription covers, each with the options it is configured with.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage addAllProducts(List<CraSubscriptionProductConfig> products) {
+        public _FinalStage addAllProducts(List<CraReportProduct> products) {
             if (products != null) {
                 this.products.addAll(products);
             }
@@ -258,7 +335,7 @@ public final class CraServicingSubscription {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage addProducts(CraSubscriptionProductConfig products) {
+        public _FinalStage addProducts(CraReportProduct products) {
             this.products.add(products);
             return this;
         }
@@ -268,7 +345,7 @@ public final class CraServicingSubscription {
          */
         @java.lang.Override
         @JsonSetter(value = "products", nulls = Nulls.SKIP)
-        public _FinalStage products(List<CraSubscriptionProductConfig> products) {
+        public _FinalStage products(List<CraReportProduct> products) {
             this.products.clear();
             if (products != null) {
                 this.products.addAll(products);
@@ -340,7 +417,7 @@ public final class CraServicingSubscription {
         @java.lang.Override
         public CraServicingSubscription build() {
             return new CraServicingSubscription(
-                    subscriptionId, userId, scope, cadence, webhook, products, additionalProperties);
+                    subscriptionId, userId, scope, cadence, webhook, products, daysRequested, additionalProperties);
         }
 
         @JsonAnySetter
@@ -350,7 +427,8 @@ public final class CraServicingSubscription {
                     || key.equalsIgnoreCase("scope")
                     || key.equalsIgnoreCase("cadence")
                     || key.equalsIgnoreCase("webhook")
-                    || key.equalsIgnoreCase("products")) {
+                    || key.equalsIgnoreCase("products")
+                    || key.equalsIgnoreCase("days_requested")) {
                 return;
             }
             this.additionalProperties.put(key, value);

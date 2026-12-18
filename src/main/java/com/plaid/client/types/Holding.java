@@ -216,7 +216,7 @@ public final class Holding {
     }
 
     /**
-     * @return Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.
+     * @return Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.
      */
     @JsonProperty("tax_lots")
     public List<HoldingTaxLot> getTaxLots() {
@@ -453,7 +453,7 @@ public final class Holding {
         _FinalStage vestedValue(Nullable<Double> vestedValue);
 
         /**
-         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.</p>
+         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          */
         _FinalStage taxLots(List<HoldingTaxLot> taxLots);
 
@@ -535,7 +535,7 @@ public final class Holding {
         }
 
         /**
-         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.</p>
+         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -547,7 +547,7 @@ public final class Holding {
         }
 
         /**
-         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.</p>
+         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -557,7 +557,7 @@ public final class Holding {
         }
 
         /**
-         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.</p>
+         * <p>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "tax_lots", nulls = Nulls.SKIP)

@@ -55,7 +55,7 @@ public class ApiClient {
             public Response intercept(Chain chain) throws IOException {
                 Request originalRequest = chain.request();
                 Request requestWithUserAgent = originalRequest.newBuilder()
-                        .header("User-Agent", "Plaid Java v49.2.0 (Legacy)")
+                        .header("User-Agent", "Plaid Java v50.0.0 (Legacy)")
                         .header("Plaid-Version", "2020-09-14")
                         .build();
                 return chain.proceed(requestWithUserAgent);
@@ -78,7 +78,7 @@ public class ApiClient {
         auth = new ApiKeyAuth("header", "PLAID-CLIENT-ID");
       } else if ("oauth2".equals(authName)) {
         
-        auth = new OAuth(OAuthFlow.application, "", "https://api.plaid.com/oauth2/apiv2/token", "cra:read, user:write, item:read, link:read, link:write, item:write, auth:read, accounts:read, identity:read, transactions:read, identity_verification:read, identity_verification:write, issues:read, issues:write");
+        auth = new OAuth(OAuthFlow.application, "", "https://api.plaid.com/oauth2/apiv2/token", "cra:read, cra:refresh, user:write, item:read, link:read, link:write, item:write, auth:read, accounts:read, identity:read, transactions:read, identity_verification:read, identity_verification:write, issues:read, issues:write");
       } else if ("plaidVersion".equals(authName)) {
         
         auth = new ApiKeyAuth("header", "Plaid-Version");
@@ -107,7 +107,7 @@ public class ApiClient {
 		auth = (Interceptor) apiKeyAuth;
       } else if ("oauth2".equals(authName)) {
         
-        auth = new OAuth(OAuthFlow.application, "", "https://api.plaid.com/oauth2/apiv2/token", "cra:read, user:write, item:read, link:read, link:write, item:write, auth:read, accounts:read, identity:read, transactions:read, identity_verification:read, identity_verification:write, issues:read, issues:write");
+        auth = new OAuth(OAuthFlow.application, "", "https://api.plaid.com/oauth2/apiv2/token", "cra:read, cra:refresh, user:write, item:read, link:read, link:write, item:write, auth:read, accounts:read, identity:read, transactions:read, identity_verification:read, identity_verification:write, issues:read, issues:write");
       } else if ("plaidVersion".equals(authName)) {
         
         ApiKeyAuth apiKeyAuth = new ApiKeyAuth("header", "Plaid-Version");

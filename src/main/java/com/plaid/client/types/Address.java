@@ -9,13 +9,11 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.plaid.client.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -23,11 +21,11 @@ import org.jetbrains.annotations.NotNull;
 public final class Address implements IAddress {
     private final AddressData data;
 
-    private final Optional<Boolean> primary;
+    private final boolean primary;
 
     private final Map<String, Object> additionalProperties;
 
-    private Address(AddressData data, Optional<Boolean> primary, Map<String, Object> additionalProperties) {
+    private Address(AddressData data, boolean primary, Map<String, Object> additionalProperties) {
         this.data = data;
         this.primary = primary;
         this.additionalProperties = additionalProperties;
@@ -44,7 +42,7 @@ public final class Address implements IAddress {
      */
     @JsonProperty("primary")
     @java.lang.Override
-    public Optional<Boolean> getPrimary() {
+    public boolean getPrimary() {
         return primary;
     }
 
@@ -60,7 +58,7 @@ public final class Address implements IAddress {
     }
 
     private boolean equalTo(Address other) {
-        return data.equals(other.data) && primary.equals(other.primary);
+        return data.equals(other.data) && primary == other.primary;
     }
 
     @java.lang.Override
@@ -78,9 +76,16 @@ public final class Address implements IAddress {
     }
 
     public interface DataStage {
-        _FinalStage data(@NotNull AddressData data);
+        PrimaryStage data(@NotNull AddressData data);
 
         Builder from(Address other);
+    }
+
+    public interface PrimaryStage {
+        /**
+         * <p>When <code>true</code>, identifies the address as the primary address on an account.</p>
+         */
+        _FinalStage primary(boolean primary);
     }
 
     public interface _FinalStage {
@@ -89,20 +94,13 @@ public final class Address implements IAddress {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>When <code>true</code>, identifies the address as the primary address on an account.</p>
-         */
-        _FinalStage primary(Optional<Boolean> primary);
-
-        _FinalStage primary(Boolean primary);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements DataStage, _FinalStage {
+    public static final class Builder implements DataStage, PrimaryStage, _FinalStage {
         private AddressData data;
 
-        private Optional<Boolean> primary = Optional.empty();
+        private boolean primary;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -117,7 +115,7 @@ public final class Address implements IAddress {
 
         @java.lang.Override
         @JsonSetter("data")
-        public _FinalStage data(@NotNull AddressData data) {
+        public PrimaryStage data(@NotNull AddressData data) {
             this.data = Objects.requireNonNull(data, "data must not be null");
             return this;
         }
@@ -127,17 +125,8 @@ public final class Address implements IAddress {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage primary(Boolean primary) {
-            this.primary = Optional.ofNullable(primary);
-            return this;
-        }
-
-        /**
-         * <p>When <code>true</code>, identifies the address as the primary address on an account.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "primary", nulls = Nulls.SKIP)
-        public _FinalStage primary(Optional<Boolean> primary) {
+        @JsonSetter("primary")
+        public _FinalStage primary(boolean primary) {
             this.primary = primary;
             return this;
         }

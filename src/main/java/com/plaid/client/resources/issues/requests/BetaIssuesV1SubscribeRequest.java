@@ -32,7 +32,7 @@ public final class BetaIssuesV1SubscribeRequest {
     }
 
     /**
-     * @return The KI- or INC-prefixed identifier of the issue to subscribe to.
+     * @return The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.
      */
     @JsonProperty("issue_id")
     public String getIssueId() {
@@ -78,7 +78,7 @@ public final class BetaIssuesV1SubscribeRequest {
 
     public interface IssueIdStage {
         /**
-         * <p>The KI- or INC-prefixed identifier of the issue to subscribe to.</p>
+         * <p>The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.</p>
          */
         WebhookStage issueId(@NotNull String issueId);
 
@@ -118,7 +118,7 @@ public final class BetaIssuesV1SubscribeRequest {
         }
 
         /**
-         * <p>The KI- or INC-prefixed identifier of the issue to subscribe to.</p>
+         * <p>The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

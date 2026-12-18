@@ -1,12 +1,12 @@
 {
-  "breaking": false,
+  "breaking": true,
   "language": "java",
-  "package_name": "plaid-java-49.2.0.jar",
-  "package_sha256": "654d4142b454e031901b1238d0d158f3091c5b4b72384f2cceffc19fbd64f578",
-  "patch_sha256": "55a3c25ea47d4bb9e0fee056ca3dea8f5fb6d5960a76f9a6c66a66695f1e7826",
+  "package_name": "plaid-java-50.0.0.jar",
+  "package_sha256": "cd277b142e06ead8329f5992f1697dc8950c57507cf8707b9f6cffd6dfcb24d1",
+  "patch_sha256": "96c202502cec6e47f595fa0a06744486e44d79cf09e7711d3c9c171d34c486db",
   "schema_version": 2,
-  "sdk_base": "97dda0c4f57b21580c1faec65efce7ec43bc9abc",
-  "sdk_tree": "9a565096d6baedb3122215163b332e8a41a36386",
-  "source_commit": "2da9016c964c788e25c3ca8e0e5e5dbe9b7f5679",
-  "version": "49.2.0"
+  "sdk_base": "400f4ffbec6b782dcefef861f9b5b65084c9c037",
+  "sdk_tree": "136e85e8c88564740184b4d9aa9bbb28564833c4",
+  "source_commit": "92608f27be925d4ca7e22544db7a91348cb2732d",
+  "version": "50.0.0"
 }

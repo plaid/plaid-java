@@ -163,7 +163,7 @@ public final class TransferRecurringCreateRequest {
     }
 
     /**
-     * @return The description of the recurring transfer.
+     * @return The description of the recurring transfer. Maximum of 15 characters.
      */
     @JsonProperty("description")
     public String getDescription() {
@@ -300,7 +300,7 @@ public final class TransferRecurringCreateRequest {
 
     public interface DescriptionStage {
         /**
-         * <p>The description of the recurring transfer.</p>
+         * <p>The description of the recurring transfer. Maximum of 15 characters.</p>
          */
         ScheduleStage description(@NotNull String description);
     }
@@ -472,7 +472,7 @@ public final class TransferRecurringCreateRequest {
         }
 
         /**
-         * <p>The description of the recurring transfer.</p>
+         * <p>The description of the recurring transfer. Maximum of 15 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

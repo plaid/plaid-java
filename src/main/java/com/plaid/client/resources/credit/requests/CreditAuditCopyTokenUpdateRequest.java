@@ -44,7 +44,7 @@ public final class CreditAuditCopyTokenUpdateRequest {
     }
 
     /**
-     * @return Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.
+     * @return Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.
      */
     @JsonProperty("report_tokens")
     public List<String> getReportTokens() {
@@ -97,7 +97,7 @@ public final class CreditAuditCopyTokenUpdateRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.</p>
+         * <p>Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.</p>
          */
         _FinalStage reportTokens(List<String> reportTokens);
 
@@ -135,7 +135,7 @@ public final class CreditAuditCopyTokenUpdateRequest {
         }
 
         /**
-         * <p>Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.</p>
+         * <p>Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -147,7 +147,7 @@ public final class CreditAuditCopyTokenUpdateRequest {
         }
 
         /**
-         * <p>Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.</p>
+         * <p>Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -157,7 +157,7 @@ public final class CreditAuditCopyTokenUpdateRequest {
         }
 
         /**
-         * <p>Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array.</p>
+         * <p>Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "report_tokens", nulls = Nulls.SKIP)

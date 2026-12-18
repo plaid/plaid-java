@@ -193,7 +193,7 @@ public final class Security {
     }
 
     /**
-     * @return In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.
+     * @return In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.
      */
     @JsonIgnore
     public Optional<String> getProxySecurityId() {
@@ -678,7 +678,7 @@ public final class Security {
         _FinalStage institutionId(Nullable<String> institutionId);
 
         /**
-         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</p>
+         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</p>
          */
         _FinalStage proxySecurityId(Optional<String> proxySecurityId);
 
@@ -1591,7 +1591,7 @@ public final class Security {
         }
 
         /**
-         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</p>
+         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1607,7 +1607,7 @@ public final class Security {
         }
 
         /**
-         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</p>
+         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1617,7 +1617,7 @@ public final class Security {
         }
 
         /**
-         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</p>
+         * <p>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "proxy_security_id", nulls = Nulls.SKIP)

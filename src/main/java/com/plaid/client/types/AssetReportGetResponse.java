@@ -44,7 +44,7 @@ public final class AssetReportGetResponse {
     }
 
     /**
-     * @return If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing
+     * @return Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.
      */
     @JsonProperty("warnings")
     public List<Warning> getWarnings() {
@@ -103,7 +103,7 @@ public final class AssetReportGetResponse {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing</p>
+         * <p>Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.</p>
          */
         _FinalStage warnings(List<Warning> warnings);
 
@@ -147,7 +147,7 @@ public final class AssetReportGetResponse {
         }
 
         /**
-         * <p>If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing</p>
+         * <p>Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -159,7 +159,7 @@ public final class AssetReportGetResponse {
         }
 
         /**
-         * <p>If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing</p>
+         * <p>Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -169,7 +169,7 @@ public final class AssetReportGetResponse {
         }
 
         /**
-         * <p>If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing</p>
+         * <p>Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "warnings", nulls = Nulls.SKIP)

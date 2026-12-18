@@ -111,7 +111,7 @@ public final class CraReportUpdatedWebhook {
     }
 
     /**
-     * @return The identifier of the Consumer Report that was updated. Pass this value to the relevant product <code>/get</code> endpoint to retrieve the updated report.
+     * @return The identifier of the Consumer Report that was updated. Pass this value as <code>report_id</code> to <code>/cra/report/get</code> to retrieve the updated report.
      */
     @JsonIgnore
     public Optional<String> getReportId() {
@@ -283,7 +283,7 @@ public final class CraReportUpdatedWebhook {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The identifier of the Consumer Report that was updated. Pass this value to the relevant product <code>/get</code> endpoint to retrieve the updated report.</p>
+         * <p>The identifier of the Consumer Report that was updated. Pass this value as <code>report_id</code> to <code>/cra/report/get</code> to retrieve the updated report.</p>
          */
         _FinalStage reportId(Optional<String> reportId);
 
@@ -580,7 +580,7 @@ public final class CraReportUpdatedWebhook {
         }
 
         /**
-         * <p>The identifier of the Consumer Report that was updated. Pass this value to the relevant product <code>/get</code> endpoint to retrieve the updated report.</p>
+         * <p>The identifier of the Consumer Report that was updated. Pass this value as <code>report_id</code> to <code>/cra/report/get</code> to retrieve the updated report.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -596,7 +596,7 @@ public final class CraReportUpdatedWebhook {
         }
 
         /**
-         * <p>The identifier of the Consumer Report that was updated. Pass this value to the relevant product <code>/get</code> endpoint to retrieve the updated report.</p>
+         * <p>The identifier of the Consumer Report that was updated. Pass this value as <code>report_id</code> to <code>/cra/report/get</code> to retrieve the updated report.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -606,7 +606,7 @@ public final class CraReportUpdatedWebhook {
         }
 
         /**
-         * <p>The identifier of the Consumer Report that was updated. Pass this value to the relevant product <code>/get</code> endpoint to retrieve the updated report.</p>
+         * <p>The identifier of the Consumer Report that was updated. Pass this value as <code>report_id</code> to <code>/cra/report/get</code> to retrieve the updated report.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "report_id", nulls = Nulls.SKIP)
