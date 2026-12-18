@@ -72,7 +72,7 @@ public class MonitorTest extends AbstractIntegrationTest {
           new WatchlistScreeningIndividualUpdateRequest();
         watchlistScreeningIndividualUpdateRequest
           .setWatchlistScreeningId(watchlistScreeningIndividualCreateResponse.body().getId());
-        watchlistScreeningIndividualUpdateRequest.setStatus(WatchlistScreeningStatus.PENDING_REVIEW);
+        watchlistScreeningIndividualUpdateRequest.setClientUserId(customerReference);
 
         Response<WatchlistScreeningIndividualUpdateResponse> watchlistScreeningIndividualUpdateResponse = client()
           .watchlistScreeningIndividualUpdate(watchlistScreeningIndividualUpdateRequest)
@@ -83,8 +83,8 @@ public class MonitorTest extends AbstractIntegrationTest {
           watchlistScreeningIndividualUpdateResponse.body().getId()
         );
         assertEquals(
-          WatchlistScreeningStatus.PENDING_REVIEW,
-          watchlistScreeningIndividualUpdateResponse.body().getStatus()
+          customerReference,
+          watchlistScreeningIndividualUpdateResponse.body().getClientUserId()
         );
 
         // List
