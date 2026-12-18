@@ -45,7 +45,7 @@ public class AsyncRawCashAdvanceClient {
     }
 
     /**
-     * The <code>/beta/cash_advance/income_insights/v1/get</code> endpoint returns a user's top income streams across all of the user's active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream.
+     * The <code>/beta/cash_advance/income_insights/v1/get</code> endpoint returns a user's top income streams across the user's 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included.
      * <p>Only USD income streams are returned. If some, but not all, of the user's Items could not be evaluated, the response is based on the remaining Items.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaCashAdvanceIncomeInsightsV1GetResponse>> getIncomeInsights(
@@ -54,7 +54,7 @@ public class AsyncRawCashAdvanceClient {
     }
 
     /**
-     * The <code>/beta/cash_advance/income_insights/v1/get</code> endpoint returns a user's top income streams across all of the user's active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream.
+     * The <code>/beta/cash_advance/income_insights/v1/get</code> endpoint returns a user's top income streams across the user's 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included.
      * <p>Only USD income streams are returned. If some, but not all, of the user's Items could not be evaluated, the response is based on the remaining Items.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<BetaCashAdvanceIncomeInsightsV1GetResponse>> getIncomeInsights(

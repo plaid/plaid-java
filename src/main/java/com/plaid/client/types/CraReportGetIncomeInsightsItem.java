@@ -80,7 +80,7 @@ public final class CraReportGetIncomeInsightsItem {
     }
 
     /**
-     * @return The accounts on the Item used to generate the product.
+     * @return The accounts on the Item. Income Insights identifies income streams from <code>depository</code> accounts only; accounts of other types, such as investment accounts, are listed but aren't used.
      */
     @JsonProperty("accounts")
     public List<CraReportGetIncomeInsightsAccount> getAccounts() {
@@ -155,7 +155,7 @@ public final class CraReportGetIncomeInsightsItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The accounts on the Item used to generate the product.</p>
+         * <p>The accounts on the Item. Income Insights identifies income streams from <code>depository</code> accounts only; accounts of other types, such as investment accounts, are listed but aren't used.</p>
          */
         _FinalStage accounts(List<CraReportGetIncomeInsightsAccount> accounts);
 
@@ -232,7 +232,7 @@ public final class CraReportGetIncomeInsightsItem {
         }
 
         /**
-         * <p>The accounts on the Item used to generate the product.</p>
+         * <p>The accounts on the Item. Income Insights identifies income streams from <code>depository</code> accounts only; accounts of other types, such as investment accounts, are listed but aren't used.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -244,7 +244,7 @@ public final class CraReportGetIncomeInsightsItem {
         }
 
         /**
-         * <p>The accounts on the Item used to generate the product.</p>
+         * <p>The accounts on the Item. Income Insights identifies income streams from <code>depository</code> accounts only; accounts of other types, such as investment accounts, are listed but aren't used.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -254,7 +254,7 @@ public final class CraReportGetIncomeInsightsItem {
         }
 
         /**
-         * <p>The accounts on the Item used to generate the product.</p>
+         * <p>The accounts on the Item. Income Insights identifies income streams from <code>depository</code> accounts only; accounts of other types, such as investment accounts, are listed but aren't used.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "accounts", nulls = Nulls.SKIP)

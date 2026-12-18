@@ -41,6 +41,8 @@ public final class WalletTransactionExecuteRequest {
 
     private final Optional<OriginatingFundSource> originatingFundSource;
 
+    private final Optional<String> payeeVerificationId;
+
     private final Map<String, Object> additionalProperties;
 
     private WalletTransactionExecuteRequest(
@@ -51,6 +53,7 @@ public final class WalletTransactionExecuteRequest {
             Optional<String> userId,
             String reference,
             Optional<OriginatingFundSource> originatingFundSource,
+            Optional<String> payeeVerificationId,
             Map<String, Object> additionalProperties) {
         this.idempotencyKey = idempotencyKey;
         this.walletId = walletId;
@@ -59,6 +62,7 @@ public final class WalletTransactionExecuteRequest {
         this.userId = userId;
         this.reference = reference;
         this.originatingFundSource = originatingFundSource;
+        this.payeeVerificationId = payeeVerificationId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -94,7 +98,7 @@ public final class WalletTransactionExecuteRequest {
     }
 
     /**
-     * @return A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+     * @return A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
      * Ensure that the <code>reference</code> field is unique for each transaction.
      */
     @JsonProperty("reference")
@@ -108,6 +112,14 @@ public final class WalletTransactionExecuteRequest {
             return Optional.empty();
         }
         return originatingFundSource;
+    }
+
+    /**
+     * @return The ID of a payee verification from <code>/wallet/payee/verification/create</code>. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is <code>ERROR</code>.
+     */
+    @JsonProperty("payee_verification_id")
+    public Optional<String> getPayeeVerificationId() {
+        return payeeVerificationId;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -134,7 +146,8 @@ public final class WalletTransactionExecuteRequest {
                 && amount.equals(other.amount)
                 && userId.equals(other.userId)
                 && reference.equals(other.reference)
-                && originatingFundSource.equals(other.originatingFundSource);
+                && originatingFundSource.equals(other.originatingFundSource)
+                && payeeVerificationId.equals(other.payeeVerificationId);
     }
 
     @java.lang.Override
@@ -146,7 +159,8 @@ public final class WalletTransactionExecuteRequest {
                 this.amount,
                 this.userId,
                 this.reference,
-                this.originatingFundSource);
+                this.originatingFundSource,
+                this.payeeVerificationId);
     }
 
     @java.lang.Override
@@ -181,7 +195,7 @@ public final class WalletTransactionExecuteRequest {
 
     public interface ReferenceStage {
         /**
-         * <p>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+         * <p>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
          * Ensure that the <code>reference</code> field is unique for each transaction.</p>
          */
         _FinalStage reference(@NotNull String reference);
@@ -206,6 +220,13 @@ public final class WalletTransactionExecuteRequest {
         _FinalStage originatingFundSource(OriginatingFundSource originatingFundSource);
 
         _FinalStage originatingFundSource(Nullable<OriginatingFundSource> originatingFundSource);
+
+        /**
+         * <p>The ID of a payee verification from <code>/wallet/payee/verification/create</code>. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is <code>ERROR</code>.</p>
+         */
+        _FinalStage payeeVerificationId(Optional<String> payeeVerificationId);
+
+        _FinalStage payeeVerificationId(String payeeVerificationId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -220,6 +241,8 @@ public final class WalletTransactionExecuteRequest {
         private WalletTransactionAmount amount;
 
         private String reference;
+
+        private Optional<String> payeeVerificationId = Optional.empty();
 
         private Optional<OriginatingFundSource> originatingFundSource = Optional.empty();
 
@@ -238,6 +261,7 @@ public final class WalletTransactionExecuteRequest {
             userId(other.getUserId());
             reference(other.getReference());
             originatingFundSource(other.getOriginatingFundSource());
+            payeeVerificationId(other.getPayeeVerificationId());
             return this;
         }
 
@@ -274,7 +298,7 @@ public final class WalletTransactionExecuteRequest {
         }
 
         /**
-         * <p>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+         * <p>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
          * Ensure that the <code>reference</code> field is unique for each transaction.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -282,6 +306,26 @@ public final class WalletTransactionExecuteRequest {
         @JsonSetter("reference")
         public _FinalStage reference(@NotNull String reference) {
             this.reference = Objects.requireNonNull(reference, "reference must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The ID of a payee verification from <code>/wallet/payee/verification/create</code>. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is <code>ERROR</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payeeVerificationId(String payeeVerificationId) {
+            this.payeeVerificationId = Optional.ofNullable(payeeVerificationId);
+            return this;
+        }
+
+        /**
+         * <p>The ID of a payee verification from <code>/wallet/payee/verification/create</code>. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is <code>ERROR</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payee_verification_id", nulls = Nulls.SKIP)
+        public _FinalStage payeeVerificationId(Optional<String> payeeVerificationId) {
+            this.payeeVerificationId = payeeVerificationId;
             return this;
         }
 
@@ -340,6 +384,7 @@ public final class WalletTransactionExecuteRequest {
                     userId,
                     reference,
                     originatingFundSource,
+                    payeeVerificationId,
                     additionalProperties);
         }
 
@@ -351,7 +396,8 @@ public final class WalletTransactionExecuteRequest {
                     || key.equalsIgnoreCase("amount")
                     || key.equalsIgnoreCase("user_id")
                     || key.equalsIgnoreCase("reference")
-                    || key.equalsIgnoreCase("originating_fund_source")) {
+                    || key.equalsIgnoreCase("originating_fund_source")
+                    || key.equalsIgnoreCase("payee_verification_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

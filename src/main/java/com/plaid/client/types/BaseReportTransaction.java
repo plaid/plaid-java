@@ -171,6 +171,10 @@ public final class BaseReportTransaction {
         return originalDescription;
     }
 
+    /**
+     * @return Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.
+     * <p>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><code>V1</code> taxonomy csv file</a> for a <code>V1</code> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><code>V2</code> taxonomy csv file</a> for a <code>V2</code> Base Report, as set by <code>base_report_version</code> in <code>/cra/check_report/create</code> or <code>cra_options.base_report</code> in <code>/link/token/create</code> when the report is created.</p>
+     */
     @JsonIgnore
     public Optional<CreditCategory> getCreditCategory() {
         if (creditCategory == null) {
@@ -525,6 +529,10 @@ public final class BaseReportTransaction {
 
         _FinalStage originalDescription(Nullable<String> originalDescription);
 
+        /**
+         * <p>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.</p>
+         * <p>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><code>V1</code> taxonomy csv file</a> for a <code>V1</code> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><code>V2</code> taxonomy csv file</a> for a <code>V2</code> Base Report, as set by <code>base_report_version</code> in <code>/cra/check_report/create</code> or <code>cra_options.base_report</code> in <code>/link/token/create</code> when the report is created.</p>
+         */
         _FinalStage creditCategory(Optional<CreditCategory> creditCategory);
 
         _FinalStage creditCategory(CreditCategory creditCategory);
@@ -1019,6 +1027,11 @@ public final class BaseReportTransaction {
             return this;
         }
 
+        /**
+         * <p>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.</p>
+         * <p>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><code>V1</code> taxonomy csv file</a> for a <code>V1</code> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><code>V2</code> taxonomy csv file</a> for a <code>V2</code> Base Report, as set by <code>base_report_version</code> in <code>/cra/check_report/create</code> or <code>cra_options.base_report</code> in <code>/link/token/create</code> when the report is created.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage creditCategory(Nullable<CreditCategory> creditCategory) {
             if (creditCategory.isNull()) {
@@ -1031,12 +1044,21 @@ public final class BaseReportTransaction {
             return this;
         }
 
+        /**
+         * <p>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.</p>
+         * <p>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><code>V1</code> taxonomy csv file</a> for a <code>V1</code> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><code>V2</code> taxonomy csv file</a> for a <code>V2</code> Base Report, as set by <code>base_report_version</code> in <code>/cra/check_report/create</code> or <code>cra_options.base_report</code> in <code>/link/token/create</code> when the report is created.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage creditCategory(CreditCategory creditCategory) {
             this.creditCategory = Optional.ofNullable(creditCategory);
             return this;
         }
 
+        /**
+         * <p>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.</p>
+         * <p>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><code>V1</code> taxonomy csv file</a> for a <code>V1</code> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><code>V2</code> taxonomy csv file</a> for a <code>V2</code> Base Report, as set by <code>base_report_version</code> in <code>/cra/check_report/create</code> or <code>cra_options.base_report</code> in <code>/link/token/create</code> when the report is created.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "credit_category", nulls = Nulls.SKIP)
         public _FinalStage creditCategory(Optional<CreditCategory> creditCategory) {

@@ -8,6 +8,8 @@ import com.plaid.client.core.pagination.SyncPagingIterable;
 import com.plaid.client.resources.wallet.requests.WalletCreateRequest;
 import com.plaid.client.resources.wallet.requests.WalletGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletListRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationCreateRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionExecuteRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionListRequest;
@@ -15,6 +17,9 @@ import com.plaid.client.types.Wallet;
 import com.plaid.client.types.WalletCreateResponse;
 import com.plaid.client.types.WalletGetResponse;
 import com.plaid.client.types.WalletIsoCurrencyCode;
+import com.plaid.client.types.WalletPayeeVerificationCreateCounterparty;
+import com.plaid.client.types.WalletPayeeVerificationCreateResponse;
+import com.plaid.client.types.WalletPayeeVerificationGetResponse;
 import com.plaid.client.types.WalletTransaction;
 import com.plaid.client.types.WalletTransactionAmount;
 import com.plaid.client.types.WalletTransactionCounterparty;
@@ -2368,6 +2373,812 @@ public class WalletWireTest {
         // Validate request body
         String actualRequestBody = request.getBody().readUtf8();
         String expectedRequestBody = "" + "{\n" + "  \"wallet_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(500, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerification() throws Exception {
+        server.enqueue(
+                new MockResponse()
+                        .setResponseCode(200)
+                        .setBody(
+                                "{\"payee_verification_id\":\"payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19\",\"wallet_id\":\"wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88\",\"verification_scheme\":\"COP\",\"status\":\"PARTIAL_MATCH\",\"result_code\":\"NAME_PARTIAL_MATCH\",\"matched_name\":\"Alexander Smith\",\"matched_holder_category\":null,\"created_at\":\"2026-10-14T09:59:59Z\",\"request_id\":\"4zlKapIkTm8p5KM\"}"));
+        WalletPayeeVerificationCreateResponse response = client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("idempotency_key")
+                        .walletId("wallet_id")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("name")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build());
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"idempotency_key\",\n"
+                + "  \"wallet_id\": \"wallet_id\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"name\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate response body
+        Assertions.assertNotNull(response, "Response should not be null");
+        String actualResponseJson = objectMapper.writeValueAsString(response);
+        String expectedResponseBody = ""
+                + "{\n"
+                + "  \"payee_verification_id\": \"payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19\",\n"
+                + "  \"wallet_id\": \"wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88\",\n"
+                + "  \"verification_scheme\": \"COP\",\n"
+                + "  \"status\": \"PARTIAL_MATCH\",\n"
+                + "  \"result_code\": \"NAME_PARTIAL_MATCH\",\n"
+                + "  \"matched_name\": \"Alexander Smith\",\n"
+                + "  \"matched_holder_category\": null,\n"
+                + "  \"created_at\": \"2026-10-14T09:59:59Z\",\n"
+                + "  \"request_id\": \"4zlKapIkTm8p5KM\"\n"
+                + "}";
+        JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
+        JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
+        Assertions.assertTrue(
+                jsonEquals(expectedResponseNode, actualResponseNode),
+                "Response body structure does not match expected");
+        if (actualResponseNode.has("type") || actualResponseNode.has("_type") || actualResponseNode.has("kind")) {
+            String discriminator = null;
+            if (actualResponseNode.has("type"))
+                discriminator = actualResponseNode.get("type").asText();
+            else if (actualResponseNode.has("_type"))
+                discriminator = actualResponseNode.get("_type").asText();
+            else if (actualResponseNode.has("kind"))
+                discriminator = actualResponseNode.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualResponseNode.isNull()) {
+            Assertions.assertTrue(
+                    actualResponseNode.isObject() || actualResponseNode.isArray() || actualResponseNode.isValueNode(),
+                    "response should be a valid JSON value");
+        }
+
+        if (actualResponseNode.isArray()) {
+            Assertions.assertTrue(actualResponseNode.size() >= 0, "Array should have valid size");
+        }
+        if (actualResponseNode.isObject()) {
+            Assertions.assertTrue(actualResponseNode.size() >= 0, "Object should have valid field count");
+        }
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(400, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException2() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(401).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(401, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException3() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(429).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(429, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException4() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(500, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException5() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(400, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testCreatePayeeVerificationThrowsPlaidClientApiException6() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .createPayeeVerification(WalletPayeeVerificationCreateRequest.builder()
+                        .idempotencyKey("x")
+                        .walletId("x")
+                        .counterparty(WalletPayeeVerificationCreateCounterparty.builder()
+                                .name("x")
+                                .numbers(WalletTransactionCounterpartyNumbers.builder()
+                                        .build())
+                                .build())
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = ""
+                + "{\n"
+                + "  \"idempotency_key\": \"x\",\n"
+                + "  \"wallet_id\": \"x\",\n"
+                + "  \"counterparty\": {\n"
+                + "    \"name\": \"x\",\n"
+                + "    \"numbers\": {}\n"
+                + "  }\n"
+                + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(500, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerification() throws Exception {
+        server.enqueue(
+                new MockResponse()
+                        .setResponseCode(200)
+                        .setBody(
+                                "{\"payee_verification_id\":\"payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19\",\"wallet_id\":\"wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88\",\"verification_scheme\":\"COP\",\"status\":\"PARTIAL_MATCH\",\"result_code\":\"NAME_PARTIAL_MATCH\",\"matched_name\":\"Alexander Smith\",\"matched_holder_category\":null,\"created_at\":\"2026-10-14T09:59:59Z\",\"request_id\":\"9rQmVxTz2LbN7Wc\"}"));
+        WalletPayeeVerificationGetResponse response = client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("payee_verification_id")
+                        .build());
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"payee_verification_id\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate response body
+        Assertions.assertNotNull(response, "Response should not be null");
+        String actualResponseJson = objectMapper.writeValueAsString(response);
+        String expectedResponseBody = ""
+                + "{\n"
+                + "  \"payee_verification_id\": \"payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19\",\n"
+                + "  \"wallet_id\": \"wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88\",\n"
+                + "  \"verification_scheme\": \"COP\",\n"
+                + "  \"status\": \"PARTIAL_MATCH\",\n"
+                + "  \"result_code\": \"NAME_PARTIAL_MATCH\",\n"
+                + "  \"matched_name\": \"Alexander Smith\",\n"
+                + "  \"matched_holder_category\": null,\n"
+                + "  \"created_at\": \"2026-10-14T09:59:59Z\",\n"
+                + "  \"request_id\": \"9rQmVxTz2LbN7Wc\"\n"
+                + "}";
+        JsonNode actualResponseNode = objectMapper.readTree(actualResponseJson);
+        JsonNode expectedResponseNode = objectMapper.readTree(expectedResponseBody);
+        Assertions.assertTrue(
+                jsonEquals(expectedResponseNode, actualResponseNode),
+                "Response body structure does not match expected");
+        if (actualResponseNode.has("type") || actualResponseNode.has("_type") || actualResponseNode.has("kind")) {
+            String discriminator = null;
+            if (actualResponseNode.has("type"))
+                discriminator = actualResponseNode.get("type").asText();
+            else if (actualResponseNode.has("_type"))
+                discriminator = actualResponseNode.get("_type").asText();
+            else if (actualResponseNode.has("kind"))
+                discriminator = actualResponseNode.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualResponseNode.isNull()) {
+            Assertions.assertTrue(
+                    actualResponseNode.isObject() || actualResponseNode.isArray() || actualResponseNode.isValueNode(),
+                    "response should be a valid JSON value");
+        }
+
+        if (actualResponseNode.isArray()) {
+            Assertions.assertTrue(actualResponseNode.size() >= 0, "Array should have valid size");
+        }
+        if (actualResponseNode.isObject()) {
+            Assertions.assertTrue(actualResponseNode.size() >= 0, "Object should have valid field count");
+        }
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(400, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException2() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(401).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(401, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException3() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(429).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(429, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException4() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(500, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException5() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(400).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
+        JsonNode actualJson = objectMapper.readTree(actualRequestBody);
+        JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
+        Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");
+        if (actualJson.has("type") || actualJson.has("_type") || actualJson.has("kind")) {
+            String discriminator = null;
+            if (actualJson.has("type")) discriminator = actualJson.get("type").asText();
+            else if (actualJson.has("_type"))
+                discriminator = actualJson.get("_type").asText();
+            else if (actualJson.has("kind"))
+                discriminator = actualJson.get("kind").asText();
+            Assertions.assertNotNull(discriminator, "Union type should have a discriminator field");
+            Assertions.assertFalse(discriminator.isEmpty(), "Union discriminator should not be empty");
+        }
+
+        if (!actualJson.isNull()) {
+            Assertions.assertTrue(
+                    actualJson.isObject() || actualJson.isArray() || actualJson.isValueNode(),
+                    "request should be a valid JSON value");
+        }
+
+        if (actualJson.isArray()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Array should have valid size");
+        }
+        if (actualJson.isObject()) {
+            Assertions.assertTrue(actualJson.size() >= 0, "Object should have valid field count");
+        }
+
+        // Validate error response
+        Assertions.assertEquals(400, exception.statusCode(), "Error status code does not match expected");
+    }
+
+    @Test
+    public void testGetPayeeVerificationThrowsPlaidClientApiException6() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(500).setBody("{}"));
+        PlaidClientApiException exception = Assertions.assertThrows(PlaidClientApiException.class, () -> client.wallet()
+                .getPayeeVerification(WalletPayeeVerificationGetRequest.builder()
+                        .payeeVerificationId("x")
+                        .build()));
+        RecordedRequest request = server.takeRequest();
+        Assertions.assertNotNull(request);
+        Assertions.assertEquals("POST", request.getMethod());
+        // Validate request body
+        String actualRequestBody = request.getBody().readUtf8();
+        String expectedRequestBody = "" + "{\n" + "  \"payee_verification_id\": \"x\"\n" + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
         Assertions.assertTrue(jsonEquals(expectedJson, actualJson), "Request body structure does not match expected");

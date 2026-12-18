@@ -36,6 +36,9 @@ public final class DocType {
 
     public static final DocType DOCUMENT_TYPE_GIG = new DocType(Value.DOCUMENT_TYPE_GIG, "DOCUMENT_TYPE_GIG");
 
+    public static final DocType DOCUMENT_TYPE_US_TAX1099NEC =
+            new DocType(Value.DOCUMENT_TYPE_US_TAX1099NEC, "DOCUMENT_TYPE_US_TAX_1099_NEC");
+
     public static final DocType DOCUMENT_TYPE_NONE = new DocType(Value.DOCUMENT_TYPE_NONE, "DOCUMENT_TYPE_NONE");
 
     public static final DocType DOCUMENT_TYPE_US_MILITARY_ERAS =
@@ -97,6 +100,8 @@ public final class DocType {
                 return visitor.visitDocumentTypeBankStatement();
             case DOCUMENT_TYPE_GIG:
                 return visitor.visitDocumentTypeGig();
+            case DOCUMENT_TYPE_US_TAX1099NEC:
+                return visitor.visitDocumentTypeUsTax1099Nec();
             case DOCUMENT_TYPE_NONE:
                 return visitor.visitDocumentTypeNone();
             case DOCUMENT_TYPE_US_MILITARY_ERAS:
@@ -134,6 +139,8 @@ public final class DocType {
                 return DOCUMENT_TYPE_BANK_STATEMENT;
             case "DOCUMENT_TYPE_GIG":
                 return DOCUMENT_TYPE_GIG;
+            case "DOCUMENT_TYPE_US_TAX_1099_NEC":
+                return DOCUMENT_TYPE_US_TAX1099NEC;
             case "DOCUMENT_TYPE_NONE":
                 return DOCUMENT_TYPE_NONE;
             case "DOCUMENT_TYPE_US_MILITARY_ERAS":
@@ -172,6 +179,8 @@ public final class DocType {
 
         DOCUMENT_TYPE_US_TAX1099K,
 
+        DOCUMENT_TYPE_US_TAX1099NEC,
+
         DOCUMENT_TYPE_PLAID_GENERATED_PAYSTUB_PDF,
 
         DOCUMENT_TYPE_US_STUDENT_I20,
@@ -203,6 +212,8 @@ public final class DocType {
         T visitDocumentTypeUsTax1099Misc();
 
         T visitDocumentTypeUsTax1099K();
+
+        T visitDocumentTypeUsTax1099Nec();
 
         T visitDocumentTypePlaidGeneratedPaystubPdf();
 

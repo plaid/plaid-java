@@ -13,7 +13,7 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.plaid.client.core.ObjectMappers;
 import com.plaid.client.resources.crareport.types.CraReportGetRequestConsumerReportPermissiblePurpose;
-import com.plaid.client.types.CraReportDecisionStage;
+import com.plaid.client.resources.crareport.types.CraReportGetRequestDecisionStage;
 import com.plaid.client.types.CraReportGetRequestProduct;
 import com.plaid.client.types.CraReportScope;
 import java.util.ArrayList;
@@ -33,9 +33,9 @@ public final class CraReportGetRequest {
 
     private final Optional<CraReportScope> scope;
 
-    private final CraReportDecisionStage decisionStage;
+    private final CraReportGetRequestDecisionStage decisionStage;
 
-    private final CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose;
+    private final Optional<CraReportGetRequestConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose;
 
     private final Optional<String> reportId;
 
@@ -45,8 +45,8 @@ public final class CraReportGetRequest {
             String userId,
             List<CraReportGetRequestProduct> products,
             Optional<CraReportScope> scope,
-            CraReportDecisionStage decisionStage,
-            CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose,
+            CraReportGetRequestDecisionStage decisionStage,
+            Optional<CraReportGetRequestConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose,
             Optional<String> reportId,
             Map<String, Object> additionalProperties) {
         this.userId = userId;
@@ -64,7 +64,7 @@ public final class CraReportGetRequest {
     }
 
     /**
-     * @return The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>.
+     * @return The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>. <code>cra_base_report</code>, <code>cra_home_lending_voa</code>, <code>cra_prism</code>, and <code>cra_ultrafico</code> require a <code>scope</code> of <code>CLIENT_USER</code>. <code>cra_qualify</code> and <code>cra_home_lending</code> require a <code>scope</code> of <code>PLAID_NETWORK</code>.
      */
     @JsonProperty("products")
     public List<CraReportGetRequestProduct> getProducts() {
@@ -76,13 +76,40 @@ public final class CraReportGetRequest {
         return scope;
     }
 
+    /**
+     * @return The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.
+     * <p>Allowable permissible purposes for <code>PREQUALIFICATION</code>:</p>
+     * <ul>
+     * <li><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code></li>
+     * </ul>
+     * <p>Allowable permissible purposes for <code>DECISIONING</code>:</p>
+     * <ul>
+     * <li><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code></li>
+     * <li><code>EXTENSION_OF_CREDIT</code></li>
+     * <li><code>INSURANCE_UNDERWRITING</code></li>
+     * <li><code>LEGITIMATE_BUSINESS_NEED_OTHER</code></li>
+     * <li><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code></li>
+     * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+     * </ul>
+     * <p>Allowable permissible purposes for <code>SERVICING</code>:</p>
+     * <ul>
+     * <li><code>ACCOUNT_REVIEW_CREDIT</code></li>
+     * <li><code>ACCOUNT_REVIEW_NON_CREDIT</code></li>
+     * <li><code>SECONDARY_INVESTOR</code></li>
+     * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+     * </ul>
+     * <p>If an incompatible <code>decision_stage</code> and <code>consumer_report_permissible_purpose</code> pairing is requested, an <code>INVALID_FIELD</code> error is returned. If your client isn't yet enabled for a given <code>decision_stage</code> on a product, a <code>DECISION_STAGE_NOT_ENABLED</code> error is returned instead (contact your Plaid account manager to enable it).</p>
+     */
     @JsonProperty("decision_stage")
-    public CraReportDecisionStage getDecisionStage() {
+    public CraReportGetRequestDecisionStage getDecisionStage() {
         return decisionStage;
     }
 
     /**
-     * @return Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.
+     * @return Required when the report scope is <code>PLAID_NETWORK</code> or <code>CLIENT_USER</code>.
+     * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+     * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+     * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
      * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
      * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
      * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
@@ -90,14 +117,15 @@ public final class CraReportGetRequest {
      * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
      * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
      * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+     * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
      */
     @JsonProperty("consumer_report_permissible_purpose")
-    public CraReportGetRequestConsumerReportPermissiblePurpose getConsumerReportPermissiblePurpose() {
+    public Optional<CraReportGetRequestConsumerReportPermissiblePurpose> getConsumerReportPermissiblePurpose() {
         return consumerReportPermissiblePurpose;
     }
 
     /**
-     * @return A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.
+     * @return A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code> or <code>decision_stage</code> is <code>SERVICING</code>; for <code>SERVICING</code>, pass the <code>report_id</code> from the <code>CRA_REPORT_UPDATED</code> webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.
      */
     @JsonProperty("report_id")
     public Optional<String> getReportId() {
@@ -151,22 +179,31 @@ public final class CraReportGetRequest {
     }
 
     public interface DecisionStageStage {
-        ConsumerReportPermissiblePurposeStage decisionStage(@NotNull CraReportDecisionStage decisionStage);
-    }
-
-    public interface ConsumerReportPermissiblePurposeStage {
         /**
-         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
-         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
-         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
-         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
-         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p>The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.</p>
+         * <p>Allowable permissible purposes for <code>PREQUALIFICATION</code>:</p>
+         * <ul>
+         * <li><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code></li>
+         * </ul>
+         * <p>Allowable permissible purposes for <code>DECISIONING</code>:</p>
+         * <ul>
+         * <li><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code></li>
+         * <li><code>EXTENSION_OF_CREDIT</code></li>
+         * <li><code>INSURANCE_UNDERWRITING</code></li>
+         * <li><code>LEGITIMATE_BUSINESS_NEED_OTHER</code></li>
+         * <li><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code></li>
+         * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+         * </ul>
+         * <p>Allowable permissible purposes for <code>SERVICING</code>:</p>
+         * <ul>
+         * <li><code>ACCOUNT_REVIEW_CREDIT</code></li>
+         * <li><code>ACCOUNT_REVIEW_NON_CREDIT</code></li>
+         * <li><code>SECONDARY_INVESTOR</code></li>
+         * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+         * </ul>
+         * <p>If an incompatible <code>decision_stage</code> and <code>consumer_report_permissible_purpose</code> pairing is requested, an <code>INVALID_FIELD</code> error is returned. If your client isn't yet enabled for a given <code>decision_stage</code> on a product, a <code>DECISION_STAGE_NOT_ENABLED</code> error is returned instead (contact your Plaid account manager to enable it).</p>
          */
-        _FinalStage consumerReportPermissiblePurpose(
-                @NotNull CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose);
+        _FinalStage decisionStage(@NotNull CraReportGetRequestDecisionStage decisionStage);
     }
 
     public interface _FinalStage {
@@ -177,7 +214,7 @@ public final class CraReportGetRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>.</p>
+         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>. <code>cra_base_report</code>, <code>cra_home_lending_voa</code>, <code>cra_prism</code>, and <code>cra_ultrafico</code> require a <code>scope</code> of <code>CLIENT_USER</code>. <code>cra_qualify</code> and <code>cra_home_lending</code> require a <code>scope</code> of <code>PLAID_NETWORK</code>.</p>
          */
         _FinalStage products(List<CraReportGetRequestProduct> products);
 
@@ -190,7 +227,27 @@ public final class CraReportGetRequest {
         _FinalStage scope(CraReportScope scope);
 
         /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>Required when the report scope is <code>PLAID_NETWORK</code> or <code>CLIENT_USER</code>.</p>
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         */
+        _FinalStage consumerReportPermissiblePurpose(
+                Optional<CraReportGetRequestConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose);
+
+        _FinalStage consumerReportPermissiblePurpose(
+                CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose);
+
+        /**
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code> or <code>decision_stage</code> is <code>SERVICING</code>; for <code>SERVICING</code>, pass the <code>report_id</code> from the <code>CRA_REPORT_UPDATED</code> webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          */
         _FinalStage reportId(Optional<String> reportId);
 
@@ -198,15 +255,15 @@ public final class CraReportGetRequest {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements UserIdStage, DecisionStageStage, ConsumerReportPermissiblePurposeStage, _FinalStage {
+    public static final class Builder implements UserIdStage, DecisionStageStage, _FinalStage {
         private String userId;
 
-        private CraReportDecisionStage decisionStage;
-
-        private CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose;
+        private CraReportGetRequestDecisionStage decisionStage;
 
         private Optional<String> reportId = Optional.empty();
+
+        private Optional<CraReportGetRequestConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose =
+                Optional.empty();
 
         private Optional<CraReportScope> scope = Optional.empty();
 
@@ -234,35 +291,40 @@ public final class CraReportGetRequest {
             return this;
         }
 
+        /**
+         * <p>The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.</p>
+         * <p>Allowable permissible purposes for <code>PREQUALIFICATION</code>:</p>
+         * <ul>
+         * <li><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code></li>
+         * </ul>
+         * <p>Allowable permissible purposes for <code>DECISIONING</code>:</p>
+         * <ul>
+         * <li><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code></li>
+         * <li><code>EXTENSION_OF_CREDIT</code></li>
+         * <li><code>INSURANCE_UNDERWRITING</code></li>
+         * <li><code>LEGITIMATE_BUSINESS_NEED_OTHER</code></li>
+         * <li><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code></li>
+         * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+         * </ul>
+         * <p>Allowable permissible purposes for <code>SERVICING</code>:</p>
+         * <ul>
+         * <li><code>ACCOUNT_REVIEW_CREDIT</code></li>
+         * <li><code>ACCOUNT_REVIEW_NON_CREDIT</code></li>
+         * <li><code>SECONDARY_INVESTOR</code></li>
+         * <li><code>WRITTEN_INSTRUCTION_OTHER</code></li>
+         * </ul>
+         * <p>If an incompatible <code>decision_stage</code> and <code>consumer_report_permissible_purpose</code> pairing is requested, an <code>INVALID_FIELD</code> error is returned. If your client isn't yet enabled for a given <code>decision_stage</code> on a product, a <code>DECISION_STAGE_NOT_ENABLED</code> error is returned instead (contact your Plaid account manager to enable it).</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         @JsonSetter("decision_stage")
-        public ConsumerReportPermissiblePurposeStage decisionStage(@NotNull CraReportDecisionStage decisionStage) {
+        public _FinalStage decisionStage(@NotNull CraReportGetRequestDecisionStage decisionStage) {
             this.decisionStage = Objects.requireNonNull(decisionStage, "decisionStage must not be null");
             return this;
         }
 
         /**
-         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
-         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
-         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
-         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
-         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
-         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("consumer_report_permissible_purpose")
-        public _FinalStage consumerReportPermissiblePurpose(
-                @NotNull CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose) {
-            this.consumerReportPermissiblePurpose = Objects.requireNonNull(
-                    consumerReportPermissiblePurpose, "consumerReportPermissiblePurpose must not be null");
-            return this;
-        }
-
-        /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code> or <code>decision_stage</code> is <code>SERVICING</code>; for <code>SERVICING</code>, pass the <code>report_id</code> from the <code>CRA_REPORT_UPDATED</code> webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -272,12 +334,56 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code>. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
+         * <p>A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when <code>scope</code> is <code>CLIENT_USER</code> or <code>decision_stage</code> is <code>SERVICING</code>; for <code>SERVICING</code>, pass the <code>report_id</code> from the <code>CRA_REPORT_UPDATED</code> webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a <code>REPORT_NOT_FOUND</code> error if that data is missing or expired. Omit this field when retrieving a report without a prior <code>/cra/report/create</code> or <code>/link/token/create</code> request.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "report_id", nulls = Nulls.SKIP)
         public _FinalStage reportId(Optional<String> reportId) {
             this.reportId = reportId;
+            return this;
+        }
+
+        /**
+         * <p>Required when the report scope is <code>PLAID_NETWORK</code> or <code>CLIENT_USER</code>.</p>
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage consumerReportPermissiblePurpose(
+                CraReportGetRequestConsumerReportPermissiblePurpose consumerReportPermissiblePurpose) {
+            this.consumerReportPermissiblePurpose = Optional.ofNullable(consumerReportPermissiblePurpose);
+            return this;
+        }
+
+        /**
+         * <p>Required when the report scope is <code>PLAID_NETWORK</code> or <code>CLIENT_USER</code>.</p>
+         * <p>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <code>decision_stage</code>.</p>
+         * <p><code>ACCOUNT_REVIEW_CREDIT</code>: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>ACCOUNT_REVIEW_NON_CREDIT</code>: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</p>
+         * <p><code>EXTENSION_OF_CREDIT</code>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</code>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>LEGITIMATE_BUSINESS_NEED_OTHER</code>: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).</p>
+         * <p><code>WRITTEN_INSTRUCTION_PREQUALIFICATION</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.</p>
+         * <p><code>WRITTEN_INSTRUCTION_OTHER</code>: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.</p>
+         * <p><code>ELIGIBILITY_FOR_GOVT_BENEFITS</code>: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).</p>
+         * <p><code>INSURANCE_UNDERWRITING</code>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</p>
+         * <p><code>SECONDARY_INVESTOR</code>: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "consumer_report_permissible_purpose", nulls = Nulls.SKIP)
+        public _FinalStage consumerReportPermissiblePurpose(
+                Optional<CraReportGetRequestConsumerReportPermissiblePurpose> consumerReportPermissiblePurpose) {
+            this.consumerReportPermissiblePurpose = consumerReportPermissiblePurpose;
             return this;
         }
 
@@ -295,7 +401,7 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>.</p>
+         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>. <code>cra_base_report</code>, <code>cra_home_lending_voa</code>, <code>cra_prism</code>, and <code>cra_ultrafico</code> require a <code>scope</code> of <code>CLIENT_USER</code>. <code>cra_qualify</code> and <code>cra_home_lending</code> require a <code>scope</code> of <code>PLAID_NETWORK</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -307,7 +413,7 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>.</p>
+         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>. <code>cra_base_report</code>, <code>cra_home_lending_voa</code>, <code>cra_prism</code>, and <code>cra_ultrafico</code> require a <code>scope</code> of <code>CLIENT_USER</code>. <code>cra_qualify</code> and <code>cra_home_lending</code> require a <code>scope</code> of <code>PLAID_NETWORK</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -317,7 +423,7 @@ public final class CraReportGetRequest {
         }
 
         /**
-         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>.</p>
+         * <p>The requested products and their versions, e.g. <code>[{&quot;product&quot;:&quot;cra_income_insights&quot;,&quot;version&quot;:&quot;V2&quot;}]</code>. <code>cra_base_report</code>, <code>cra_home_lending_voa</code>, <code>cra_prism</code>, and <code>cra_ultrafico</code> require a <code>scope</code> of <code>CLIENT_USER</code>. <code>cra_qualify</code> and <code>cra_home_lending</code> require a <code>scope</code> of <code>PLAID_NETWORK</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "products", nulls = Nulls.SKIP)

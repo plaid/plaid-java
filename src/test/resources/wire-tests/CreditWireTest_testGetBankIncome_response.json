@@ -41,7 +41,8 @@
                         "street": null,
                         "postal_code": null,
                         "country": null
-                      }
+                      },
+                      "primary": true
                     }
                   ]
                 }

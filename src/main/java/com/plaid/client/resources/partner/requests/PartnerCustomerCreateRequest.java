@@ -108,7 +108,7 @@ public final class PartnerCustomerCreateRequest {
     }
 
     /**
-     * @return Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.
+     * @return Must be <code>true</code>. Confirms that the partner has completed diligence on the end customer to be created.
      */
     @JsonProperty("is_diligence_attested")
     public boolean getIsDiligenceAttested() {
@@ -116,7 +116,7 @@ public final class PartnerCustomerCreateRequest {
     }
 
     /**
-     * @return The products to be enabled for the end customer. If empty or <code>null</code>, this field will default to the products enabled for the reseller at the time this endpoint is called.
+     * @return The products to be enabled for the end customer. If empty or <code>null</code>, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.
      */
     @JsonProperty("products")
     public Optional<List<Products>> getProducts() {
@@ -185,7 +185,7 @@ public final class PartnerCustomerCreateRequest {
     }
 
     /**
-     * @return Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.
+     * @return Must be <code>true</code>. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.
      */
     @JsonProperty("is_bank_addendum_completed")
     public boolean getIsBankAddendumCompleted() {
@@ -284,7 +284,7 @@ public final class PartnerCustomerCreateRequest {
 
     public interface IsDiligenceAttestedStage {
         /**
-         * <p>Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.</p>
+         * <p>Must be <code>true</code>. Confirms that the partner has completed diligence on the end customer to be created.</p>
          */
         LegalEntityNameStage isDiligenceAttested(boolean isDiligenceAttested);
     }
@@ -316,7 +316,7 @@ public final class PartnerCustomerCreateRequest {
 
     public interface IsBankAddendumCompletedStage {
         /**
-         * <p>Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.</p>
+         * <p>Must be <code>true</code>. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.</p>
          */
         _FinalStage isBankAddendumCompleted(boolean isBankAddendumCompleted);
     }
@@ -329,7 +329,7 @@ public final class PartnerCustomerCreateRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, this field will default to the products enabled for the reseller at the time this endpoint is called.</p>
+         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.</p>
          */
         _FinalStage products(Optional<List<Products>> products);
 
@@ -460,7 +460,7 @@ public final class PartnerCustomerCreateRequest {
         }
 
         /**
-         * <p>Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.</p>
+         * <p>Must be <code>true</code>. Confirms that the partner has completed diligence on the end customer to be created.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -511,7 +511,7 @@ public final class PartnerCustomerCreateRequest {
         }
 
         /**
-         * <p>Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.</p>
+         * <p>Must be <code>true</code>. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -657,7 +657,7 @@ public final class PartnerCustomerCreateRequest {
         }
 
         /**
-         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, this field will default to the products enabled for the reseller at the time this endpoint is called.</p>
+         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -667,7 +667,7 @@ public final class PartnerCustomerCreateRequest {
         }
 
         /**
-         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, this field will default to the products enabled for the reseller at the time this endpoint is called.</p>
+         * <p>The products to be enabled for the end customer. If empty or <code>null</code>, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "products", nulls = Nulls.SKIP)

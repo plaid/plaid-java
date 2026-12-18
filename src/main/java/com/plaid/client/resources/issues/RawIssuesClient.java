@@ -20,6 +20,7 @@ import com.plaid.client.errors.InternalServerError;
 import com.plaid.client.errors.ServerError;
 import com.plaid.client.errors.TooManyRequestsError;
 import com.plaid.client.errors.UnauthorizedError;
+import com.plaid.client.resources.issues.requests.BetaIncidentsV1GetRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1GetRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1ListRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1MatchRequest;
@@ -28,6 +29,7 @@ import com.plaid.client.resources.issues.requests.BetaIssuesV1UnsubscribeRequest
 import com.plaid.client.resources.issues.requests.IssuesGetRequest;
 import com.plaid.client.resources.issues.requests.IssuesSearchRequest;
 import com.plaid.client.resources.issues.requests.IssuesSubscribeRequest;
+import com.plaid.client.types.BetaIncidentsV1GetResponse;
 import com.plaid.client.types.BetaIssuesV1GetResponse;
 import com.plaid.client.types.BetaIssuesV1ListResponse;
 import com.plaid.client.types.BetaIssuesV1MatchResponse;
@@ -265,14 +267,119 @@ public class RawIssuesClient {
     }
 
     /**
-     * Match a Plaid identifier to institution issues that affect it.
+     * Retrieve a customer-visible institution incident by its public identifier. Returns <code>INVALID_REQUEST</code> with error code <code>NOT_FOUND</code> if the incident does not exist or is not customer-visible.
+     */
+    public PlaidClientHttpResponse<BetaIncidentsV1GetResponse> getIncidentsV1(BetaIncidentsV1GetRequest request) {
+        return getIncidentsV1(request, null);
+    }
+
+    /**
+     * Retrieve a customer-visible institution incident by its public identifier. Returns <code>INVALID_REQUEST</code> with error code <code>NOT_FOUND</code> if the incident does not exist or is not customer-visible.
+     */
+    public PlaidClientHttpResponse<BetaIncidentsV1GetResponse> getIncidentsV1(
+            BetaIncidentsV1GetRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("beta/incidents/v1/get");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new PlaidClientException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new PlaidClientHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BetaIncidentsV1GetResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                response);
+                    case 429:
+                        throw new TooManyRequestsError(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                response);
+                    case 500:
+                        throw new InternalServerError(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                                response);
+                }
+                if (response.code() >= 400 && response.code() < 500) {
+                    throw new ClientRequestError(
+                            ObjectMappers.JSON_MAPPER.readValue(
+                                    responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                            response);
+                }
+                if (response.code() >= 500 && response.code() < 600) {
+                    throw new ServerError(
+                            ObjectMappers.JSON_MAPPER.readValue(
+                                    responseBodyString, new TypeReference<Optional<PlaidError>>() {}),
+                            response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new PlaidClientApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new PlaidClientException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new PlaidClientException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
      */
     public PlaidClientHttpResponse<BetaIssuesV1MatchResponse> matchV1(BetaIssuesV1MatchRequest request) {
         return matchV1(request, null);
     }
 
     /**
-     * Match a Plaid identifier to institution issues that affect it.
+     * Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
      */
     public PlaidClientHttpResponse<BetaIssuesV1MatchResponse> matchV1(
             BetaIssuesV1MatchRequest request, RequestOptions requestOptions) {

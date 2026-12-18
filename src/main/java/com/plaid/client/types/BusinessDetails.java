@@ -53,6 +53,8 @@ public final class BusinessDetails {
 
     private final List<BusinessSecRegistration> secRegistrations;
 
+    private final Optional<BusinessDetailsWebsiteAnalysis> websiteAnalysis;
+
     private final Map<String, Object> additionalProperties;
 
     private BusinessDetails(
@@ -69,6 +71,7 @@ public final class BusinessDetails {
             List<BusinessRegistration> registrations,
             BusinessIndustry industry,
             List<BusinessSecRegistration> secRegistrations,
+            Optional<BusinessDetailsWebsiteAnalysis> websiteAnalysis,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.alternativeNames = alternativeNames;
@@ -83,6 +86,7 @@ public final class BusinessDetails {
         this.registrations = registrations;
         this.industry = industry;
         this.secRegistrations = secRegistrations;
+        this.websiteAnalysis = websiteAnalysis;
         this.additionalProperties = additionalProperties;
     }
 
@@ -193,6 +197,14 @@ public final class BusinessDetails {
         return secRegistrations;
     }
 
+    @JsonIgnore
+    public Optional<BusinessDetailsWebsiteAnalysis> getWebsiteAnalysis() {
+        if (websiteAnalysis == null) {
+            return Optional.empty();
+        }
+        return websiteAnalysis;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("name")
     private Optional<String> _getName() {
@@ -215,6 +227,12 @@ public final class BusinessDetails {
     @JsonProperty("incorporation_jurisdiction")
     private Optional<String> _getIncorporationJurisdiction() {
         return incorporationJurisdiction;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("website_analysis")
+    private Optional<BusinessDetailsWebsiteAnalysis> _getWebsiteAnalysis() {
+        return websiteAnalysis;
     }
 
     @java.lang.Override
@@ -241,7 +259,8 @@ public final class BusinessDetails {
                 && officers.equals(other.officers)
                 && registrations.equals(other.registrations)
                 && industry.equals(other.industry)
-                && secRegistrations.equals(other.secRegistrations);
+                && secRegistrations.equals(other.secRegistrations)
+                && websiteAnalysis.equals(other.websiteAnalysis);
     }
 
     @java.lang.Override
@@ -259,7 +278,8 @@ public final class BusinessDetails {
                 this.officers,
                 this.registrations,
                 this.industry,
-                this.secRegistrations);
+                this.secRegistrations,
+                this.websiteAnalysis);
     }
 
     @java.lang.Override
@@ -385,11 +405,19 @@ public final class BusinessDetails {
         _FinalStage addSecRegistrations(BusinessSecRegistration secRegistrations);
 
         _FinalStage addAllSecRegistrations(List<BusinessSecRegistration> secRegistrations);
+
+        _FinalStage websiteAnalysis(Optional<BusinessDetailsWebsiteAnalysis> websiteAnalysis);
+
+        _FinalStage websiteAnalysis(BusinessDetailsWebsiteAnalysis websiteAnalysis);
+
+        _FinalStage websiteAnalysis(Nullable<BusinessDetailsWebsiteAnalysis> websiteAnalysis);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements IndustryStage, _FinalStage {
         private BusinessIndustry industry;
+
+        private Optional<BusinessDetailsWebsiteAnalysis> websiteAnalysis = Optional.empty();
 
         private List<BusinessSecRegistration> secRegistrations = new ArrayList<>();
 
@@ -434,6 +462,7 @@ public final class BusinessDetails {
             registrations(other.getRegistrations());
             industry(other.getIndustry());
             secRegistrations(other.getSecRegistrations());
+            websiteAnalysis(other.getWebsiteAnalysis());
             return this;
         }
 
@@ -441,6 +470,31 @@ public final class BusinessDetails {
         @JsonSetter("industry")
         public _FinalStage industry(@NotNull BusinessIndustry industry) {
             this.industry = Objects.requireNonNull(industry, "industry must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage websiteAnalysis(Nullable<BusinessDetailsWebsiteAnalysis> websiteAnalysis) {
+            if (websiteAnalysis.isNull()) {
+                this.websiteAnalysis = null;
+            } else if (websiteAnalysis.isEmpty()) {
+                this.websiteAnalysis = Optional.empty();
+            } else {
+                this.websiteAnalysis = Optional.of(websiteAnalysis.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage websiteAnalysis(BusinessDetailsWebsiteAnalysis websiteAnalysis) {
+            this.websiteAnalysis = Optional.ofNullable(websiteAnalysis);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "website_analysis", nulls = Nulls.SKIP)
+        public _FinalStage websiteAnalysis(Optional<BusinessDetailsWebsiteAnalysis> websiteAnalysis) {
+            this.websiteAnalysis = websiteAnalysis;
             return this;
         }
 
@@ -862,6 +916,7 @@ public final class BusinessDetails {
                     registrations,
                     industry,
                     secRegistrations,
+                    websiteAnalysis,
                     additionalProperties);
         }
 
@@ -879,7 +934,8 @@ public final class BusinessDetails {
                     || key.equalsIgnoreCase("officers")
                     || key.equalsIgnoreCase("registrations")
                     || key.equalsIgnoreCase("industry")
-                    || key.equalsIgnoreCase("sec_registrations")) {
+                    || key.equalsIgnoreCase("sec_registrations")
+                    || key.equalsIgnoreCase("website_analysis")) {
                 return;
             }
             this.additionalProperties.put(key, value);

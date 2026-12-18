@@ -46,7 +46,7 @@ public final class ProtectComputeRequest {
     }
 
     /**
-     * @return The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.
+     * @return The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0-&lt;client&gt;</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Identity and cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.
      */
     @JsonProperty("model")
     public String getModel() {
@@ -103,7 +103,7 @@ public final class ProtectComputeRequest {
 
     public interface ModelStage {
         /**
-         * <p>The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.</p>
+         * <p>The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0-&lt;client&gt;</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Identity and cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.</p>
          */
         UserStage model(@NotNull String model);
 
@@ -149,7 +149,7 @@ public final class ProtectComputeRequest {
         }
 
         /**
-         * <p>The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.</p>
+         * <p>The name of the Trust Index model to use for scoring. Examples: <code>ti-link-session-3</code> or <code>ti-link-session-3.0</code> (link-session fraud), <code>ti-identity-2.0-&lt;client&gt;</code> (identity fraud), and <code>cash-advance-ongoing-&lt;client&gt;-1.0</code> (cash advances). Identity and cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within <code>model_inputs</code>; for example, <code>ti-link-session-2</code> requires the <code>link</code> field. Cash-advance models do not use <code>model_inputs</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

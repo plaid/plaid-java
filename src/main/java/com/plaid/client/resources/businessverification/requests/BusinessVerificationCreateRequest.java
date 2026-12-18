@@ -16,7 +16,6 @@ import com.plaid.client.core.Nullable;
 import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import com.plaid.client.types.BusinessVerificationCreateRequestBusiness;
-import com.plaid.client.types.BusinessVerificationCreateRequestOptions;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -26,23 +25,35 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = BusinessVerificationCreateRequest.Builder.class)
 public final class BusinessVerificationCreateRequest {
+    private final String templateId;
+
     private final String clientUserId;
 
     private final BusinessVerificationCreateRequestBusiness business;
 
-    private final Optional<BusinessVerificationCreateRequestOptions> options;
+    private final Optional<Boolean> isIdempotent;
 
     private final Map<String, Object> additionalProperties;
 
     private BusinessVerificationCreateRequest(
+            String templateId,
             String clientUserId,
             BusinessVerificationCreateRequestBusiness business,
-            Optional<BusinessVerificationCreateRequestOptions> options,
+            Optional<Boolean> isIdempotent,
             Map<String, Object> additionalProperties) {
+        this.templateId = templateId;
         this.clientUserId = clientUserId;
         this.business = business;
-        this.options = options;
+        this.isIdempotent = isIdempotent;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version.
+     */
+    @JsonProperty("template_id")
+    public String getTemplateId() {
+        return templateId;
     }
 
     @JsonProperty("client_user_id")
@@ -55,18 +66,23 @@ public final class BusinessVerificationCreateRequest {
         return business;
     }
 
+    /**
+     * @return An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, <code>client_user_id</code>, and logical <code>template_id</code>, regardless of template version. Applies only to <code>/business_verification/create</code>.
+     * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.
+     * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.
+     */
     @JsonIgnore
-    public Optional<BusinessVerificationCreateRequestOptions> getOptions() {
-        if (options == null) {
+    public Optional<Boolean> getIsIdempotent() {
+        if (isIdempotent == null) {
             return Optional.empty();
         }
-        return options;
+        return isIdempotent;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("options")
-    private Optional<BusinessVerificationCreateRequestOptions> _getOptions() {
-        return options;
+    @JsonProperty("is_idempotent")
+    private Optional<Boolean> _getIsIdempotent() {
+        return isIdempotent;
     }
 
     @java.lang.Override
@@ -81,14 +97,15 @@ public final class BusinessVerificationCreateRequest {
     }
 
     private boolean equalTo(BusinessVerificationCreateRequest other) {
-        return clientUserId.equals(other.clientUserId)
+        return templateId.equals(other.templateId)
+                && clientUserId.equals(other.clientUserId)
                 && business.equals(other.business)
-                && options.equals(other.options);
+                && isIdempotent.equals(other.isIdempotent);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.clientUserId, this.business, this.options);
+        return Objects.hash(this.templateId, this.clientUserId, this.business, this.isIdempotent);
     }
 
     @java.lang.Override
@@ -96,14 +113,21 @@ public final class BusinessVerificationCreateRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static ClientUserIdStage builder() {
+    public static TemplateIdStage builder() {
         return new Builder();
+    }
+
+    public interface TemplateIdStage {
+        /**
+         * <p>Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version.</p>
+         */
+        ClientUserIdStage templateId(@NotNull String templateId);
+
+        Builder from(BusinessVerificationCreateRequest other);
     }
 
     public interface ClientUserIdStage {
         BusinessStage clientUserId(@NotNull String clientUserId);
-
-        Builder from(BusinessVerificationCreateRequest other);
     }
 
     public interface BusinessStage {
@@ -117,20 +141,27 @@ public final class BusinessVerificationCreateRequest {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
-        _FinalStage options(Optional<BusinessVerificationCreateRequestOptions> options);
+        /**
+         * <p>An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, <code>client_user_id</code>, and logical <code>template_id</code>, regardless of template version. Applies only to <code>/business_verification/create</code>.
+         * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.
+         * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.</p>
+         */
+        _FinalStage isIdempotent(Optional<Boolean> isIdempotent);
 
-        _FinalStage options(BusinessVerificationCreateRequestOptions options);
+        _FinalStage isIdempotent(Boolean isIdempotent);
 
-        _FinalStage options(Nullable<BusinessVerificationCreateRequestOptions> options);
+        _FinalStage isIdempotent(Nullable<Boolean> isIdempotent);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements ClientUserIdStage, BusinessStage, _FinalStage {
+    public static final class Builder implements TemplateIdStage, ClientUserIdStage, BusinessStage, _FinalStage {
+        private String templateId;
+
         private String clientUserId;
 
         private BusinessVerificationCreateRequestBusiness business;
 
-        private Optional<BusinessVerificationCreateRequestOptions> options = Optional.empty();
+        private Optional<Boolean> isIdempotent = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -138,9 +169,21 @@ public final class BusinessVerificationCreateRequest {
 
         @java.lang.Override
         public Builder from(BusinessVerificationCreateRequest other) {
+            templateId(other.getTemplateId());
             clientUserId(other.getClientUserId());
             business(other.getBusiness());
-            options(other.getOptions());
+            isIdempotent(other.getIsIdempotent());
+            return this;
+        }
+
+        /**
+         * <p>Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("template_id")
+        public ClientUserIdStage templateId(@NotNull String templateId) {
+            this.templateId = Objects.requireNonNull(templateId, "templateId must not be null");
             return this;
         }
 
@@ -158,41 +201,60 @@ public final class BusinessVerificationCreateRequest {
             return this;
         }
 
+        /**
+         * <p>An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, <code>client_user_id</code>, and logical <code>template_id</code>, regardless of template version. Applies only to <code>/business_verification/create</code>.
+         * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.
+         * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
-        public _FinalStage options(Nullable<BusinessVerificationCreateRequestOptions> options) {
-            if (options.isNull()) {
-                this.options = null;
-            } else if (options.isEmpty()) {
-                this.options = Optional.empty();
+        public _FinalStage isIdempotent(Nullable<Boolean> isIdempotent) {
+            if (isIdempotent.isNull()) {
+                this.isIdempotent = null;
+            } else if (isIdempotent.isEmpty()) {
+                this.isIdempotent = Optional.empty();
             } else {
-                this.options = Optional.of(options.get());
+                this.isIdempotent = Optional.of(isIdempotent.get());
             }
             return this;
         }
 
+        /**
+         * <p>An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, <code>client_user_id</code>, and logical <code>template_id</code>, regardless of template version. Applies only to <code>/business_verification/create</code>.
+         * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.
+         * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
-        public _FinalStage options(BusinessVerificationCreateRequestOptions options) {
-            this.options = Optional.ofNullable(options);
+        public _FinalStage isIdempotent(Boolean isIdempotent) {
+            this.isIdempotent = Optional.ofNullable(isIdempotent);
             return this;
         }
 
+        /**
+         * <p>An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, <code>client_user_id</code>, and logical <code>template_id</code>, regardless of template version. Applies only to <code>/business_verification/create</code>.
+         * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.
+         * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.</p>
+         */
         @java.lang.Override
-        @JsonSetter(value = "options", nulls = Nulls.SKIP)
-        public _FinalStage options(Optional<BusinessVerificationCreateRequestOptions> options) {
-            this.options = options;
+        @JsonSetter(value = "is_idempotent", nulls = Nulls.SKIP)
+        public _FinalStage isIdempotent(Optional<Boolean> isIdempotent) {
+            this.isIdempotent = isIdempotent;
             return this;
         }
 
         @java.lang.Override
         public BusinessVerificationCreateRequest build() {
-            return new BusinessVerificationCreateRequest(clientUserId, business, options, additionalProperties);
+            return new BusinessVerificationCreateRequest(
+                    templateId, clientUserId, business, isIdempotent, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("client_user_id")
+            if (key.equalsIgnoreCase("template_id")
+                    || key.equalsIgnoreCase("client_user_id")
                     || key.equalsIgnoreCase("business")
-                    || key.equalsIgnoreCase("options")) {
+                    || key.equalsIgnoreCase("is_idempotent")) {
                 return;
             }
             this.additionalProperties.put(key, value);

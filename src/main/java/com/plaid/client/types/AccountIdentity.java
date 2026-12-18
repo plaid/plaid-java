@@ -156,11 +156,17 @@ public final class AccountIdentity {
         return officialName;
     }
 
+    /**
+     * @return Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.
+     */
     @JsonProperty("type")
     public AccountType getType() {
         return type;
     }
 
+    /**
+     * @return Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.
+     */
     @JsonIgnore
     public Optional<AccountSubtype> getSubtype() {
         if (subtype == null) {
@@ -198,7 +204,7 @@ public final class AccountIdentity {
     }
 
     /**
-     * @return A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (<code>ins_56</code>, <code>ins_13</code>, <code>ins_127990</code>) as well as the OAuth Sandbox institution (<code>ins_127287</code>); in Production, it will only be populated for accounts at applicable institutions.
+     * @return A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (<code>ins_56</code>), PNC (<code>ins_13</code>), US Bank (<code>ins_127990</code>), and Platypus OAuth Bank (<code>ins_127287</code>).
      */
     @JsonProperty("persistent_account_id")
     public Optional<String> getPersistentAccountId() {
@@ -360,6 +366,9 @@ public final class AccountIdentity {
     }
 
     public interface TypeStage {
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         */
         _FinalStage type(@NotNull AccountType type);
     }
 
@@ -404,6 +413,9 @@ public final class AccountIdentity {
 
         _FinalStage officialName(Nullable<String> officialName);
 
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         */
         _FinalStage subtype(Optional<AccountSubtype> subtype);
 
         _FinalStage subtype(AccountSubtype subtype);
@@ -436,7 +448,7 @@ public final class AccountIdentity {
         _FinalStage verificationInsights(Nullable<AccountVerificationInsights> verificationInsights);
 
         /**
-         * <p>A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (<code>ins_56</code>, <code>ins_13</code>, <code>ins_127990</code>) as well as the OAuth Sandbox institution (<code>ins_127287</code>); in Production, it will only be populated for accounts at applicable institutions.</p>
+         * <p>A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (<code>ins_56</code>), PNC (<code>ins_13</code>), US Bank (<code>ins_127990</code>), and Platypus OAuth Bank (<code>ins_127287</code>).</p>
          */
         _FinalStage persistentAccountId(Optional<String> persistentAccountId);
 
@@ -556,6 +568,10 @@ public final class AccountIdentity {
             return this;
         }
 
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         @JsonSetter("type")
         public _FinalStage type(@NotNull AccountType type) {
@@ -661,7 +677,7 @@ public final class AccountIdentity {
         }
 
         /**
-         * <p>A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (<code>ins_56</code>, <code>ins_13</code>, <code>ins_127990</code>) as well as the OAuth Sandbox institution (<code>ins_127287</code>); in Production, it will only be populated for accounts at applicable institutions.</p>
+         * <p>A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (<code>ins_56</code>), PNC (<code>ins_13</code>), US Bank (<code>ins_127990</code>), and Platypus OAuth Bank (<code>ins_127287</code>).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -671,7 +687,7 @@ public final class AccountIdentity {
         }
 
         /**
-         * <p>A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (<code>ins_56</code>, <code>ins_13</code>, <code>ins_127990</code>) as well as the OAuth Sandbox institution (<code>ins_127287</code>); in Production, it will only be populated for accounts at applicable institutions.</p>
+         * <p>A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (<code>ins_56</code>), PNC (<code>ins_13</code>), US Bank (<code>ins_127990</code>), and Platypus OAuth Bank (<code>ins_127287</code>).</p>
          */
         @java.lang.Override
         @JsonSetter(value = "persistent_account_id", nulls = Nulls.SKIP)
@@ -749,6 +765,10 @@ public final class AccountIdentity {
             return this;
         }
 
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage subtype(Nullable<AccountSubtype> subtype) {
             if (subtype.isNull()) {
@@ -761,12 +781,19 @@ public final class AccountIdentity {
             return this;
         }
 
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage subtype(AccountSubtype subtype) {
             this.subtype = Optional.ofNullable(subtype);
             return this;
         }
 
+        /**
+         * <p>Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "subtype", nulls = Nulls.SKIP)
         public _FinalStage subtype(Optional<AccountSubtype> subtype) {

@@ -32,6 +32,36 @@ public class AsyncAccountClient {
     /**
      * This endpoint returns user permissioned account data, including identity and Item access tokens, for use with <a href="https://plaid.com/docs/layer">Plaid Layer</a>. Note that end users are permitted to edit the prefilled identity data in the Link flow before sharing it with you; you should treat any identity data returned by this endpoint as user-submitted, unverified data. For a verification layer, you can add <a href="https://plaid.com/docs/identity-verification/">Identity Verification</a> to your flow, or check the submitted identity data against bank account data from linked accounts using <a href="https://plaid.com/docs/identity/#identity-match">Identity Match</a>.
      */
+    public CompletableFuture<UserAccountSessionGetResponse> getSession() {
+        CompletableFuture<PlaidClientHttpResponse<UserAccountSessionGetResponse>> rawFuture =
+                this.rawClient.getSession();
+        CompletableFuture<UserAccountSessionGetResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * This endpoint returns user permissioned account data, including identity and Item access tokens, for use with <a href="https://plaid.com/docs/layer">Plaid Layer</a>. Note that end users are permitted to edit the prefilled identity data in the Link flow before sharing it with you; you should treat any identity data returned by this endpoint as user-submitted, unverified data. For a verification layer, you can add <a href="https://plaid.com/docs/identity-verification/">Identity Verification</a> to your flow, or check the submitted identity data against bank account data from linked accounts using <a href="https://plaid.com/docs/identity/#identity-match">Identity Match</a>.
+     */
+    public CompletableFuture<UserAccountSessionGetResponse> getSession(RequestOptions requestOptions) {
+        CompletableFuture<PlaidClientHttpResponse<UserAccountSessionGetResponse>> rawFuture =
+                this.rawClient.getSession(requestOptions);
+        CompletableFuture<UserAccountSessionGetResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * This endpoint returns user permissioned account data, including identity and Item access tokens, for use with <a href="https://plaid.com/docs/layer">Plaid Layer</a>. Note that end users are permitted to edit the prefilled identity data in the Link flow before sharing it with you; you should treat any identity data returned by this endpoint as user-submitted, unverified data. For a verification layer, you can add <a href="https://plaid.com/docs/identity-verification/">Identity Verification</a> to your flow, or check the submitted identity data against bank account data from linked accounts using <a href="https://plaid.com/docs/identity/#identity-match">Identity Match</a>.
+     */
     public CompletableFuture<UserAccountSessionGetResponse> getSession(UserAccountSessionGetRequest request) {
         CompletableFuture<PlaidClientHttpResponse<UserAccountSessionGetResponse>> rawFuture =
                 this.rawClient.getSession(request);

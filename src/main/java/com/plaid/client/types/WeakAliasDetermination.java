@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class WeakAliasDetermination {
     public static final WeakAliasDetermination SOURCE = new WeakAliasDetermination(Value.SOURCE, "source");
 
-    public static final WeakAliasDetermination PLAID = new WeakAliasDetermination(Value.PLAID, "plaid");
+    public static final WeakAliasDetermination COGNITO = new WeakAliasDetermination(Value.COGNITO, "cognito");
 
     public static final WeakAliasDetermination NONE = new WeakAliasDetermination(Value.NONE, "none");
 
@@ -48,8 +48,8 @@ public final class WeakAliasDetermination {
         switch (value) {
             case SOURCE:
                 return visitor.visitSource();
-            case PLAID:
-                return visitor.visitPlaid();
+            case COGNITO:
+                return visitor.visitCognito();
             case NONE:
                 return visitor.visitNone();
             case UNKNOWN:
@@ -63,8 +63,8 @@ public final class WeakAliasDetermination {
         switch (value) {
             case "source":
                 return SOURCE;
-            case "plaid":
-                return PLAID;
+            case "cognito":
+                return COGNITO;
             case "none":
                 return NONE;
             default:
@@ -77,7 +77,7 @@ public final class WeakAliasDetermination {
 
         SOURCE,
 
-        PLAID,
+        COGNITO,
 
         UNKNOWN
     }
@@ -87,7 +87,7 @@ public final class WeakAliasDetermination {
 
         T visitSource();
 
-        T visitPlaid();
+        T visitCognito();
 
         T visitUnknown(String unknownType);
     }

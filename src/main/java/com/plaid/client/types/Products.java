@@ -14,6 +14,8 @@ public final class Products {
     public static final Products CRA_PARTNER_INSIGHTS =
             new Products(Value.CRA_PARTNER_INSIGHTS, "cra_partner_insights");
 
+    public static final Products CRA = new Products(Value.CRA, "cra");
+
     public static final Products LIABILITIES = new Products(Value.LIABILITIES, "liabilities");
 
     public static final Products PROFILE = new Products(Value.PROFILE, "profile");
@@ -46,6 +48,8 @@ public final class Products {
 
     public static final Products PROCESSOR_IDENTITY = new Products(Value.PROCESSOR_IDENTITY, "processor_identity");
 
+    public static final Products CRA_PRISM = new Products(Value.CRA_PRISM, "cra_prism");
+
     public static final Products CREDIT_DETAILS = new Products(Value.CREDIT_DETAILS, "credit_details");
 
     public static final Products PROTECT_TRANSACTIONS =
@@ -69,6 +73,11 @@ public final class Products {
 
     public static final Products CRA_HOME_LENDING_VOA =
             new Products(Value.CRA_HOME_LENDING_VOA, "cra_home_lending_voa");
+
+    public static final Products CRA_HOME_LENDING_INSIGHTS =
+            new Products(Value.CRA_HOME_LENDING_INSIGHTS, "cra_home_lending_insights");
+
+    public static final Products CRA_ULTRAFICO = new Products(Value.CRA_ULTRAFICO, "cra_ultrafico");
 
     public static final Products LAYER = new Products(Value.LAYER, "layer");
 
@@ -140,6 +149,8 @@ public final class Products {
                 return visitor.visitAuth();
             case CRA_PARTNER_INSIGHTS:
                 return visitor.visitCraPartnerInsights();
+            case CRA:
+                return visitor.visitCra();
             case LIABILITIES:
                 return visitor.visitLiabilities();
             case PROFILE:
@@ -170,6 +181,8 @@ public final class Products {
                 return visitor.visitCraNetworkInsights();
             case PROCESSOR_IDENTITY:
                 return visitor.visitProcessorIdentity();
+            case CRA_PRISM:
+                return visitor.visitCraPrism();
             case CREDIT_DETAILS:
                 return visitor.visitCreditDetails();
             case PROTECT_TRANSACTIONS:
@@ -190,6 +203,10 @@ public final class Products {
                 return visitor.visitIdentityMatch();
             case CRA_HOME_LENDING_VOA:
                 return visitor.visitCraHomeLendingVoa();
+            case CRA_HOME_LENDING_INSIGHTS:
+                return visitor.visitCraHomeLendingInsights();
+            case CRA_ULTRAFICO:
+                return visitor.visitCraUltrafico();
             case LAYER:
                 return visitor.visitLayer();
             case PAY_BY_BANK:
@@ -235,6 +252,8 @@ public final class Products {
                 return AUTH;
             case "cra_partner_insights":
                 return CRA_PARTNER_INSIGHTS;
+            case "cra":
+                return CRA;
             case "liabilities":
                 return LIABILITIES;
             case "profile":
@@ -265,6 +284,8 @@ public final class Products {
                 return CRA_NETWORK_INSIGHTS;
             case "processor_identity":
                 return PROCESSOR_IDENTITY;
+            case "cra_prism":
+                return CRA_PRISM;
             case "credit_details":
                 return CREDIT_DETAILS;
             case "protect_transactions":
@@ -285,6 +306,10 @@ public final class Products {
                 return IDENTITY_MATCH;
             case "cra_home_lending_voa":
                 return CRA_HOME_LENDING_VOA;
+            case "cra_home_lending_insights":
+                return CRA_HOME_LENDING_INSIGHTS;
+            case "cra_ultrafico":
+                return CRA_ULTRAFICO;
             case "layer":
                 return LAYER;
             case "pay_by_bank":
@@ -393,11 +418,19 @@ public final class Products {
 
         CRA_HOME_LENDING,
 
+        CRA_HOME_LENDING_INSIGHTS,
+
         CRA_LEND_SCORE_COMPLETE,
 
         CRA_INCOME_COMPLETE,
 
         CRA_HOME_LENDING_VOA,
+
+        CRA_PRISM,
+
+        CRA_ULTRAFICO,
+
+        CRA,
 
         LAYER,
 
@@ -483,11 +516,19 @@ public final class Products {
 
         T visitCraHomeLending();
 
+        T visitCraHomeLendingInsights();
+
         T visitCraLendScoreComplete();
 
         T visitCraIncomeComplete();
 
         T visitCraHomeLendingVoa();
+
+        T visitCraPrism();
+
+        T visitCraUltrafico();
+
+        T visitCra();
 
         T visitLayer();
 

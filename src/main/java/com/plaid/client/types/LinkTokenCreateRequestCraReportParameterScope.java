@@ -10,6 +10,9 @@ public final class LinkTokenCreateRequestCraReportParameterScope {
     public static final LinkTokenCreateRequestCraReportParameterScope CLIENT_USER =
             new LinkTokenCreateRequestCraReportParameterScope(Value.CLIENT_USER, "CLIENT_USER");
 
+    public static final LinkTokenCreateRequestCraReportParameterScope ON_US =
+            new LinkTokenCreateRequestCraReportParameterScope(Value.ON_US, "ON_US");
+
     public static final LinkTokenCreateRequestCraReportParameterScope PLAID_NETWORK =
             new LinkTokenCreateRequestCraReportParameterScope(Value.PLAID_NETWORK, "PLAID_NETWORK");
 
@@ -48,6 +51,8 @@ public final class LinkTokenCreateRequestCraReportParameterScope {
         switch (value) {
             case CLIENT_USER:
                 return visitor.visitClientUser();
+            case ON_US:
+                return visitor.visitOnUs();
             case PLAID_NETWORK:
                 return visitor.visitPlaidNetwork();
             case UNKNOWN:
@@ -61,6 +66,8 @@ public final class LinkTokenCreateRequestCraReportParameterScope {
         switch (value) {
             case "CLIENT_USER":
                 return CLIENT_USER;
+            case "ON_US":
+                return ON_US;
             case "PLAID_NETWORK":
                 return PLAID_NETWORK;
             default:
@@ -73,6 +80,8 @@ public final class LinkTokenCreateRequestCraReportParameterScope {
 
         CLIENT_USER,
 
+        ON_US,
+
         UNKNOWN
     }
 
@@ -80,6 +89,8 @@ public final class LinkTokenCreateRequestCraReportParameterScope {
         T visitPlaidNetwork();
 
         T visitClientUser();
+
+        T visitOnUs();
 
         T visitUnknown(String unknownType);
     }

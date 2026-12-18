@@ -34,6 +34,8 @@ public final class CraCreditProfileLendScore {
 
     private final Optional<String> errorReason;
 
+    private final Optional<String> errorCode;
+
     private final Map<String, Object> additionalProperties;
 
     private CraCreditProfileLendScore(
@@ -41,11 +43,13 @@ public final class CraCreditProfileLendScore {
             List<String> reasonCodes,
             String variant,
             Optional<String> errorReason,
+            Optional<String> errorCode,
             Map<String, Object> additionalProperties) {
         this.score = score;
         this.reasonCodes = reasonCodes;
         this.variant = variant;
         this.errorReason = errorReason;
+        this.errorCode = errorCode;
         this.additionalProperties = additionalProperties;
     }
 
@@ -87,6 +91,25 @@ public final class CraCreditProfileLendScore {
         return errorReason;
     }
 
+    /**
+     * @return The error code explaining why the LendScore could not be computed. <code>null</code> on success. Possible values:
+     * <p><code>INSUFFICIENT_TRANSACTION_HISTORY_30D</code>: User must have at least 30 days of transaction history</p>
+     * <p><code>INSUFFICIENT_TRANSACTIONS_30D</code>: User must have at least 1 transaction in the past 30 days</p>
+     * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</code>: User must have at least 1 inflow transaction in the past 30 days</p>
+     * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</code>: User must have at least 2 inflow transactions in the past 180 days</p>
+     * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</code>: User must have at least 2 outflow transactions in the past 30 days</p>
+     * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</code>: User must have at least 4 outflow transactions in the past 180 days</p>
+     * <p><code>BALANCE_UNAVAILABLE</code>: Balance unavailable for one or more of the user's accounts</p>
+     * <p>Other failures return <code>PRODUCT_GENERATION_FAILED</code>. New codes may be added over time, so treat an unrecognized value as a generic failure.</p>
+     */
+    @JsonIgnore
+    public Optional<String> getErrorCode() {
+        if (errorCode == null) {
+            return Optional.empty();
+        }
+        return errorCode;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("score")
     private Optional<Integer> _getScore() {
@@ -97,6 +120,12 @@ public final class CraCreditProfileLendScore {
     @JsonProperty("error_reason")
     private Optional<String> _getErrorReason() {
         return errorReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("error_code")
+    private Optional<String> _getErrorCode() {
+        return errorCode;
     }
 
     @java.lang.Override
@@ -114,12 +143,13 @@ public final class CraCreditProfileLendScore {
         return score.equals(other.score)
                 && reasonCodes.equals(other.reasonCodes)
                 && variant.equals(other.variant)
-                && errorReason.equals(other.errorReason);
+                && errorReason.equals(other.errorReason)
+                && errorCode.equals(other.errorCode);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.score, this.reasonCodes, this.variant, this.errorReason);
+        return Objects.hash(this.score, this.reasonCodes, this.variant, this.errorReason, this.errorCode);
     }
 
     @java.lang.Override
@@ -173,11 +203,30 @@ public final class CraCreditProfileLendScore {
         _FinalStage errorReason(String errorReason);
 
         _FinalStage errorReason(Nullable<String> errorReason);
+
+        /**
+         * <p>The error code explaining why the LendScore could not be computed. <code>null</code> on success. Possible values:</p>
+         * <p><code>INSUFFICIENT_TRANSACTION_HISTORY_30D</code>: User must have at least 30 days of transaction history</p>
+         * <p><code>INSUFFICIENT_TRANSACTIONS_30D</code>: User must have at least 1 transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</code>: User must have at least 1 inflow transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</code>: User must have at least 2 inflow transactions in the past 180 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</code>: User must have at least 2 outflow transactions in the past 30 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</code>: User must have at least 4 outflow transactions in the past 180 days</p>
+         * <p><code>BALANCE_UNAVAILABLE</code>: Balance unavailable for one or more of the user's accounts</p>
+         * <p>Other failures return <code>PRODUCT_GENERATION_FAILED</code>. New codes may be added over time, so treat an unrecognized value as a generic failure.</p>
+         */
+        _FinalStage errorCode(Optional<String> errorCode);
+
+        _FinalStage errorCode(String errorCode);
+
+        _FinalStage errorCode(Nullable<String> errorCode);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements VariantStage, _FinalStage {
         private String variant;
+
+        private Optional<String> errorCode = Optional.empty();
 
         private Optional<String> errorReason = Optional.empty();
 
@@ -195,6 +244,7 @@ public final class CraCreditProfileLendScore {
             reasonCodes(other.getReasonCodes());
             variant(other.getVariant());
             errorReason(other.getErrorReason());
+            errorCode(other.getErrorCode());
             return this;
         }
 
@@ -206,6 +256,66 @@ public final class CraCreditProfileLendScore {
         @JsonSetter("variant")
         public _FinalStage variant(@NotNull String variant) {
             this.variant = Objects.requireNonNull(variant, "variant must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The error code explaining why the LendScore could not be computed. <code>null</code> on success. Possible values:</p>
+         * <p><code>INSUFFICIENT_TRANSACTION_HISTORY_30D</code>: User must have at least 30 days of transaction history</p>
+         * <p><code>INSUFFICIENT_TRANSACTIONS_30D</code>: User must have at least 1 transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</code>: User must have at least 1 inflow transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</code>: User must have at least 2 inflow transactions in the past 180 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</code>: User must have at least 2 outflow transactions in the past 30 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</code>: User must have at least 4 outflow transactions in the past 180 days</p>
+         * <p><code>BALANCE_UNAVAILABLE</code>: Balance unavailable for one or more of the user's accounts</p>
+         * <p>Other failures return <code>PRODUCT_GENERATION_FAILED</code>. New codes may be added over time, so treat an unrecognized value as a generic failure.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage errorCode(Nullable<String> errorCode) {
+            if (errorCode.isNull()) {
+                this.errorCode = null;
+            } else if (errorCode.isEmpty()) {
+                this.errorCode = Optional.empty();
+            } else {
+                this.errorCode = Optional.of(errorCode.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The error code explaining why the LendScore could not be computed. <code>null</code> on success. Possible values:</p>
+         * <p><code>INSUFFICIENT_TRANSACTION_HISTORY_30D</code>: User must have at least 30 days of transaction history</p>
+         * <p><code>INSUFFICIENT_TRANSACTIONS_30D</code>: User must have at least 1 transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</code>: User must have at least 1 inflow transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</code>: User must have at least 2 inflow transactions in the past 180 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</code>: User must have at least 2 outflow transactions in the past 30 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</code>: User must have at least 4 outflow transactions in the past 180 days</p>
+         * <p><code>BALANCE_UNAVAILABLE</code>: Balance unavailable for one or more of the user's accounts</p>
+         * <p>Other failures return <code>PRODUCT_GENERATION_FAILED</code>. New codes may be added over time, so treat an unrecognized value as a generic failure.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage errorCode(String errorCode) {
+            this.errorCode = Optional.ofNullable(errorCode);
+            return this;
+        }
+
+        /**
+         * <p>The error code explaining why the LendScore could not be computed. <code>null</code> on success. Possible values:</p>
+         * <p><code>INSUFFICIENT_TRANSACTION_HISTORY_30D</code>: User must have at least 30 days of transaction history</p>
+         * <p><code>INSUFFICIENT_TRANSACTIONS_30D</code>: User must have at least 1 transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</code>: User must have at least 1 inflow transaction in the past 30 days</p>
+         * <p><code>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</code>: User must have at least 2 inflow transactions in the past 180 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</code>: User must have at least 2 outflow transactions in the past 30 days</p>
+         * <p><code>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</code>: User must have at least 4 outflow transactions in the past 180 days</p>
+         * <p><code>BALANCE_UNAVAILABLE</code>: Balance unavailable for one or more of the user's accounts</p>
+         * <p>Other failures return <code>PRODUCT_GENERATION_FAILED</code>. New codes may be added over time, so treat an unrecognized value as a generic failure.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "error_code", nulls = Nulls.SKIP)
+        public _FinalStage errorCode(Optional<String> errorCode) {
+            this.errorCode = errorCode;
             return this;
         }
 
@@ -318,7 +428,8 @@ public final class CraCreditProfileLendScore {
 
         @java.lang.Override
         public CraCreditProfileLendScore build() {
-            return new CraCreditProfileLendScore(score, reasonCodes, variant, errorReason, additionalProperties);
+            return new CraCreditProfileLendScore(
+                    score, reasonCodes, variant, errorReason, errorCode, additionalProperties);
         }
 
         @JsonAnySetter
@@ -326,7 +437,8 @@ public final class CraCreditProfileLendScore {
             if (key.equalsIgnoreCase("score")
                     || key.equalsIgnoreCase("reason_codes")
                     || key.equalsIgnoreCase("variant")
-                    || key.equalsIgnoreCase("error_reason")) {
+                    || key.equalsIgnoreCase("error_reason")
+                    || key.equalsIgnoreCase("error_code")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -92,7 +92,7 @@ public final class BetaWebhookEventsListRequest {
     }
 
     /**
-     * @return Return only events with these webhook types, for example <code>ITEM</code>. Case-sensitive.
+     * @return Return only events with these webhook types, for example <code>ITEM</code>. Case-sensitive. Up to 10 values.
      */
     @JsonProperty("webhook_types")
     public Optional<List<String>> getWebhookTypes() {
@@ -100,7 +100,7 @@ public final class BetaWebhookEventsListRequest {
     }
 
     /**
-     * @return Return only events with these webhook codes, for example <code>ERROR</code>. Case-sensitive.
+     * @return Return only events with these webhook codes, for example <code>ERROR</code>. Case-sensitive. Up to 10 values.
      */
     @JsonProperty("webhook_codes")
     public Optional<List<String>> getWebhookCodes() {
@@ -108,7 +108,7 @@ public final class BetaWebhookEventsListRequest {
     }
 
     /**
-     * @return Return only events for these Items.
+     * @return Return only events for these Items. Up to 100 Item IDs.
      */
     @JsonProperty("item_ids")
     public Optional<List<String>> getItemIds() {
@@ -273,7 +273,7 @@ public final class BetaWebhookEventsListRequest {
         }
 
         /**
-         * <p>Return only events with these webhook types, for example <code>ITEM</code>. Case-sensitive.</p>
+         * <p>Return only events with these webhook types, for example <code>ITEM</code>. Case-sensitive. Up to 10 values.</p>
          */
         @JsonSetter(value = "webhook_types", nulls = Nulls.SKIP)
         public Builder webhookTypes(Optional<List<String>> webhookTypes) {
@@ -287,7 +287,7 @@ public final class BetaWebhookEventsListRequest {
         }
 
         /**
-         * <p>Return only events with these webhook codes, for example <code>ERROR</code>. Case-sensitive.</p>
+         * <p>Return only events with these webhook codes, for example <code>ERROR</code>. Case-sensitive. Up to 10 values.</p>
          */
         @JsonSetter(value = "webhook_codes", nulls = Nulls.SKIP)
         public Builder webhookCodes(Optional<List<String>> webhookCodes) {
@@ -301,7 +301,7 @@ public final class BetaWebhookEventsListRequest {
         }
 
         /**
-         * <p>Return only events for these Items.</p>
+         * <p>Return only events for these Items. Up to 100 Item IDs.</p>
          */
         @JsonSetter(value = "item_ids", nulls = Nulls.SKIP)
         public Builder itemIds(Optional<List<String>> itemIds) {

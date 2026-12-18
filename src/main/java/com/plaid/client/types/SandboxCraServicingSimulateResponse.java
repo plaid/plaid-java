@@ -38,7 +38,7 @@ public final class SandboxCraServicingSimulateResponse {
     }
 
     /**
-     * @return The <code>cra-report</code> token for the seeded snapshot. Pin as <code>report_id</code> on <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. Omitted when <code>error_webhook_code</code> was used.
+     * @return The <code>cra-report</code> token for the seeded snapshot. Pass as <code>report_id</code> to <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>. Omitted when <code>error_webhook_code</code> was used.
      */
     @JsonIgnore
     public Optional<String> getReportId() {
@@ -103,7 +103,7 @@ public final class SandboxCraServicingSimulateResponse {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The <code>cra-report</code> token for the seeded snapshot. Pin as <code>report_id</code> on <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. Omitted when <code>error_webhook_code</code> was used.</p>
+         * <p>The <code>cra-report</code> token for the seeded snapshot. Pass as <code>report_id</code> to <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>. Omitted when <code>error_webhook_code</code> was used.</p>
          */
         _FinalStage reportId(Optional<String> reportId);
 
@@ -137,7 +137,7 @@ public final class SandboxCraServicingSimulateResponse {
         }
 
         /**
-         * <p>The <code>cra-report</code> token for the seeded snapshot. Pin as <code>report_id</code> on <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. Omitted when <code>error_webhook_code</code> was used.</p>
+         * <p>The <code>cra-report</code> token for the seeded snapshot. Pass as <code>report_id</code> to <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>. Omitted when <code>error_webhook_code</code> was used.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -153,7 +153,7 @@ public final class SandboxCraServicingSimulateResponse {
         }
 
         /**
-         * <p>The <code>cra-report</code> token for the seeded snapshot. Pin as <code>report_id</code> on <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. Omitted when <code>error_webhook_code</code> was used.</p>
+         * <p>The <code>cra-report</code> token for the seeded snapshot. Pass as <code>report_id</code> to <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>. Omitted when <code>error_webhook_code</code> was used.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -163,7 +163,7 @@ public final class SandboxCraServicingSimulateResponse {
         }
 
         /**
-         * <p>The <code>cra-report</code> token for the seeded snapshot. Pin as <code>report_id</code> on <code>/cra/check_report/base_report/get</code> or <code>/cra/check_report/income_insights/get</code>. Omitted when <code>error_webhook_code</code> was used.</p>
+         * <p>The <code>cra-report</code> token for the seeded snapshot. Pass as <code>report_id</code> to <code>/cra/report/get</code> with <code>decision_stage</code> set to <code>SERVICING</code>. Omitted when <code>error_webhook_code</code> was used.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "report_id", nulls = Nulls.SKIP)

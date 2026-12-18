@@ -6,9 +6,8 @@ import com.plaid.client.core.ObjectMappers;
 import com.plaid.client.core.PlaidClientApiException;
 import com.plaid.client.resources.crareport.requests.CraReportCreateRequest;
 import com.plaid.client.resources.crareport.requests.CraReportGetRequest;
-import com.plaid.client.resources.crareport.types.CraReportCreateRequestConsumerReportPermissiblePurpose;
 import com.plaid.client.resources.crareport.types.CraReportCreateRequestScope;
-import com.plaid.client.resources.crareport.types.CraReportGetRequestConsumerReportPermissiblePurpose;
+import com.plaid.client.resources.crareport.types.CraReportGetRequestDecisionStage;
 import com.plaid.client.types.CraQualifyProduct;
 import com.plaid.client.types.CraReportCreateBaseReportProductConfig;
 import com.plaid.client.types.CraReportCreateResponse;
@@ -58,8 +57,6 @@ public class CraReportWireTest {
                         .userId("user_id")
                         .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                         .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                        .consumerReportPermissiblePurpose(
-                                CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                         .products(Arrays.asList(
                                 CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                         .version("version")
@@ -80,8 +77,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -158,8 +154,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -187,8 +181,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -230,8 +223,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -259,8 +250,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -302,8 +292,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -331,8 +319,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -374,8 +361,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -403,8 +388,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -446,8 +430,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -475,8 +457,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -518,8 +499,6 @@ public class CraReportWireTest {
                                 .userId("user_id")
                                 .scope(CraReportCreateRequestScope.PLAID_NETWORK)
                                 .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportCreateRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
                                 .products(Arrays.asList(
                                         CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
@@ -547,8 +526,7 @@ public class CraReportWireTest {
                 + "    }\n"
                 + "  ],\n"
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -589,9 +567,7 @@ public class CraReportWireTest {
         CraReportGetResponse response = client.craReport()
                 .get(CraReportGetRequest.builder()
                         .userId("user_id")
-                        .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                        .consumerReportPermissiblePurpose(
-                                CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                        .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                         .products(Arrays.asList(CraReportGetRequestProduct.craQualify(
                                 CraQualifyProduct.builder().version("version").build())))
                         .build());
@@ -609,8 +585,7 @@ public class CraReportWireTest {
                 + "      \"product\": \"cra_qualify\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -682,9 +657,7 @@ public class CraReportWireTest {
         CraReportGetResponse response = client.craReport()
                 .get(CraReportGetRequest.builder()
                         .userId("user_id")
-                        .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                        .consumerReportPermissiblePurpose(
-                                CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                        .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                         .products(Arrays.asList(CraReportGetRequestProduct.craQualify(
                                 CraQualifyProduct.builder().version("version").build())))
                         .build());
@@ -702,8 +675,7 @@ public class CraReportWireTest {
                 + "      \"product\": \"cra_qualify\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -775,9 +747,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -804,8 +774,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -845,9 +814,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -874,8 +841,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -915,9 +881,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -944,8 +908,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -985,9 +948,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -1014,8 +975,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -1055,9 +1015,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -1084,8 +1042,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);
@@ -1125,9 +1082,7 @@ public class CraReportWireTest {
                 Assertions.assertThrows(PlaidClientApiException.class, () -> client.craReport()
                         .get(CraReportGetRequest.builder()
                                 .userId("user_id")
-                                .decisionStage(CraReportDecisionStage.PREQUALIFICATION)
-                                .consumerReportPermissiblePurpose(
-                                        CraReportGetRequestConsumerReportPermissiblePurpose.ACCOUNT_REVIEW_CREDIT)
+                                .decisionStage(CraReportGetRequestDecisionStage.PREQUALIFICATION)
                                 .products(Arrays.asList(
                                         CraReportGetRequestProduct.craQualify(CraQualifyProduct.builder()
                                                 .version("version")
@@ -1154,8 +1109,7 @@ public class CraReportWireTest {
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ],\n"
-                + "  \"decision_stage\": \"PREQUALIFICATION\",\n"
-                + "  \"consumer_report_permissible_purpose\": \"ACCOUNT_REVIEW_CREDIT\"\n"
+                + "  \"decision_stage\": \"PREQUALIFICATION\"\n"
                 + "}";
         JsonNode actualJson = objectMapper.readTree(actualRequestBody);
         JsonNode expectedJson = objectMapper.readTree(expectedRequestBody);

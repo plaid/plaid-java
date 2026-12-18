@@ -75,7 +75,7 @@ public final class CraReportCreateUltraFicoBaseFicoScore {
     }
 
     /**
-     * @return Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.
+     * @return Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If <code>true</code>, <code>reason_codes</code> must contain exactly four entries.
      */
     @JsonIgnore
     public Optional<Boolean> getDidInquiriesAdverselyAffectScore() {
@@ -169,7 +169,7 @@ public final class CraReportCreateUltraFicoBaseFicoScore {
         _FinalStage addAllReasonCodes(List<String> reasonCodes);
 
         /**
-         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.</p>
+         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If <code>true</code>, <code>reason_codes</code> must contain exactly four entries.</p>
          */
         _FinalStage didInquiriesAdverselyAffectScore(Optional<Boolean> didInquiriesAdverselyAffectScore);
 
@@ -231,7 +231,7 @@ public final class CraReportCreateUltraFicoBaseFicoScore {
         }
 
         /**
-         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.</p>
+         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If <code>true</code>, <code>reason_codes</code> must contain exactly four entries.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -247,7 +247,7 @@ public final class CraReportCreateUltraFicoBaseFicoScore {
         }
 
         /**
-         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.</p>
+         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If <code>true</code>, <code>reason_codes</code> must contain exactly four entries.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -257,7 +257,7 @@ public final class CraReportCreateUltraFicoBaseFicoScore {
         }
 
         /**
-         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag.</p>
+         * <p>Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If <code>true</code>, <code>reason_codes</code> must contain exactly four entries.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "did_inquiries_adversely_affect_score", nulls = Nulls.SKIP)

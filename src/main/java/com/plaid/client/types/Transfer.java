@@ -365,7 +365,7 @@ public final class Transfer {
     }
 
     /**
-     * @return The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.
+     * @return The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.
      */
     @JsonIgnore
     public Optional<LocalDate> getExpectedFundsAvailableDate() {
@@ -800,7 +800,7 @@ public final class Transfer {
         _FinalStage expectedSettlementDate(Nullable<LocalDate> expectedSettlementDate);
 
         /**
-         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
+         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
          */
         _FinalStage expectedFundsAvailableDate(Optional<LocalDate> expectedFundsAvailableDate);
 
@@ -1286,7 +1286,7 @@ public final class Transfer {
         }
 
         /**
-         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
+         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1302,7 +1302,7 @@ public final class Transfer {
         }
 
         /**
-         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
+         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1312,7 +1312,7 @@ public final class Transfer {
         }
 
         /**
-         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
+         * <p>The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "expected_funds_available_date", nulls = Nulls.SKIP)

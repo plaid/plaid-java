@@ -50,7 +50,7 @@ public final class CraReportCreateUltraFicoOptions {
     }
 
     /**
-     * @return Client-generated identifier for the application across FICO systems.
+     * @return Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.
      */
     @JsonProperty("lender_application_id")
     public String getLenderApplicationId() {
@@ -107,7 +107,7 @@ public final class CraReportCreateUltraFicoOptions {
 
     public interface LenderApplicationIdStage {
         /**
-         * <p>Client-generated identifier for the application across FICO systems.</p>
+         * <p>Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.</p>
          */
         _FinalStage lenderApplicationId(@NotNull String lenderApplicationId);
     }
@@ -161,7 +161,7 @@ public final class CraReportCreateUltraFicoOptions {
         }
 
         /**
-         * <p>Client-generated identifier for the application across FICO systems.</p>
+         * <p>Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

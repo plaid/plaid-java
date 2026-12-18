@@ -39,6 +39,9 @@ public final class IndividualWatchlistCode {
 
     public static final IndividualWatchlistCode IZ_UNC = new IndividualWatchlistCode(Value.IZ_UNC, "IZ_UNC");
 
+    public static final IndividualWatchlistCode ADVERSE_MEDIA =
+            new IndividualWatchlistCode(Value.ADVERSE_MEDIA, "ADVERSE_MEDIA");
+
     public static final IndividualWatchlistCode IZ_PEP = new IndividualWatchlistCode(Value.IZ_PEP, "IZ_PEP");
 
     public static final IndividualWatchlistCode TR_FOR = new IndividualWatchlistCode(Value.TR_FOR, "TR_FOR");
@@ -122,6 +125,8 @@ public final class IndividualWatchlistCode {
                 return visitor.visitIzWbk();
             case IZ_UNC:
                 return visitor.visitIzUnc();
+            case ADVERSE_MEDIA:
+                return visitor.visitAdverseMedia();
             case IZ_PEP:
                 return visitor.visitIzPep();
             case TR_FOR:
@@ -181,6 +186,8 @@ public final class IndividualWatchlistCode {
                 return IZ_WBK;
             case "IZ_UNC":
                 return IZ_UNC;
+            case "ADVERSE_MEDIA":
+                return ADVERSE_MEDIA;
             case "IZ_PEP":
                 return IZ_PEP;
             case "TR_FOR":
@@ -255,6 +262,8 @@ public final class IndividualWatchlistCode {
 
         TR_CMB,
 
+        ADVERSE_MEDIA,
+
         UNKNOWN
     }
 
@@ -308,6 +317,8 @@ public final class IndividualWatchlistCode {
         T visitTrWmd();
 
         T visitTrCmb();
+
+        T visitAdverseMedia();
 
         T visitUnknown(String unknownType);
     }

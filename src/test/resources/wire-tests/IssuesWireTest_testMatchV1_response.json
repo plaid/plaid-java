@@ -1,0 +1,96 @@
+{
+  "item_id": "L5RRPmxBvPfrPGEGAD1DuNEl1NqpnduPklge9",
+  "issues": [
+    {
+      "issue_id": "KI-12345",
+      "issue_type": "ERROR",
+      "severity": "HIGH",
+      "institution_id": "ins_109508",
+      "institution_name": "First Platypus Bank",
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+      ],
+      "issue_error_type": "INSTITUTION_ERROR",
+      "issue_error_code": "INSTITUTION_NOT_RESPONDING",
+      "description": "New connections are temporarily unavailable.",
+      "attribution": "DATA_PARTNER",
+      "status": "IN_PROGRESS",
+      "user_guidance": null,
+      "estimated_resolution_time": "2026-07-30T00:00:00Z",
+      "start_time": null,
+      "end_time": null,
+      "impact": {
+        "affected_new_item_count": 12,
+        "affected_existing_item_count": 0
+      },
+      "affected_products": [
+        "transactions"
+      ],
+      "resolution_log": [
+        {
+          "resolution_time": "2024-01-15T09:30:00Z",
+          "type": "MANUAL_RESOLUTION"
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "incident_id",
+      "incident_type": "CONNECTION_ERROR",
+      "institutions": [
+        {
+          "institution_id": "institution_id",
+          "name": "name"
+        }
+      ],
+      "attribution": "DATA_PARTNER",
+      "status": "INVESTIGATING",
+      "title": "title",
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+      ],
+      "updates": [
+        {
+          "update_time": "2024-01-15T09:30:00Z",
+          "description": "description",
+          "status": "INVESTIGATING"
+        }
+      ],
+      "open_time": "2024-01-15T09:30:00Z",
+      "close_time": "2024-01-15T09:30:00Z",
+      "impact_start_time": "2024-01-15T09:30:00Z",
+      "impact_end_time": "2024-01-15T09:30:00Z"
+    }
+  ],
+  "planned_maintenance": [
+    {
+      "institutions": [
+        {
+          "institution_id": "institution_id",
+          "name": "name"
+        }
+      ],
+      "attribution": "DATA_PARTNER",
+      "status": "SCHEDULED",
+      "start_time": "2024-01-15T09:30:00Z",
+      "end_time": "2024-01-15T09:30:00Z",
+      "is_recurring": true,
+      "behaviors": [
+        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "announcement_id": "announcement_id",
+      "institution_id": "institution_id",
+      "institution_name": "institution_name",
+      "title": "title",
+      "description": "description",
+      "start_time": "2024-01-15T09:30:00Z",
+      "end_time": "2024-01-15T09:30:00Z"
+    }
+  ],
+  "request_id": "m8MDnv9okwxFNBV"
+}

@@ -13,6 +13,9 @@ public final class LoanAccountSubtype {
 
     public static final LoanAccountSubtype LOAN = new LoanAccountSubtype(Value.LOAN, "loan");
 
+    public static final LoanAccountSubtype BUY_NOW_PAY_LATER =
+            new LoanAccountSubtype(Value.BUY_NOW_PAY_LATER, "buy now pay later");
+
     public static final LoanAccountSubtype COMMERCIAL_LINE_OF_CREDIT =
             new LoanAccountSubtype(Value.COMMERCIAL_LINE_OF_CREDIT, "commercial line of credit");
 
@@ -78,6 +81,8 @@ public final class LoanAccountSubtype {
                 return visitor.visitMortgage();
             case LOAN:
                 return visitor.visitLoan();
+            case BUY_NOW_PAY_LATER:
+                return visitor.visitBuyNowPayLater();
             case COMMERCIAL_LINE_OF_CREDIT:
                 return visitor.visitCommercialLineOfCredit();
             case LINE_OF_CREDIT:
@@ -117,6 +122,8 @@ public final class LoanAccountSubtype {
                 return MORTGAGE;
             case "loan":
                 return LOAN;
+            case "buy now pay later":
+                return BUY_NOW_PAY_LATER;
             case "commercial line of credit":
                 return COMMERCIAL_LINE_OF_CREDIT;
             case "line of credit":
@@ -151,6 +158,8 @@ public final class LoanAccountSubtype {
 
         BUSINESS,
 
+        BUY_NOW_PAY_LATER,
+
         COMMERCIAL,
 
         COMMERCIAL_LINE_OF_CREDIT,
@@ -184,6 +193,8 @@ public final class LoanAccountSubtype {
         T visitAuto();
 
         T visitBusiness();
+
+        T visitBuyNowPayLater();
 
         T visitCommercial();
 

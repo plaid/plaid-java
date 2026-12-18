@@ -98,7 +98,7 @@ public final class BusinessVerificationCreateRequestBusiness {
     }
 
     /**
-     * @return The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as <code>12-3456789</code>.
+     * @return The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as <code>12-3456789</code>.
      */
     @JsonIgnore
     public Optional<String> getTin() {
@@ -109,7 +109,7 @@ public final class BusinessVerificationCreateRequestBusiness {
     }
 
     /**
-     * @return Officers of the business, used to check that the people listed match public records. At most 10.
+     * @return Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.
      */
     @JsonIgnore
     public Optional<List<BusinessOfficer>> getOfficers() {
@@ -218,7 +218,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         _FinalStage emailAddress(String emailAddress);
 
         /**
-         * <p>The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
+         * <p>The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
          */
         _FinalStage tin(Optional<String> tin);
 
@@ -227,7 +227,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         _FinalStage tin(Nullable<String> tin);
 
         /**
-         * <p>Officers of the business, used to check that the people listed match public records. At most 10.</p>
+         * <p>Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.</p>
          */
         _FinalStage officers(Optional<List<BusinessOfficer>> officers);
 
@@ -286,7 +286,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>Officers of the business, used to check that the people listed match public records. At most 10.</p>
+         * <p>Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -302,7 +302,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>Officers of the business, used to check that the people listed match public records. At most 10.</p>
+         * <p>Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -312,7 +312,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>Officers of the business, used to check that the people listed match public records. At most 10.</p>
+         * <p>Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "officers", nulls = Nulls.SKIP)
@@ -322,7 +322,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
+         * <p>The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -338,7 +338,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
+         * <p>The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -348,7 +348,7 @@ public final class BusinessVerificationCreateRequestBusiness {
         }
 
         /**
-         * <p>The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
+         * <p>The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as <code>12-3456789</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "tin", nulls = Nulls.SKIP)

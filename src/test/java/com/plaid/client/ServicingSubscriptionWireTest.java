@@ -9,14 +9,14 @@ import com.plaid.client.resources.servicing.subscription.requests.CraServicingSu
 import com.plaid.client.resources.servicing.subscription.requests.CraServicingSubscriptionGetRequest;
 import com.plaid.client.resources.servicing.subscription.requests.CraServicingSubscriptionListRequest;
 import com.plaid.client.resources.servicing.subscription.requests.CraServicingSubscriptionUpdateRequest;
-import com.plaid.client.types.CraQualifyProductConfig;
+import com.plaid.client.types.CraReportCreateBaseReportProductConfig;
+import com.plaid.client.types.CraReportProduct;
 import com.plaid.client.types.CraReportScope;
 import com.plaid.client.types.CraServicingSubscriptionCreateResponse;
 import com.plaid.client.types.CraServicingSubscriptionDeleteResponse;
 import com.plaid.client.types.CraServicingSubscriptionGetResponse;
 import com.plaid.client.types.CraServicingSubscriptionListResponse;
 import com.plaid.client.types.CraServicingSubscriptionUpdateResponse;
-import com.plaid.client.types.CraSubscriptionProductConfig;
 import java.util.Arrays;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -59,8 +59,8 @@ public class ServicingSubscriptionWireTest {
                 .create(CraServicingSubscriptionCreateRequest.builder()
                         .userId("user_id")
                         .scope(CraReportScope.PLAID_NETWORK)
-                        .products(
-                                Arrays.asList(CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                        .products(Arrays.asList(
+                                CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                         .version("version")
                                         .build())))
                         .build());
@@ -76,7 +76,7 @@ public class ServicingSubscriptionWireTest {
                 + "  \"products\": [\n"
                 + "    {\n"
                 + "      \"version\": \"version\",\n"
-                + "      \"product\": \"cra_qualify\"\n"
+                + "      \"product\": \"cra_base_report\"\n"
                 + "    }\n"
                 + "  ]\n"
                 + "}";
@@ -156,10 +156,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -174,11 +174,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -224,10 +224,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -242,11 +242,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -292,10 +292,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -310,11 +310,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -360,10 +360,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -378,11 +378,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -428,10 +428,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -446,11 +446,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -496,10 +496,10 @@ public class ServicingSubscriptionWireTest {
                                 .userId("user_id")
                                 .scope(CraReportScope.PLAID_NETWORK)
                                 .products(Arrays.asList(
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build()),
-                                        CraSubscriptionProductConfig.craQualify(CraQualifyProductConfig.builder()
+                                        CraReportProduct.craBaseReport(CraReportCreateBaseReportProductConfig.builder()
                                                 .version("version")
                                                 .build())))
                                 .build()));
@@ -514,11 +514,11 @@ public class ServicingSubscriptionWireTest {
                 + "  \"scope\": \"PLAID_NETWORK\",\n"
                 + "  \"products\": [\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    },\n"
                 + "    {\n"
-                + "      \"product\": \"cra_qualify\",\n"
+                + "      \"product\": \"cra_base_report\",\n"
                 + "      \"version\": \"version\"\n"
                 + "    }\n"
                 + "  ]\n"
@@ -920,7 +920,7 @@ public class ServicingSubscriptionWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"subscription\":{\"subscription_id\":\"cra-sub-production-8f2b1c0a-3d4e-5f60-7a8b-9c0d1e2f3a4b\",\"user_id\":\"usr_123456abcdef\",\"scope\":\"CLIENT_USER\",\"cadence\":\"DAILY\",\"webhook\":\"https://example.com/webhook\",\"products\":[{\"version\":\"version\",\"product\":\"cra_base_report\"},{\"version\":\"version\",\"product\":\"cra_income_insights\"}]},\"request_id\":\"eYupqX1mZkEuQRx\"}"));
+                                "{\"subscription\":{\"subscription_id\":\"cra-sub-production-8f2b1c0a-3d4e-5f60-7a8b-9c0d1e2f3a4b\",\"user_id\":\"usr_123456abcdef\",\"scope\":\"CLIENT_USER\",\"cadence\":\"DAILY\",\"webhook\":\"https://example.com/webhook\",\"products\":[{\"version\":\"version\",\"product\":\"cra_base_report\"},{\"version\":\"version\",\"product\":\"cra_income_insights\"}],\"days_requested\":1},\"request_id\":\"eYupqX1mZkEuQRx\"}"));
         CraServicingSubscriptionGetResponse response = client.servicing()
                 .subscription()
                 .get(CraServicingSubscriptionGetRequest.builder()
@@ -979,7 +979,8 @@ public class ServicingSubscriptionWireTest {
                 + "        \"version\": \"version\",\n"
                 + "        \"product\": \"cra_income_insights\"\n"
                 + "      }\n"
-                + "    ]\n"
+                + "    ],\n"
+                + "    \"days_requested\": 1\n"
                 + "  },\n"
                 + "  \"request_id\": \"eYupqX1mZkEuQRx\"\n"
                 + "}";
@@ -1296,7 +1297,7 @@ public class ServicingSubscriptionWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"subscriptions\":[{\"subscription_id\":\"cra-sub-production-8f2b1c0a-3d4e-5f60-7a8b-9c0d1e2f3a4b\",\"user_id\":\"usr_123456abcdef\",\"scope\":\"CLIENT_USER\",\"cadence\":\"DAILY\",\"webhook\":\"https://example.com/webhook\",\"products\":[{\"version\":\"version\",\"product\":\"cra_base_report\"}]}],\"request_id\":\"eYupqX1mZkEuQRx\"}"));
+                                "{\"subscriptions\":[{\"subscription_id\":\"cra-sub-production-8f2b1c0a-3d4e-5f60-7a8b-9c0d1e2f3a4b\",\"user_id\":\"usr_123456abcdef\",\"scope\":\"CLIENT_USER\",\"cadence\":\"DAILY\",\"webhook\":\"https://example.com/webhook\",\"products\":[{\"version\":\"version\",\"product\":\"cra_base_report\"}],\"days_requested\":1}],\"request_id\":\"eYupqX1mZkEuQRx\"}"));
         CraServicingSubscriptionListResponse response = client.servicing()
                 .subscription()
                 .list(CraServicingSubscriptionListRequest.builder()
@@ -1352,7 +1353,8 @@ public class ServicingSubscriptionWireTest {
                 + "          \"version\": \"version\",\n"
                 + "          \"product\": \"cra_base_report\"\n"
                 + "        }\n"
-                + "      ]\n"
+                + "      ],\n"
+                + "      \"days_requested\": 1\n"
                 + "    }\n"
                 + "  ],\n"
                 + "  \"request_id\": \"eYupqX1mZkEuQRx\"\n"

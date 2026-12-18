@@ -5,6 +5,7 @@ package com.plaid.client.resources.issues;
 
 import com.plaid.client.core.ClientOptions;
 import com.plaid.client.core.RequestOptions;
+import com.plaid.client.resources.issues.requests.BetaIncidentsV1GetRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1GetRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1ListRequest;
 import com.plaid.client.resources.issues.requests.BetaIssuesV1MatchRequest;
@@ -13,6 +14,7 @@ import com.plaid.client.resources.issues.requests.BetaIssuesV1UnsubscribeRequest
 import com.plaid.client.resources.issues.requests.IssuesGetRequest;
 import com.plaid.client.resources.issues.requests.IssuesSearchRequest;
 import com.plaid.client.resources.issues.requests.IssuesSubscribeRequest;
+import com.plaid.client.types.BetaIncidentsV1GetResponse;
 import com.plaid.client.types.BetaIssuesV1GetResponse;
 import com.plaid.client.types.BetaIssuesV1ListResponse;
 import com.plaid.client.types.BetaIssuesV1MatchResponse;
@@ -68,14 +70,28 @@ public class IssuesClient {
     }
 
     /**
-     * Match a Plaid identifier to institution issues that affect it.
+     * Retrieve a customer-visible institution incident by its public identifier. Returns <code>INVALID_REQUEST</code> with error code <code>NOT_FOUND</code> if the incident does not exist or is not customer-visible.
+     */
+    public BetaIncidentsV1GetResponse getIncidentsV1(BetaIncidentsV1GetRequest request) {
+        return this.rawClient.getIncidentsV1(request).body();
+    }
+
+    /**
+     * Retrieve a customer-visible institution incident by its public identifier. Returns <code>INVALID_REQUEST</code> with error code <code>NOT_FOUND</code> if the incident does not exist or is not customer-visible.
+     */
+    public BetaIncidentsV1GetResponse getIncidentsV1(BetaIncidentsV1GetRequest request, RequestOptions requestOptions) {
+        return this.rawClient.getIncidentsV1(request, requestOptions).body();
+    }
+
+    /**
+     * Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
      */
     public BetaIssuesV1MatchResponse matchV1(BetaIssuesV1MatchRequest request) {
         return this.rawClient.matchV1(request).body();
     }
 
     /**
-     * Match a Plaid identifier to institution issues that affect it.
+     * Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.
      */
     public BetaIssuesV1MatchResponse matchV1(BetaIssuesV1MatchRequest request, RequestOptions requestOptions) {
         return this.rawClient.matchV1(request, requestOptions).body();

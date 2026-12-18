@@ -139,6 +139,9 @@ public final class ProcessorTokenCreateRequestProcessor {
     public static final ProcessorTokenCreateRequestProcessor CIRCLE =
             new ProcessorTokenCreateRequestProcessor(Value.CIRCLE, "circle");
 
+    public static final ProcessorTokenCreateRequestProcessor COINBASE =
+            new ProcessorTokenCreateRequestProcessor(Value.COINBASE, "coinbase");
+
     public static final ProcessorTokenCreateRequestProcessor SFOX =
             new ProcessorTokenCreateRequestProcessor(Value.SFOX, "sfox");
 
@@ -156,6 +159,9 @@ public final class ProcessorTokenCreateRequestProcessor {
 
     public static final ProcessorTokenCreateRequestProcessor DWOLLA =
             new ProcessorTokenCreateRequestProcessor(Value.DWOLLA, "dwolla");
+
+    public static final ProcessorTokenCreateRequestProcessor UPWARD =
+            new ProcessorTokenCreateRequestProcessor(Value.UPWARD, "upward");
 
     public static final ProcessorTokenCreateRequestProcessor BOOM =
             new ProcessorTokenCreateRequestProcessor(Value.BOOM, "boom");
@@ -401,6 +407,8 @@ public final class ProcessorTokenCreateRequestProcessor {
                 return visitor.visitIncrease();
             case CIRCLE:
                 return visitor.visitCircle();
+            case COINBASE:
+                return visitor.visitCoinbase();
             case SFOX:
                 return visitor.visitSfox();
             case WEBULL:
@@ -413,6 +421,8 @@ public final class ProcessorTokenCreateRequestProcessor {
                 return visitor.visitAirwallex();
             case DWOLLA:
                 return visitor.visitDwolla();
+            case UPWARD:
+                return visitor.visitUpward();
             case BOOM:
                 return visitor.visitBoom();
             case BRALE:
@@ -592,6 +602,8 @@ public final class ProcessorTokenCreateRequestProcessor {
                 return INCREASE;
             case "circle":
                 return CIRCLE;
+            case "coinbase":
+                return COINBASE;
             case "sfox":
                 return SFOX;
             case "webull":
@@ -604,6 +616,8 @@ public final class ProcessorTokenCreateRequestProcessor {
                 return AIRWALLEX;
             case "dwolla":
                 return DWOLLA;
+            case "upward":
+                return UPWARD;
             case "boom":
                 return BOOM;
             case "brale":
@@ -874,6 +888,10 @@ public final class ProcessorTokenCreateRequestProcessor {
 
         WHOP,
 
+        COINBASE,
+
+        UPWARD,
+
         UNKNOWN
     }
 
@@ -1059,6 +1077,10 @@ public final class ProcessorTokenCreateRequestProcessor {
         T visitAffina();
 
         T visitWhop();
+
+        T visitCoinbase();
+
+        T visitUpward();
 
         T visitUnknown(String unknownType);
     }

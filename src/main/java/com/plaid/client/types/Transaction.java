@@ -17,6 +17,7 @@ import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,7 +54,7 @@ public final class Transaction {
 
     private final Optional<String> personalFinanceCategoryIconUrl;
 
-    private final Optional<List<TransactionCounterparty>> counterparties;
+    private final List<TransactionCounterparty> counterparties;
 
     private final Optional<String> merchantEntityId;
 
@@ -109,7 +110,7 @@ public final class Transaction {
             Optional<BusinessFinanceCategory> businessFinanceCategory,
             Optional<TransactionCode> transactionCode,
             Optional<String> personalFinanceCategoryIconUrl,
-            Optional<List<TransactionCounterparty>> counterparties,
+            List<TransactionCounterparty> counterparties,
             Optional<String> merchantEntityId,
             Optional<String> merchantCategoryCode,
             Optional<Double> runningBalance,
@@ -291,7 +292,7 @@ public final class Transaction {
      * @return The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description.
      */
     @JsonProperty("counterparties")
-    public Optional<List<TransactionCounterparty>> getCounterparties() {
+    public List<TransactionCounterparty> getCounterparties() {
         return counterparties;
     }
 
@@ -859,9 +860,11 @@ public final class Transaction {
         /**
          * <p>The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description.</p>
          */
-        _FinalStage counterparties(Optional<List<TransactionCounterparty>> counterparties);
-
         _FinalStage counterparties(List<TransactionCounterparty> counterparties);
+
+        _FinalStage addCounterparties(TransactionCounterparty counterparties);
+
+        _FinalStage addAllCounterparties(List<TransactionCounterparty> counterparties);
 
         /**
          * <p>A unique, stable, Plaid-generated ID that maps to the merchant. In the case of a merchant with multiple retail locations, this field will map to the broader merchant, not a specific location or store.</p>
@@ -1052,7 +1055,7 @@ public final class Transaction {
 
         private Optional<String> merchantEntityId = Optional.empty();
 
-        private Optional<List<TransactionCounterparty>> counterparties = Optional.empty();
+        private List<TransactionCounterparty> counterparties = new ArrayList<>();
 
         private Optional<String> personalFinanceCategoryIconUrl = Optional.empty();
 
@@ -1716,8 +1719,20 @@ public final class Transaction {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage counterparties(List<TransactionCounterparty> counterparties) {
-            this.counterparties = Optional.ofNullable(counterparties);
+        public _FinalStage addAllCounterparties(List<TransactionCounterparty> counterparties) {
+            if (counterparties != null) {
+                this.counterparties.addAll(counterparties);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCounterparties(TransactionCounterparty counterparties) {
+            this.counterparties.add(counterparties);
             return this;
         }
 
@@ -1726,8 +1741,11 @@ public final class Transaction {
          */
         @java.lang.Override
         @JsonSetter(value = "counterparties", nulls = Nulls.SKIP)
-        public _FinalStage counterparties(Optional<List<TransactionCounterparty>> counterparties) {
-            this.counterparties = counterparties;
+        public _FinalStage counterparties(List<TransactionCounterparty> counterparties) {
+            this.counterparties.clear();
+            if (counterparties != null) {
+                this.counterparties.addAll(counterparties);
+            }
             return this;
         }
 

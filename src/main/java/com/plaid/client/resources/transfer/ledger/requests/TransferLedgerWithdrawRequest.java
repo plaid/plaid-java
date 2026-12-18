@@ -110,7 +110,7 @@ public final class TransferLedgerWithdrawRequest {
 
     /**
      * @return The network or rails used for the withdrawal: <code>ach</code> for Standard ACH or <code>same-day-ach</code> for Same Day ACH. The limit for a single Standard ACH withdrawal is $10,000,000, and the limit for a single Same Day ACH withdrawal is $1,000,000; withdrawals above the limit for their network will fail.
-     * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it may be downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
+     * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it is downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
      */
     @JsonProperty("network")
     public TransferNetwork getNetwork() {
@@ -199,7 +199,7 @@ public final class TransferLedgerWithdrawRequest {
     public interface NetworkStage {
         /**
          * <p>The network or rails used for the withdrawal: <code>ach</code> for Standard ACH or <code>same-day-ach</code> for Same Day ACH. The limit for a single Standard ACH withdrawal is $10,000,000, and the limit for a single Same Day ACH withdrawal is $1,000,000; withdrawals above the limit for their network will fail.</p>
-         * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it may be downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
+         * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it is downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
          */
         _FinalStage network(@NotNull TransferNetwork network);
     }
@@ -291,7 +291,7 @@ public final class TransferLedgerWithdrawRequest {
 
         /**
          * <p>The network or rails used for the withdrawal: <code>ach</code> for Standard ACH or <code>same-day-ach</code> for Same Day ACH. The limit for a single Standard ACH withdrawal is $10,000,000, and the limit for a single Same Day ACH withdrawal is $1,000,000; withdrawals above the limit for their network will fail.</p>
-         * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it may be downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
+         * <p>The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a <code>same-day-ach</code> withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it is downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See <a href="https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows">ACH processing windows</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

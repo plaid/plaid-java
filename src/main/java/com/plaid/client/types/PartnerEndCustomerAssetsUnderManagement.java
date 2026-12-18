@@ -37,6 +37,9 @@ public final class PartnerEndCustomerAssetsUnderManagement {
         return amount;
     }
 
+    /**
+     * @return The ISO-4217 currency code. Only <code>USD</code> is supported.
+     */
     @JsonProperty("iso_currency_code")
     public String getIsoCurrencyCode() {
         return isoCurrencyCode;
@@ -79,6 +82,9 @@ public final class PartnerEndCustomerAssetsUnderManagement {
     }
 
     public interface IsoCurrencyCodeStage {
+        /**
+         * <p>The ISO-4217 currency code. Only <code>USD</code> is supported.</p>
+         */
         _FinalStage isoCurrencyCode(@NotNull String isoCurrencyCode);
     }
 
@@ -114,6 +120,10 @@ public final class PartnerEndCustomerAssetsUnderManagement {
             return this;
         }
 
+        /**
+         * <p>The ISO-4217 currency code. Only <code>USD</code> is supported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         @JsonSetter("iso_currency_code")
         public _FinalStage isoCurrencyCode(@NotNull String isoCurrencyCode) {

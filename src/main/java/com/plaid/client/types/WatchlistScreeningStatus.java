@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class WatchlistScreeningStatus {
+    public static final WatchlistScreeningStatus PROCESSING =
+            new WatchlistScreeningStatus(Value.PROCESSING, "processing");
+
     public static final WatchlistScreeningStatus CLEARED = new WatchlistScreeningStatus(Value.CLEARED, "cleared");
 
     public static final WatchlistScreeningStatus PENDING_REVIEW =
@@ -47,6 +50,8 @@ public final class WatchlistScreeningStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case PROCESSING:
+                return visitor.visitProcessing();
             case CLEARED:
                 return visitor.visitCleared();
             case PENDING_REVIEW:
@@ -62,6 +67,8 @@ public final class WatchlistScreeningStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static WatchlistScreeningStatus valueOf(String value) {
         switch (value) {
+            case "processing":
+                return PROCESSING;
             case "cleared":
                 return CLEARED;
             case "pending_review":
@@ -80,6 +87,8 @@ public final class WatchlistScreeningStatus {
 
         CLEARED,
 
+        PROCESSING,
+
         UNKNOWN
     }
 
@@ -89,6 +98,8 @@ public final class WatchlistScreeningStatus {
         T visitPendingReview();
 
         T visitCleared();
+
+        T visitProcessing();
 
         T visitUnknown(String unknownType);
     }

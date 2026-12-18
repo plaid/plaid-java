@@ -16,8 +16,8 @@ import com.plaid.client.core.Nullable;
 import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import com.plaid.client.types.UpdateEntityScreeningRequestSearchTerms;
+import com.plaid.client.types.UpdateWatchlistScreeningStatus;
 import com.plaid.client.types.WatchlistScreeningEntityUpdateRequestResettableField;
-import com.plaid.client.types.WatchlistScreeningStatus;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +34,7 @@ public final class WatchlistScreeningEntityUpdateRequest {
 
     private final Optional<String> assignee;
 
-    private final Optional<WatchlistScreeningStatus> status;
+    private final Optional<UpdateWatchlistScreeningStatus> status;
 
     private final Optional<String> clientUserId;
 
@@ -46,7 +46,7 @@ public final class WatchlistScreeningEntityUpdateRequest {
             String entityWatchlistScreeningId,
             Optional<UpdateEntityScreeningRequestSearchTerms> searchTerms,
             Optional<String> assignee,
-            Optional<WatchlistScreeningStatus> status,
+            Optional<UpdateWatchlistScreeningStatus> status,
             Optional<String> clientUserId,
             Optional<List<WatchlistScreeningEntityUpdateRequestResettableField>> resetFields,
             Map<String, Object> additionalProperties) {
@@ -78,7 +78,7 @@ public final class WatchlistScreeningEntityUpdateRequest {
     }
 
     @JsonProperty("status")
-    public Optional<WatchlistScreeningStatus> getStatus() {
+    public Optional<UpdateWatchlistScreeningStatus> getStatus() {
         return status;
     }
 
@@ -171,9 +171,9 @@ public final class WatchlistScreeningEntityUpdateRequest {
 
         _FinalStage assignee(String assignee);
 
-        _FinalStage status(Optional<WatchlistScreeningStatus> status);
+        _FinalStage status(Optional<UpdateWatchlistScreeningStatus> status);
 
-        _FinalStage status(WatchlistScreeningStatus status);
+        _FinalStage status(UpdateWatchlistScreeningStatus status);
 
         _FinalStage clientUserId(Optional<String> clientUserId);
 
@@ -194,7 +194,7 @@ public final class WatchlistScreeningEntityUpdateRequest {
 
         private Optional<String> clientUserId = Optional.empty();
 
-        private Optional<WatchlistScreeningStatus> status = Optional.empty();
+        private Optional<UpdateWatchlistScreeningStatus> status = Optional.empty();
 
         private Optional<String> assignee = Optional.empty();
 
@@ -264,14 +264,14 @@ public final class WatchlistScreeningEntityUpdateRequest {
         }
 
         @java.lang.Override
-        public _FinalStage status(WatchlistScreeningStatus status) {
+        public _FinalStage status(UpdateWatchlistScreeningStatus status) {
             this.status = Optional.ofNullable(status);
             return this;
         }
 
         @java.lang.Override
         @JsonSetter(value = "status", nulls = Nulls.SKIP)
-        public _FinalStage status(Optional<WatchlistScreeningStatus> status) {
+        public _FinalStage status(Optional<UpdateWatchlistScreeningStatus> status) {
             this.status = status;
             return this;
         }

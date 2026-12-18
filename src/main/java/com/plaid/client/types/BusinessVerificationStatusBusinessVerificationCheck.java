@@ -10,8 +10,21 @@ public final class BusinessVerificationStatusBusinessVerificationCheck {
     public static final BusinessVerificationStatusBusinessVerificationCheck SUCCESS =
             new BusinessVerificationStatusBusinessVerificationCheck(Value.SUCCESS, "success");
 
+    public static final BusinessVerificationStatusBusinessVerificationCheck NOT_APPLICABLE =
+            new BusinessVerificationStatusBusinessVerificationCheck(Value.NOT_APPLICABLE, "not_applicable");
+
     public static final BusinessVerificationStatusBusinessVerificationCheck FAILED =
             new BusinessVerificationStatusBusinessVerificationCheck(Value.FAILED, "failed");
+
+    public static final BusinessVerificationStatusBusinessVerificationCheck WAITING_FOR_PREREQUISITE =
+            new BusinessVerificationStatusBusinessVerificationCheck(
+                    Value.WAITING_FOR_PREREQUISITE, "waiting_for_prerequisite");
+
+    public static final BusinessVerificationStatusBusinessVerificationCheck MANUALLY_REJECTED =
+            new BusinessVerificationStatusBusinessVerificationCheck(Value.MANUALLY_REJECTED, "manually_rejected");
+
+    public static final BusinessVerificationStatusBusinessVerificationCheck MANUALLY_APPROVED =
+            new BusinessVerificationStatusBusinessVerificationCheck(Value.MANUALLY_APPROVED, "manually_approved");
 
     public static final BusinessVerificationStatusBusinessVerificationCheck ACTIVE =
             new BusinessVerificationStatusBusinessVerificationCheck(Value.ACTIVE, "active");
@@ -51,8 +64,16 @@ public final class BusinessVerificationStatusBusinessVerificationCheck {
         switch (value) {
             case SUCCESS:
                 return visitor.visitSuccess();
+            case NOT_APPLICABLE:
+                return visitor.visitNotApplicable();
             case FAILED:
                 return visitor.visitFailed();
+            case WAITING_FOR_PREREQUISITE:
+                return visitor.visitWaitingForPrerequisite();
+            case MANUALLY_REJECTED:
+                return visitor.visitManuallyRejected();
+            case MANUALLY_APPROVED:
+                return visitor.visitManuallyApproved();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -66,8 +87,16 @@ public final class BusinessVerificationStatusBusinessVerificationCheck {
         switch (value) {
             case "success":
                 return SUCCESS;
+            case "not_applicable":
+                return NOT_APPLICABLE;
             case "failed":
                 return FAILED;
+            case "waiting_for_prerequisite":
+                return WAITING_FOR_PREREQUISITE;
+            case "manually_rejected":
+                return MANUALLY_REJECTED;
+            case "manually_approved":
+                return MANUALLY_APPROVED;
             case "active":
                 return ACTIVE;
             default:
@@ -76,21 +105,37 @@ public final class BusinessVerificationStatusBusinessVerificationCheck {
     }
 
     public enum Value {
+        WAITING_FOR_PREREQUISITE,
+
         ACTIVE,
 
         SUCCESS,
 
         FAILED,
 
+        NOT_APPLICABLE,
+
+        MANUALLY_APPROVED,
+
+        MANUALLY_REJECTED,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
+        T visitWaitingForPrerequisite();
+
         T visitActive();
 
         T visitSuccess();
 
         T visitFailed();
+
+        T visitNotApplicable();
+
+        T visitManuallyApproved();
+
+        T visitManuallyRejected();
 
         T visitUnknown(String unknownType);
     }

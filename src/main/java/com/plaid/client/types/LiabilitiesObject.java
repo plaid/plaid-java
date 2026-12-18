@@ -85,7 +85,7 @@ public final class LiabilitiesObject {
     }
 
     /**
-     * @return The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+     * @return The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
      */
     @JsonIgnore
     public Optional<List<LoanLiability>> getLoan() {
@@ -96,7 +96,7 @@ public final class LiabilitiesObject {
     }
 
     /**
-     * @return The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.
+     * @return The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.
      */
     @JsonIgnore
     public Optional<List<LineOfCreditLiability>> getLineOfCredit() {
@@ -270,7 +270,7 @@ public final class LiabilitiesObject {
         }
 
         /**
-         * <p>The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.</p>
+         * <p>The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          */
         @JsonSetter(value = "loan", nulls = Nulls.SKIP)
         public Builder loan(Optional<List<LoanLiability>> loan) {
@@ -295,7 +295,7 @@ public final class LiabilitiesObject {
         }
 
         /**
-         * <p>The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0.</p>
+         * <p>The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0.</p>
          */
         @JsonSetter(value = "line_of_credit", nulls = Nulls.SKIP)
         public Builder lineOfCredit(Optional<List<LineOfCreditLiability>> lineOfCredit) {

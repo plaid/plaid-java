@@ -375,7 +375,7 @@ public class AsyncRawCreditClient {
     }
 
     /**
-     * Plaid can create an Audit Copy token of an Asset Report and/or Income Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report and/or Income Report (result of <code>/credit/payroll_income/get</code>).
+     * Plaid can create an Audit Copy token of an Asset Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report.
      * <p>Use the <code>/credit/audit_copy_token/create</code> endpoint to create an <code>audit_copy_token</code> and then pass that token to the GSE who needs access.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<CreditAuditCopyTokenCreateResponse>> createAuditCopyToken(
@@ -384,7 +384,7 @@ public class AsyncRawCreditClient {
     }
 
     /**
-     * Plaid can create an Audit Copy token of an Asset Report and/or Income Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report and/or Income Report (result of <code>/credit/payroll_income/get</code>).
+     * Plaid can create an Audit Copy token of an Asset Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty™ program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report.
      * <p>Use the <code>/credit/audit_copy_token/create</code> endpoint to create an <code>audit_copy_token</code> and then pass that token to the GSE who needs access.</p>
      */
     public CompletableFuture<PlaidClientHttpResponse<CreditAuditCopyTokenCreateResponse>> createAuditCopyToken(

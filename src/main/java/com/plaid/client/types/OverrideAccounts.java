@@ -156,7 +156,7 @@ public final class OverrideAccounts {
     }
 
     /**
-     * @return Specify the list of holdings on the account.
+     * @return Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an <code>investment</code> account without this field returns none.
      */
     @JsonProperty("holdings")
     public Optional<List<HoldingsOverride>> getHoldings() {
@@ -164,7 +164,7 @@ public final class OverrideAccounts {
     }
 
     /**
-     * @return Specify the list of investment transactions on the account.
+     * @return Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an <code>investment</code> account without this field returns none.
      */
     @JsonProperty("investment_transactions")
     public Optional<List<InvestmentsTransactionsOverride>> getInvestmentTransactions() {
@@ -318,14 +318,14 @@ public final class OverrideAccounts {
         _FinalStage transactions(List<TransactionOverride> transactions);
 
         /**
-         * <p>Specify the list of holdings on the account.</p>
+         * <p>Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an <code>investment</code> account without this field returns none.</p>
          */
         _FinalStage holdings(Optional<List<HoldingsOverride>> holdings);
 
         _FinalStage holdings(List<HoldingsOverride> holdings);
 
         /**
-         * <p>Specify the list of investment transactions on the account.</p>
+         * <p>Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an <code>investment</code> account without this field returns none.</p>
          */
         _FinalStage investmentTransactions(Optional<List<InvestmentsTransactionsOverride>> investmentTransactions);
 
@@ -464,7 +464,7 @@ public final class OverrideAccounts {
         }
 
         /**
-         * <p>Specify the list of investment transactions on the account.</p>
+         * <p>Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an <code>investment</code> account without this field returns none.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -474,7 +474,7 @@ public final class OverrideAccounts {
         }
 
         /**
-         * <p>Specify the list of investment transactions on the account.</p>
+         * <p>Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an <code>investment</code> account without this field returns none.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "investment_transactions", nulls = Nulls.SKIP)
@@ -485,7 +485,7 @@ public final class OverrideAccounts {
         }
 
         /**
-         * <p>Specify the list of holdings on the account.</p>
+         * <p>Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an <code>investment</code> account without this field returns none.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -495,7 +495,7 @@ public final class OverrideAccounts {
         }
 
         /**
-         * <p>Specify the list of holdings on the account.</p>
+         * <p>Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an <code>investment</code> account without this field returns none.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "holdings", nulls = Nulls.SKIP)

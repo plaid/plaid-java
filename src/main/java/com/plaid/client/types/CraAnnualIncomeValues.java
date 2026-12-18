@@ -31,7 +31,7 @@ public final class CraAnnualIncomeValues {
     }
 
     /**
-     * @return Gross Income modeled from trends of observed transactions.
+     * @return Estimated gross income. For <code>EARNED_INCOME.SALARY</code> streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For <code>RETIREMENT.*</code> streams, Plaid adds back estimated income tax only. For all other income categories, <code>gross_income</code> equals <code>net_income</code>.
      */
     @JsonProperty("gross_income")
     public double getGrossIncome() {
@@ -77,7 +77,7 @@ public final class CraAnnualIncomeValues {
 
     public interface GrossIncomeStage {
         /**
-         * <p>Gross Income modeled from trends of observed transactions.</p>
+         * <p>Estimated gross income. For <code>EARNED_INCOME.SALARY</code> streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For <code>RETIREMENT.*</code> streams, Plaid adds back estimated income tax only. For all other income categories, <code>gross_income</code> equals <code>net_income</code>.</p>
          */
         NetIncomeStage grossIncome(double grossIncome);
 
@@ -117,7 +117,7 @@ public final class CraAnnualIncomeValues {
         }
 
         /**
-         * <p>Gross Income modeled from trends of observed transactions.</p>
+         * <p>Estimated gross income. For <code>EARNED_INCOME.SALARY</code> streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For <code>RETIREMENT.*</code> streams, Plaid adds back estimated income tax only. For all other income categories, <code>gross_income</code> equals <code>net_income</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

@@ -209,7 +209,7 @@ public final class InvestmentTransaction {
      * @return Value is one of the following:
      * <p><code>buy</code>: Buying an investment</p>
      * <p><code>sell</code>: Selling an investment</p>
-     * <p><code>cancel</code>: A cancellation of a pending transaction</p>
+     * <p><code>cancel</code>: Not returned. Plaid removes cancellation records before returning investment transactions.</p>
      * <p><code>cash</code>: Activity that modifies a cash position</p>
      * <p><code>fee</code>: A fee on the account</p>
      * <p><code>transfer</code>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</p>
@@ -494,7 +494,7 @@ public final class InvestmentTransaction {
          * <p>Value is one of the following:</p>
          * <p><code>buy</code>: Buying an investment</p>
          * <p><code>sell</code>: Selling an investment</p>
-         * <p><code>cancel</code>: A cancellation of a pending transaction</p>
+         * <p><code>cancel</code>: Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          * <p><code>cash</code>: Activity that modifies a cash position</p>
          * <p><code>fee</code>: A fee on the account</p>
          * <p><code>transfer</code>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</p>
@@ -741,7 +741,7 @@ public final class InvestmentTransaction {
          * <p>Value is one of the following:</p>
          * <p><code>buy</code>: Buying an investment</p>
          * <p><code>sell</code>: Selling an investment</p>
-         * <p><code>cancel</code>: A cancellation of a pending transaction</p>
+         * <p><code>cancel</code>: Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          * <p><code>cash</code>: Activity that modifies a cash position</p>
          * <p><code>fee</code>: A fee on the account</p>
          * <p><code>transfer</code>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</p>
@@ -765,7 +765,7 @@ public final class InvestmentTransaction {
          * <p>Value is one of the following:</p>
          * <p><code>buy</code>: Buying an investment</p>
          * <p><code>sell</code>: Selling an investment</p>
-         * <p><code>cancel</code>: A cancellation of a pending transaction</p>
+         * <p><code>cancel</code>: Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          * <p><code>cash</code>: Activity that modifies a cash position</p>
          * <p><code>fee</code>: A fee on the account</p>
          * <p><code>transfer</code>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</p>
@@ -783,7 +783,7 @@ public final class InvestmentTransaction {
          * <p>Value is one of the following:</p>
          * <p><code>buy</code>: Buying an investment</p>
          * <p><code>sell</code>: Selling an investment</p>
-         * <p><code>cancel</code>: A cancellation of a pending transaction</p>
+         * <p><code>cancel</code>: Not returned. Plaid removes cancellation records before returning investment transactions.</p>
          * <p><code>cash</code>: Activity that modifies a cash position</p>
          * <p><code>fee</code>: A fee on the account</p>
          * <p><code>transfer</code>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</p>

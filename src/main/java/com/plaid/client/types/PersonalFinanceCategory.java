@@ -19,14 +19,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = PersonalFinanceCategory.Builder.class)
 public final class PersonalFinanceCategory {
-    private final String primary;
+    private final Optional<String> primary;
 
-    private final String detailed;
+    private final Optional<String> detailed;
 
     private final Optional<String> confidenceLevel;
 
@@ -35,8 +34,8 @@ public final class PersonalFinanceCategory {
     private final Map<String, Object> additionalProperties;
 
     private PersonalFinanceCategory(
-            String primary,
-            String detailed,
+            Optional<String> primary,
+            Optional<String> detailed,
             Optional<String> confidenceLevel,
             Optional<PersonalFinanceCategoryVersion> version,
             Map<String, Object> additionalProperties) {
@@ -48,18 +47,24 @@ public final class PersonalFinanceCategory {
     }
 
     /**
-     * @return A high level category that communicates the broad category of the transaction.
+     * @return A high level category that communicates the broad category of the transaction. Can be <code>null</code> when no category is available.
      */
-    @JsonProperty("primary")
-    public String getPrimary() {
+    @JsonIgnore
+    public Optional<String> getPrimary() {
+        if (primary == null) {
+            return Optional.empty();
+        }
         return primary;
     }
 
     /**
-     * @return A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.
+     * @return A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be <code>null</code> when no category is available.
      */
-    @JsonProperty("detailed")
-    public String getDetailed() {
+    @JsonIgnore
+    public Optional<String> getDetailed() {
+        if (detailed == null) {
+            return Optional.empty();
+        }
         return detailed;
     }
 
@@ -82,6 +87,18 @@ public final class PersonalFinanceCategory {
     @JsonProperty("version")
     public Optional<PersonalFinanceCategoryVersion> getVersion() {
         return version;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("primary")
+    private Optional<String> _getPrimary() {
+        return primary;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("detailed")
+    private Optional<String> _getDetailed() {
+        return detailed;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -118,67 +135,24 @@ public final class PersonalFinanceCategory {
         return ObjectMappers.stringify(this);
     }
 
-    public static PrimaryStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface PrimaryStage {
-        /**
-         * <p>A high level category that communicates the broad category of the transaction.</p>
-         */
-        DetailedStage primary(@NotNull String primary);
-
-        Builder from(PersonalFinanceCategory other);
-    }
-
-    public interface DetailedStage {
-        /**
-         * <p>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.</p>
-         */
-        _FinalStage detailed(@NotNull String detailed);
-    }
-
-    public interface _FinalStage {
-        PersonalFinanceCategory build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>A description of how confident we are that the provided categories accurately describe the transaction intent.</p>
-         * <p><code>VERY_HIGH</code>: We are more than 98% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>HIGH</code>: We are more than 90% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>MEDIUM</code>: We are moderately confident that this category reflects the intent of the transaction.</p>
-         * <p><code>LOW</code>: This category may reflect the intent, but there may be other categories that are more accurate.</p>
-         * <p><code>UNKNOWN</code>: We don't know the confidence level for this category.</p>
-         */
-        _FinalStage confidenceLevel(Optional<String> confidenceLevel);
-
-        _FinalStage confidenceLevel(String confidenceLevel);
-
-        _FinalStage confidenceLevel(Nullable<String> confidenceLevel);
-
-        _FinalStage version(Optional<PersonalFinanceCategoryVersion> version);
-
-        _FinalStage version(PersonalFinanceCategoryVersion version);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements PrimaryStage, DetailedStage, _FinalStage {
-        private String primary;
+    public static final class Builder {
+        private Optional<String> primary = Optional.empty();
 
-        private String detailed;
-
-        private Optional<PersonalFinanceCategoryVersion> version = Optional.empty();
+        private Optional<String> detailed = Optional.empty();
 
         private Optional<String> confidenceLevel = Optional.empty();
+
+        private Optional<PersonalFinanceCategoryVersion> version = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(PersonalFinanceCategory other) {
             primary(other.getPrimary());
             detailed(other.getDetailed());
@@ -188,57 +162,51 @@ public final class PersonalFinanceCategory {
         }
 
         /**
-         * <p>A high level category that communicates the broad category of the transaction.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>A high level category that communicates the broad category of the transaction. Can be <code>null</code> when no category is available.</p>
          */
-        @java.lang.Override
-        @JsonSetter("primary")
-        public DetailedStage primary(@NotNull String primary) {
-            this.primary = Objects.requireNonNull(primary, "primary must not be null");
+        @JsonSetter(value = "primary", nulls = Nulls.SKIP)
+        public Builder primary(Optional<String> primary) {
+            this.primary = primary;
             return this;
         }
 
-        /**
-         * <p>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("detailed")
-        public _FinalStage detailed(@NotNull String detailed) {
-            this.detailed = Objects.requireNonNull(detailed, "detailed must not be null");
+        public Builder primary(String primary) {
+            this.primary = Optional.ofNullable(primary);
             return this;
         }
 
-        @java.lang.Override
-        public _FinalStage version(PersonalFinanceCategoryVersion version) {
-            this.version = Optional.ofNullable(version);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "version", nulls = Nulls.SKIP)
-        public _FinalStage version(Optional<PersonalFinanceCategoryVersion> version) {
-            this.version = version;
-            return this;
-        }
-
-        /**
-         * <p>A description of how confident we are that the provided categories accurately describe the transaction intent.</p>
-         * <p><code>VERY_HIGH</code>: We are more than 98% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>HIGH</code>: We are more than 90% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>MEDIUM</code>: We are moderately confident that this category reflects the intent of the transaction.</p>
-         * <p><code>LOW</code>: This category may reflect the intent, but there may be other categories that are more accurate.</p>
-         * <p><code>UNKNOWN</code>: We don't know the confidence level for this category.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage confidenceLevel(Nullable<String> confidenceLevel) {
-            if (confidenceLevel.isNull()) {
-                this.confidenceLevel = null;
-            } else if (confidenceLevel.isEmpty()) {
-                this.confidenceLevel = Optional.empty();
+        public Builder primary(Nullable<String> primary) {
+            if (primary.isNull()) {
+                this.primary = null;
+            } else if (primary.isEmpty()) {
+                this.primary = Optional.empty();
             } else {
-                this.confidenceLevel = Optional.of(confidenceLevel.get());
+                this.primary = Optional.of(primary.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be <code>null</code> when no category is available.</p>
+         */
+        @JsonSetter(value = "detailed", nulls = Nulls.SKIP)
+        public Builder detailed(Optional<String> detailed) {
+            this.detailed = detailed;
+            return this;
+        }
+
+        public Builder detailed(String detailed) {
+            this.detailed = Optional.ofNullable(detailed);
+            return this;
+        }
+
+        public Builder detailed(Nullable<String> detailed) {
+            if (detailed.isNull()) {
+                this.detailed = null;
+            } else if (detailed.isEmpty()) {
+                this.detailed = Optional.empty();
+            } else {
+                this.detailed = Optional.of(detailed.get());
             }
             return this;
         }
@@ -250,30 +218,40 @@ public final class PersonalFinanceCategory {
          * <p><code>MEDIUM</code>: We are moderately confident that this category reflects the intent of the transaction.</p>
          * <p><code>LOW</code>: This category may reflect the intent, but there may be other categories that are more accurate.</p>
          * <p><code>UNKNOWN</code>: We don't know the confidence level for this category.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @java.lang.Override
-        public _FinalStage confidenceLevel(String confidenceLevel) {
-            this.confidenceLevel = Optional.ofNullable(confidenceLevel);
-            return this;
-        }
-
-        /**
-         * <p>A description of how confident we are that the provided categories accurately describe the transaction intent.</p>
-         * <p><code>VERY_HIGH</code>: We are more than 98% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>HIGH</code>: We are more than 90% confident that this category reflects the intent of the transaction.</p>
-         * <p><code>MEDIUM</code>: We are moderately confident that this category reflects the intent of the transaction.</p>
-         * <p><code>LOW</code>: This category may reflect the intent, but there may be other categories that are more accurate.</p>
-         * <p><code>UNKNOWN</code>: We don't know the confidence level for this category.</p>
-         */
-        @java.lang.Override
         @JsonSetter(value = "confidence_level", nulls = Nulls.SKIP)
-        public _FinalStage confidenceLevel(Optional<String> confidenceLevel) {
+        public Builder confidenceLevel(Optional<String> confidenceLevel) {
             this.confidenceLevel = confidenceLevel;
             return this;
         }
 
-        @java.lang.Override
+        public Builder confidenceLevel(String confidenceLevel) {
+            this.confidenceLevel = Optional.ofNullable(confidenceLevel);
+            return this;
+        }
+
+        public Builder confidenceLevel(Nullable<String> confidenceLevel) {
+            if (confidenceLevel.isNull()) {
+                this.confidenceLevel = null;
+            } else if (confidenceLevel.isEmpty()) {
+                this.confidenceLevel = Optional.empty();
+            } else {
+                this.confidenceLevel = Optional.of(confidenceLevel.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "version", nulls = Nulls.SKIP)
+        public Builder version(Optional<PersonalFinanceCategoryVersion> version) {
+            this.version = version;
+            return this;
+        }
+
+        public Builder version(PersonalFinanceCategoryVersion version) {
+            this.version = Optional.ofNullable(version);
+            return this;
+        }
+
         public PersonalFinanceCategory build() {
             return new PersonalFinanceCategory(primary, detailed, confidenceLevel, version, additionalProperties);
         }
@@ -289,13 +267,11 @@ public final class PersonalFinanceCategory {
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

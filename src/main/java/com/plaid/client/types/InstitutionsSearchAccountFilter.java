@@ -29,6 +29,8 @@ public final class InstitutionsSearchAccountFilter {
 
     private final Optional<List<Optional<AccountSubtype>>> investment;
 
+    private final Optional<List<Optional<AccountSubtype>>> other;
+
     private final Map<String, Object> additionalProperties;
 
     private InstitutionsSearchAccountFilter(
@@ -36,11 +38,13 @@ public final class InstitutionsSearchAccountFilter {
             Optional<List<Optional<AccountSubtype>>> depository,
             Optional<List<Optional<AccountSubtype>>> credit,
             Optional<List<Optional<AccountSubtype>>> investment,
+            Optional<List<Optional<AccountSubtype>>> other,
             Map<String, Object> additionalProperties) {
         this.loan = loan;
         this.depository = depository;
         this.credit = credit;
         this.investment = investment;
+        this.other = other;
         this.additionalProperties = additionalProperties;
     }
 
@@ -64,6 +68,11 @@ public final class InstitutionsSearchAccountFilter {
         return investment;
     }
 
+    @JsonProperty("other")
+    public Optional<List<Optional<AccountSubtype>>> getOther() {
+        return other;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -79,12 +88,13 @@ public final class InstitutionsSearchAccountFilter {
         return loan.equals(other.loan)
                 && depository.equals(other.depository)
                 && credit.equals(other.credit)
-                && investment.equals(other.investment);
+                && investment.equals(other.investment)
+                && other.equals(other.other);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.loan, this.depository, this.credit, this.investment);
+        return Objects.hash(this.loan, this.depository, this.credit, this.investment, this.other);
     }
 
     @java.lang.Override
@@ -106,6 +116,8 @@ public final class InstitutionsSearchAccountFilter {
 
         private Optional<List<Optional<AccountSubtype>>> investment = Optional.empty();
 
+        private Optional<List<Optional<AccountSubtype>>> other = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -115,6 +127,7 @@ public final class InstitutionsSearchAccountFilter {
             depository(other.getDepository());
             credit(other.getCredit());
             investment(other.getInvestment());
+            other(other.getOther());
             return this;
         }
 
@@ -162,8 +175,20 @@ public final class InstitutionsSearchAccountFilter {
             return this;
         }
 
+        @JsonSetter(value = "other", nulls = Nulls.SKIP)
+        public Builder other(Optional<List<Optional<AccountSubtype>>> other) {
+            this.other = other;
+            return this;
+        }
+
+        public Builder other(List<Optional<AccountSubtype>> other) {
+            this.other = Optional.ofNullable(other);
+            return this;
+        }
+
         public InstitutionsSearchAccountFilter build() {
-            return new InstitutionsSearchAccountFilter(loan, depository, credit, investment, additionalProperties);
+            return new InstitutionsSearchAccountFilter(
+                    loan, depository, credit, investment, other, additionalProperties);
         }
 
         @JsonAnySetter
@@ -171,7 +196,8 @@ public final class InstitutionsSearchAccountFilter {
             if (key.equalsIgnoreCase("loan")
                     || key.equalsIgnoreCase("depository")
                     || key.equalsIgnoreCase("credit")
-                    || key.equalsIgnoreCase("investment")) {
+                    || key.equalsIgnoreCase("investment")
+                    || key.equalsIgnoreCase("other")) {
                 return;
             }
             this.additionalProperties.put(key, value);

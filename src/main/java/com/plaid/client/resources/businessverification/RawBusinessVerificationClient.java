@@ -43,14 +43,18 @@ public class RawBusinessVerificationClient {
     }
 
     /**
-     * Retrieve the current state of a specific business verification.
+     * Retrieve the current status and results of a business verification. After receiving a <code>BUSINESS_VERIFICATION</code> webhook with <code>webhook_code: STATUS_UPDATED</code>, pass the payload's <code>business_verification_id</code> and call this endpoint in the Plaid environment specified in the payload.
+     * <p>If you haven't received a webhook with a final status, poll this endpoint in the same environment as <code>/business_verification/create</code>, using the <code>id</code> from that response as <code>business_verification_id</code>. Stop polling when the top-level <code>status</code> is <code>success</code> or <code>failed</code>. A verification in <code>pending_review</code> stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.</p>
+     * <p>Result objects can be <code>null</code> while checks are processing or when no result is available. Read the overall <code>status</code> and individual check results to determine the outcome.</p>
      */
     public PlaidClientHttpResponse<BusinessVerificationGetResponse> get(BusinessVerificationGetRequest request) {
         return get(request, null);
     }
 
     /**
-     * Retrieve the current state of a specific business verification.
+     * Retrieve the current status and results of a business verification. After receiving a <code>BUSINESS_VERIFICATION</code> webhook with <code>webhook_code: STATUS_UPDATED</code>, pass the payload's <code>business_verification_id</code> and call this endpoint in the Plaid environment specified in the payload.
+     * <p>If you haven't received a webhook with a final status, poll this endpoint in the same environment as <code>/business_verification/create</code>, using the <code>id</code> from that response as <code>business_verification_id</code>. Stop polling when the top-level <code>status</code> is <code>success</code> or <code>failed</code>. A verification in <code>pending_review</code> stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.</p>
+     * <p>Result objects can be <code>null</code> while checks are processing or when no result is available. Read the overall <code>status</code> and individual check results to determine the outcome.</p>
      */
     public PlaidClientHttpResponse<BusinessVerificationGetResponse> get(
             BusinessVerificationGetRequest request, RequestOptions requestOptions) {
@@ -148,7 +152,9 @@ public class RawBusinessVerificationClient {
     }
 
     /**
-     * Create a new business verification to check a business's identity and risk profile.
+     * Create a business verification to check a business's identity and risk profile. Provide a published <code>template_id</code>, <code>client_user_id</code>, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes <code>requested_checks</code> for the selected optional checks.
+     * <p>Verification processing is asynchronous. A newly created verification initially has <code>status: active</code>. Save the returned <code>id</code> to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a <code>BUSINESS_VERIFICATION</code> webhook with <code>webhook_code: STATUS_UPDATED</code> whenever the verification's status changes, including when it moves to <code>pending_review</code> and when it reaches <code>success</code> or <code>failed</code>. Call <code>/business_verification/get</code> to retrieve the current status and results.</p>
+     * <p>A duplicate create for the same client, <code>client_user_id</code>, and logical <code>template_id</code> returns HTTP 400 by default, regardless of template version. Set <code>is_idempotent</code> to <code>true</code> to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.</p>
      */
     public PlaidClientHttpResponse<BusinessVerificationCreateResponse> create(
             BusinessVerificationCreateRequest request) {
@@ -156,7 +162,9 @@ public class RawBusinessVerificationClient {
     }
 
     /**
-     * Create a new business verification to check a business's identity and risk profile.
+     * Create a business verification to check a business's identity and risk profile. Provide a published <code>template_id</code>, <code>client_user_id</code>, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes <code>requested_checks</code> for the selected optional checks.
+     * <p>Verification processing is asynchronous. A newly created verification initially has <code>status: active</code>. Save the returned <code>id</code> to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a <code>BUSINESS_VERIFICATION</code> webhook with <code>webhook_code: STATUS_UPDATED</code> whenever the verification's status changes, including when it moves to <code>pending_review</code> and when it reaches <code>success</code> or <code>failed</code>. Call <code>/business_verification/get</code> to retrieve the current status and results.</p>
+     * <p>A duplicate create for the same client, <code>client_user_id</code>, and logical <code>template_id</code> returns HTTP 400 by default, regardless of template version. Set <code>is_idempotent</code> to <code>true</code> to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when <code>is_idempotent</code> is <code>true</code>.</p>
      */
     public PlaidClientHttpResponse<BusinessVerificationCreateResponse> create(
             BusinessVerificationCreateRequest request, RequestOptions requestOptions) {

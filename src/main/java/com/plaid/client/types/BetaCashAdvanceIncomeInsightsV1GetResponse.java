@@ -71,7 +71,7 @@ public final class BetaCashAdvanceIncomeInsightsV1GetResponse {
     }
 
     /**
-     * @return The historical net monthly income of the highest-ranked income stream. <code>null</code> if the user has no income streams.
+     * @return The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <code>next_payment_date</code>. <code>null</code> if the user has no income streams.
      */
     @JsonIgnore
     public Optional<Double> getNextPaymentAmount() {
@@ -176,7 +176,7 @@ public final class BetaCashAdvanceIncomeInsightsV1GetResponse {
         _FinalStage nextPaymentDate(Nullable<LocalDate> nextPaymentDate);
 
         /**
-         * <p>The historical net monthly income of the highest-ranked income stream. <code>null</code> if the user has no income streams.</p>
+         * <p>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <code>next_payment_date</code>. <code>null</code> if the user has no income streams.</p>
          */
         _FinalStage nextPaymentAmount(Optional<Double> nextPaymentAmount);
 
@@ -308,7 +308,7 @@ public final class BetaCashAdvanceIncomeInsightsV1GetResponse {
         }
 
         /**
-         * <p>The historical net monthly income of the highest-ranked income stream. <code>null</code> if the user has no income streams.</p>
+         * <p>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <code>next_payment_date</code>. <code>null</code> if the user has no income streams.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -324,7 +324,7 @@ public final class BetaCashAdvanceIncomeInsightsV1GetResponse {
         }
 
         /**
-         * <p>The historical net monthly income of the highest-ranked income stream. <code>null</code> if the user has no income streams.</p>
+         * <p>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <code>next_payment_date</code>. <code>null</code> if the user has no income streams.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -334,7 +334,7 @@ public final class BetaCashAdvanceIncomeInsightsV1GetResponse {
         }
 
         /**
-         * <p>The historical net monthly income of the highest-ranked income stream. <code>null</code> if the user has no income streams.</p>
+         * <p>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <code>next_payment_date</code>. <code>null</code> if the user has no income streams.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "next_payment_amount", nulls = Nulls.SKIP)

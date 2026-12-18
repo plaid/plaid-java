@@ -142,6 +142,8 @@ public final class LinkTokenCreateRequest {
 
     private final Optional<Boolean> financekitSupported;
 
+    private final Optional<Boolean> nativePasskeySupported;
+
     private final Optional<Boolean> enableMultiItemLink;
 
     private final Optional<String> userToken;
@@ -193,6 +195,7 @@ public final class LinkTokenCreateRequest {
             Optional<Boolean> craEnabled,
             Optional<LinkTokenCreateIdentity> identity,
             Optional<Boolean> financekitSupported,
+            Optional<Boolean> nativePasskeySupported,
             Optional<Boolean> enableMultiItemLink,
             Optional<String> userToken,
             Map<String, Object> additionalProperties) {
@@ -240,6 +243,7 @@ public final class LinkTokenCreateRequest {
         this.craEnabled = craEnabled;
         this.identity = identity;
         this.financekitSupported = financekitSupported;
+        this.nativePasskeySupported = nativePasskeySupported;
         this.enableMultiItemLink = enableMultiItemLink;
         this.userToken = userToken;
         this.additionalProperties = additionalProperties;
@@ -574,6 +578,17 @@ public final class LinkTokenCreateRequest {
     }
 
     /**
+     * @return Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <code>true</code> only for builds whose Associated Domains entitlement includes <code>webcredentials:plaid.com</code>; omitted or <code>null</code> means <code>false</code>. On Android, omitted or <code>null</code> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <code>false</code> to turn them off.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getNativePasskeySupported() {
+        if (nativePasskeySupported == null) {
+            return Optional.empty();
+        }
+        return nativePasskeySupported;
+    }
+
+    /**
      * @return If <code>true</code>, enable linking multiple items in the same Link session. Defaults to <code>false</code>.
      */
     @JsonProperty("enable_multi_item_link")
@@ -623,6 +638,12 @@ public final class LinkTokenCreateRequest {
     @JsonProperty("appearance_mode")
     private Optional<LinkTokenCreateRequestAppearanceMode> _getAppearanceMode() {
         return appearanceMode;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("native_passkey_supported")
+    private Optional<Boolean> _getNativePasskeySupported() {
+        return nativePasskeySupported;
     }
 
     @java.lang.Override
@@ -681,6 +702,7 @@ public final class LinkTokenCreateRequest {
                 && craEnabled.equals(other.craEnabled)
                 && identity.equals(other.identity)
                 && financekitSupported.equals(other.financekitSupported)
+                && nativePasskeySupported.equals(other.nativePasskeySupported)
                 && enableMultiItemLink.equals(other.enableMultiItemLink)
                 && userToken.equals(other.userToken);
     }
@@ -732,6 +754,7 @@ public final class LinkTokenCreateRequest {
                 this.craEnabled,
                 this.identity,
                 this.financekitSupported,
+                this.nativePasskeySupported,
                 this.enableMultiItemLink,
                 this.userToken);
     }
@@ -1036,6 +1059,15 @@ public final class LinkTokenCreateRequest {
         _FinalStage financekitSupported(Boolean financekitSupported);
 
         /**
+         * <p>Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <code>true</code> only for builds whose Associated Domains entitlement includes <code>webcredentials:plaid.com</code>; omitted or <code>null</code> means <code>false</code>. On Android, omitted or <code>null</code> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <code>false</code> to turn them off.</p>
+         */
+        _FinalStage nativePasskeySupported(Optional<Boolean> nativePasskeySupported);
+
+        _FinalStage nativePasskeySupported(Boolean nativePasskeySupported);
+
+        _FinalStage nativePasskeySupported(Nullable<Boolean> nativePasskeySupported);
+
+        /**
          * <p>If <code>true</code>, enable linking multiple items in the same Link session. Defaults to <code>false</code>.</p>
          */
         _FinalStage enableMultiItemLink(Optional<Boolean> enableMultiItemLink);
@@ -1059,6 +1091,8 @@ public final class LinkTokenCreateRequest {
         private Optional<String> userToken = Optional.empty();
 
         private Optional<Boolean> enableMultiItemLink = Optional.empty();
+
+        private Optional<Boolean> nativePasskeySupported = Optional.empty();
 
         private Optional<Boolean> financekitSupported = Optional.empty();
 
@@ -1194,6 +1228,7 @@ public final class LinkTokenCreateRequest {
             craEnabled(other.getCraEnabled());
             identity(other.getIdentity());
             financekitSupported(other.getFinancekitSupported());
+            nativePasskeySupported(other.getNativePasskeySupported());
             enableMultiItemLink(other.getEnableMultiItemLink());
             userToken(other.getUserToken());
             return this;
@@ -1280,6 +1315,42 @@ public final class LinkTokenCreateRequest {
         @JsonSetter(value = "enable_multi_item_link", nulls = Nulls.SKIP)
         public _FinalStage enableMultiItemLink(Optional<Boolean> enableMultiItemLink) {
             this.enableMultiItemLink = enableMultiItemLink;
+            return this;
+        }
+
+        /**
+         * <p>Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <code>true</code> only for builds whose Associated Domains entitlement includes <code>webcredentials:plaid.com</code>; omitted or <code>null</code> means <code>false</code>. On Android, omitted or <code>null</code> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <code>false</code> to turn them off.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nativePasskeySupported(Nullable<Boolean> nativePasskeySupported) {
+            if (nativePasskeySupported.isNull()) {
+                this.nativePasskeySupported = null;
+            } else if (nativePasskeySupported.isEmpty()) {
+                this.nativePasskeySupported = Optional.empty();
+            } else {
+                this.nativePasskeySupported = Optional.of(nativePasskeySupported.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <code>true</code> only for builds whose Associated Domains entitlement includes <code>webcredentials:plaid.com</code>; omitted or <code>null</code> means <code>false</code>. On Android, omitted or <code>null</code> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <code>false</code> to turn them off.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nativePasskeySupported(Boolean nativePasskeySupported) {
+            this.nativePasskeySupported = Optional.ofNullable(nativePasskeySupported);
+            return this;
+        }
+
+        /**
+         * <p>Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <code>true</code> only for builds whose Associated Domains entitlement includes <code>webcredentials:plaid.com</code>; omitted or <code>null</code> means <code>false</code>. On Android, omitted or <code>null</code> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <code>false</code> to turn them off.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "native_passkey_supported", nulls = Nulls.SKIP)
+        public _FinalStage nativePasskeySupported(Optional<Boolean> nativePasskeySupported) {
+            this.nativePasskeySupported = nativePasskeySupported;
             return this;
         }
 
@@ -2144,6 +2215,7 @@ public final class LinkTokenCreateRequest {
                     craEnabled,
                     identity,
                     financekitSupported,
+                    nativePasskeySupported,
                     enableMultiItemLink,
                     userToken,
                     additionalProperties);
@@ -2195,6 +2267,7 @@ public final class LinkTokenCreateRequest {
                     || key.equalsIgnoreCase("cra_enabled")
                     || key.equalsIgnoreCase("identity")
                     || key.equalsIgnoreCase("financekit_supported")
+                    || key.equalsIgnoreCase("native_passkey_supported")
                     || key.equalsIgnoreCase("enable_multi_item_link")
                     || key.equalsIgnoreCase("user_token")) {
                 return;

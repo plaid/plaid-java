@@ -85,34 +85,10 @@
             "type": "depository",
             "owners": [
               {
-                "names": [
-                  "names"
-                ],
-                "phone_numbers": [
-                  {
-                    "data": "data",
-                    "primary": true,
-                    "type": "home"
-                  }
-                ],
-                "emails": [
-                  {
-                    "data": "data",
-                    "primary": true,
-                    "type": "primary"
-                  }
-                ],
-                "addresses": [
-                  {
-                    "data": {
-                      "city": null,
-                      "region": null,
-                      "street": null,
-                      "postal_code": null,
-                      "country": null
-                    }
-                  }
-                ]
+                "names": null,
+                "phone_numbers": null,
+                "emails": null,
+                "addresses": null
               }
             ]
           }

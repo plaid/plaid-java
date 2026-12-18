@@ -50,7 +50,7 @@ public final class CraReportCreateBaseReportOptions {
     }
 
     /**
-     * @return Exclude transactions from the Base Report. Each account's <code>transactions</code> field is returned as an empty array. Insights and other products in the report are not affected.
+     * @return Exclude transactions from the Base Report. Each account's <code>transactions</code> field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set <code>include_investments</code> to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error.
      */
     @JsonIgnore
     public Optional<Boolean> getExcludeTransactions() {
@@ -143,7 +143,7 @@ public final class CraReportCreateBaseReportOptions {
         }
 
         /**
-         * <p>Exclude transactions from the Base Report. Each account's <code>transactions</code> field is returned as an empty array. Insights and other products in the report are not affected.</p>
+         * <p>Exclude transactions from the Base Report. Each account's <code>transactions</code> field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set <code>include_investments</code> to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error.</p>
          */
         @JsonSetter(value = "exclude_transactions", nulls = Nulls.SKIP)
         public Builder excludeTransactions(Optional<Boolean> excludeTransactions) {

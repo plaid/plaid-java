@@ -16,6 +16,9 @@ public final class CheckReportWarningCode {
     public static final CheckReportWarningCode USER_FRAUD_ALERT =
             new CheckReportWarningCode(Value.USER_FRAUD_ALERT, "USER_FRAUD_ALERT");
 
+    public static final CheckReportWarningCode ITEMS_OMITTED =
+            new CheckReportWarningCode(Value.ITEMS_OMITTED, "ITEMS_OMITTED");
+
     private final Value value;
 
     private final String string;
@@ -55,6 +58,8 @@ public final class CheckReportWarningCode {
                 return visitor.visitIdentityUnavailable();
             case USER_FRAUD_ALERT:
                 return visitor.visitUserFraudAlert();
+            case ITEMS_OMITTED:
+                return visitor.visitItemsOmitted();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -70,6 +75,8 @@ public final class CheckReportWarningCode {
                 return IDENTITY_UNAVAILABLE;
             case "USER_FRAUD_ALERT":
                 return USER_FRAUD_ALERT;
+            case "ITEMS_OMITTED":
+                return ITEMS_OMITTED;
             default:
                 return new CheckReportWarningCode(Value.UNKNOWN, value);
         }
@@ -82,6 +89,8 @@ public final class CheckReportWarningCode {
 
         USER_FRAUD_ALERT,
 
+        ITEMS_OMITTED,
+
         UNKNOWN
     }
 
@@ -91,6 +100,8 @@ public final class CheckReportWarningCode {
         T visitTransactionsUnavailable();
 
         T visitUserFraudAlert();
+
+        T visitItemsOmitted();
 
         T visitUnknown(String unknownType);
     }

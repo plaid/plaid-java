@@ -238,7 +238,7 @@ public class AsyncCheckReportClient {
     }
 
     /**
-     * Use <code>/cra/check_report/create</code> to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any <code>/get</code> endpoints on the report before it expires. If a report expires, you can call <code>/cra/check_report/create</code> again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding <a href="https://plaid.com/docs/check/add-to-app/#duplicate-items">duplicate Items</a> and Items that cannot supply data.
+     * Use <code>/cra/check_report/create</code> to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any <code>/get</code> endpoints on the report before it expires. If a report expires, you can call <code>/cra/check_report/create</code> again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding <a href="https://plaid.com/docs/check/add-to-app-legacy/#duplicate-items">duplicate Items</a> and Items that cannot supply data.
      * <p>Each call to <code>/cra/check_report/create</code> creates a new, independent report. <code>/get</code> endpoints will retrieve the most recently created report for the requested user.</p>
      */
     public CompletableFuture<CraCheckReportCreateResponse> create(CraCheckReportCreateRequest request) {
@@ -254,7 +254,7 @@ public class AsyncCheckReportClient {
     }
 
     /**
-     * Use <code>/cra/check_report/create</code> to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any <code>/get</code> endpoints on the report before it expires. If a report expires, you can call <code>/cra/check_report/create</code> again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding <a href="https://plaid.com/docs/check/add-to-app/#duplicate-items">duplicate Items</a> and Items that cannot supply data.
+     * Use <code>/cra/check_report/create</code> to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any <code>/get</code> endpoints on the report before it expires. If a report expires, you can call <code>/cra/check_report/create</code> again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding <a href="https://plaid.com/docs/check/add-to-app-legacy/#duplicate-items">duplicate Items</a> and Items that cannot supply data.
      * <p>Each call to <code>/cra/check_report/create</code> creates a new, independent report. <code>/get</code> endpoints will retrieve the most recently created report for the requested user.</p>
      */
     public CompletableFuture<CraCheckReportCreateResponse> create(
@@ -573,6 +573,7 @@ public class AsyncCheckReportClient {
 
     /**
      * The <code>/cra/check_report/verification/pdf/get</code> endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the <code>/cra/check_report/create</code> endpoint, and have received a <code>CHECK_REPORT_READY</code> or a <code>USER_CHECK_REPORT_READY</code> webhook.
+     * <p>If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns <code>INSUFFICIENT_TRANSACTION_DATA</code> when generating an Employment Refresh PDF. To request a new report, set <code>cra_options.days_requested</code> on <code>/link/token/create</code> or <code>days_requested</code> on <code>/cra/check_report/create</code> to at least 31.</p>
      * <p>The response to <code>/cra/check_report/verification/pdf/get</code> is the PDF binary data. The <code>request_id</code>  is returned in the <code>Plaid-Request-ID</code> header.</p>
      */
     public CompletableFuture<InputStream> getVerificationPdf() {
@@ -588,6 +589,7 @@ public class AsyncCheckReportClient {
 
     /**
      * The <code>/cra/check_report/verification/pdf/get</code> endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the <code>/cra/check_report/create</code> endpoint, and have received a <code>CHECK_REPORT_READY</code> or a <code>USER_CHECK_REPORT_READY</code> webhook.
+     * <p>If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns <code>INSUFFICIENT_TRANSACTION_DATA</code> when generating an Employment Refresh PDF. To request a new report, set <code>cra_options.days_requested</code> on <code>/link/token/create</code> or <code>days_requested</code> on <code>/cra/check_report/create</code> to at least 31.</p>
      * <p>The response to <code>/cra/check_report/verification/pdf/get</code> is the PDF binary data. The <code>request_id</code>  is returned in the <code>Plaid-Request-ID</code> header.</p>
      */
     public CompletableFuture<InputStream> getVerificationPdf(RequestOptions requestOptions) {
@@ -604,6 +606,7 @@ public class AsyncCheckReportClient {
 
     /**
      * The <code>/cra/check_report/verification/pdf/get</code> endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the <code>/cra/check_report/create</code> endpoint, and have received a <code>CHECK_REPORT_READY</code> or a <code>USER_CHECK_REPORT_READY</code> webhook.
+     * <p>If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns <code>INSUFFICIENT_TRANSACTION_DATA</code> when generating an Employment Refresh PDF. To request a new report, set <code>cra_options.days_requested</code> on <code>/link/token/create</code> or <code>days_requested</code> on <code>/cra/check_report/create</code> to at least 31.</p>
      * <p>The response to <code>/cra/check_report/verification/pdf/get</code> is the PDF binary data. The <code>request_id</code>  is returned in the <code>Plaid-Request-ID</code> header.</p>
      */
     public CompletableFuture<InputStream> getVerificationPdf(CraCheckReportVerificationPdfGetRequest request) {
@@ -619,6 +622,7 @@ public class AsyncCheckReportClient {
 
     /**
      * The <code>/cra/check_report/verification/pdf/get</code> endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the <code>/cra/check_report/create</code> endpoint, and have received a <code>CHECK_REPORT_READY</code> or a <code>USER_CHECK_REPORT_READY</code> webhook.
+     * <p>If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns <code>INSUFFICIENT_TRANSACTION_DATA</code> when generating an Employment Refresh PDF. To request a new report, set <code>cra_options.days_requested</code> on <code>/link/token/create</code> or <code>days_requested</code> on <code>/cra/check_report/create</code> to at least 31.</p>
      * <p>The response to <code>/cra/check_report/verification/pdf/get</code> is the PDF binary data. The <code>request_id</code>  is returned in the <code>Plaid-Request-ID</code> header.</p>
      */
     public CompletableFuture<InputStream> getVerificationPdf(

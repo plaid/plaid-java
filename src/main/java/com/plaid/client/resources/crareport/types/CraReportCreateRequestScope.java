@@ -10,6 +10,8 @@ public final class CraReportCreateRequestScope {
     public static final CraReportCreateRequestScope CLIENT_USER =
             new CraReportCreateRequestScope(Value.CLIENT_USER, "CLIENT_USER");
 
+    public static final CraReportCreateRequestScope ON_US = new CraReportCreateRequestScope(Value.ON_US, "ON_US");
+
     public static final CraReportCreateRequestScope PLAID_NETWORK =
             new CraReportCreateRequestScope(Value.PLAID_NETWORK, "PLAID_NETWORK");
 
@@ -48,6 +50,8 @@ public final class CraReportCreateRequestScope {
         switch (value) {
             case CLIENT_USER:
                 return visitor.visitClientUser();
+            case ON_US:
+                return visitor.visitOnUs();
             case PLAID_NETWORK:
                 return visitor.visitPlaidNetwork();
             case UNKNOWN:
@@ -61,6 +65,8 @@ public final class CraReportCreateRequestScope {
         switch (value) {
             case "CLIENT_USER":
                 return CLIENT_USER;
+            case "ON_US":
+                return ON_US;
             case "PLAID_NETWORK":
                 return PLAID_NETWORK;
             default:
@@ -73,6 +79,8 @@ public final class CraReportCreateRequestScope {
 
         CLIENT_USER,
 
+        ON_US,
+
         UNKNOWN
     }
 
@@ -80,6 +88,8 @@ public final class CraReportCreateRequestScope {
         T visitPlaidNetwork();
 
         T visitClientUser();
+
+        T visitOnUs();
 
         T visitUnknown(String unknownType);
     }

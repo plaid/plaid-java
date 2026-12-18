@@ -10,8 +10,20 @@ public final class BusinessVerificationStatusRiskCheck {
     public static final BusinessVerificationStatusRiskCheck SUCCESS =
             new BusinessVerificationStatusRiskCheck(Value.SUCCESS, "success");
 
+    public static final BusinessVerificationStatusRiskCheck NOT_APPLICABLE =
+            new BusinessVerificationStatusRiskCheck(Value.NOT_APPLICABLE, "not_applicable");
+
     public static final BusinessVerificationStatusRiskCheck FAILED =
             new BusinessVerificationStatusRiskCheck(Value.FAILED, "failed");
+
+    public static final BusinessVerificationStatusRiskCheck WAITING_FOR_PREREQUISITE =
+            new BusinessVerificationStatusRiskCheck(Value.WAITING_FOR_PREREQUISITE, "waiting_for_prerequisite");
+
+    public static final BusinessVerificationStatusRiskCheck MANUALLY_REJECTED =
+            new BusinessVerificationStatusRiskCheck(Value.MANUALLY_REJECTED, "manually_rejected");
+
+    public static final BusinessVerificationStatusRiskCheck MANUALLY_APPROVED =
+            new BusinessVerificationStatusRiskCheck(Value.MANUALLY_APPROVED, "manually_approved");
 
     public static final BusinessVerificationStatusRiskCheck ACTIVE =
             new BusinessVerificationStatusRiskCheck(Value.ACTIVE, "active");
@@ -51,8 +63,16 @@ public final class BusinessVerificationStatusRiskCheck {
         switch (value) {
             case SUCCESS:
                 return visitor.visitSuccess();
+            case NOT_APPLICABLE:
+                return visitor.visitNotApplicable();
             case FAILED:
                 return visitor.visitFailed();
+            case WAITING_FOR_PREREQUISITE:
+                return visitor.visitWaitingForPrerequisite();
+            case MANUALLY_REJECTED:
+                return visitor.visitManuallyRejected();
+            case MANUALLY_APPROVED:
+                return visitor.visitManuallyApproved();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -66,8 +86,16 @@ public final class BusinessVerificationStatusRiskCheck {
         switch (value) {
             case "success":
                 return SUCCESS;
+            case "not_applicable":
+                return NOT_APPLICABLE;
             case "failed":
                 return FAILED;
+            case "waiting_for_prerequisite":
+                return WAITING_FOR_PREREQUISITE;
+            case "manually_rejected":
+                return MANUALLY_REJECTED;
+            case "manually_approved":
+                return MANUALLY_APPROVED;
             case "active":
                 return ACTIVE;
             default:
@@ -76,21 +104,37 @@ public final class BusinessVerificationStatusRiskCheck {
     }
 
     public enum Value {
+        WAITING_FOR_PREREQUISITE,
+
         ACTIVE,
 
         SUCCESS,
 
         FAILED,
 
+        NOT_APPLICABLE,
+
+        MANUALLY_APPROVED,
+
+        MANUALLY_REJECTED,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
+        T visitWaitingForPrerequisite();
+
         T visitActive();
 
         T visitSuccess();
 
         T visitFailed();
+
+        T visitNotApplicable();
+
+        T visitManuallyApproved();
+
+        T visitManuallyRejected();
 
         T visitUnknown(String unknownType);
     }

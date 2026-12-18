@@ -5,12 +5,15 @@ package com.plaid.client.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.plaid.client.core.Nullable;
+import com.plaid.client.core.NullableNonemptyFilter;
 import com.plaid.client.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.List;
@@ -44,8 +47,17 @@ public final class IdentityDocumentUploadRiskInsights {
     /**
      * @return An array of risk signals.
      */
-    @JsonProperty("risk_signals")
+    @JsonIgnore
     public Optional<List<IdentityDocumentUploadRiskSignal>> getRiskSignals() {
+        if (riskSignals == null) {
+            return Optional.empty();
+        }
+        return riskSignals;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("risk_signals")
+    private Optional<List<IdentityDocumentUploadRiskSignal>> _getRiskSignals() {
         return riskSignals;
     }
 
@@ -117,6 +129,17 @@ public final class IdentityDocumentUploadRiskInsights {
 
         public Builder riskSignals(List<IdentityDocumentUploadRiskSignal> riskSignals) {
             this.riskSignals = Optional.ofNullable(riskSignals);
+            return this;
+        }
+
+        public Builder riskSignals(Nullable<List<IdentityDocumentUploadRiskSignal>> riskSignals) {
+            if (riskSignals.isNull()) {
+                this.riskSignals = null;
+            } else if (riskSignals.isEmpty()) {
+                this.riskSignals = Optional.empty();
+            } else {
+                this.riskSignals = Optional.of(riskSignals.get());
+            }
             return this;
         }
 

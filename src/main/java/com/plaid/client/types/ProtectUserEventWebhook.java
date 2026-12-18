@@ -93,7 +93,7 @@ public final class ProtectUserEventWebhook {
     }
 
     /**
-     * @return The type of user event that occurred. Possible values include <code>LINK_COMPLETE</code> (the Link session has finished and a Trust Index score has been computed without waiting for transaction extraction) and <code>PROTECT_RUN_FINISH</code> (extraction-required scoring is complete, including transaction extraction; may arrive 30 seconds or more after Link completion).
+     * @return The type of user event that occurred. For Trust Index Link session models, use <code>PROTECT_RUN_FINISH</code> as the trigger to call <code>/protect/compute</code>. If transaction extraction is required, <code>PROTECT_RUN_FINISH</code> may arrive 30 seconds or more after Link completion. <code>LINK_COMPLETE</code> is deprecated and still delivered for eligible Link sessions. It signals that Link finished, but scoring inputs may still be pending. Do not use it as a scoring trigger.
      */
     @JsonProperty("event_type")
     public String getEventType() {
@@ -235,7 +235,7 @@ public final class ProtectUserEventWebhook {
 
     public interface EventTypeStage {
         /**
-         * <p>The type of user event that occurred. Possible values include <code>LINK_COMPLETE</code> (the Link session has finished and a Trust Index score has been computed without waiting for transaction extraction) and <code>PROTECT_RUN_FINISH</code> (extraction-required scoring is complete, including transaction extraction; may arrive 30 seconds or more after Link completion).</p>
+         * <p>The type of user event that occurred. For Trust Index Link session models, use <code>PROTECT_RUN_FINISH</code> as the trigger to call <code>/protect/compute</code>. If transaction extraction is required, <code>PROTECT_RUN_FINISH</code> may arrive 30 seconds or more after Link completion. <code>LINK_COMPLETE</code> is deprecated and still delivered for eligible Link sessions. It signals that Link finished, but scoring inputs may still be pending. Do not use it as a scoring trigger.</p>
          */
         TimestampStage eventType(@NotNull String eventType);
     }
@@ -365,7 +365,7 @@ public final class ProtectUserEventWebhook {
         }
 
         /**
-         * <p>The type of user event that occurred. Possible values include <code>LINK_COMPLETE</code> (the Link session has finished and a Trust Index score has been computed without waiting for transaction extraction) and <code>PROTECT_RUN_FINISH</code> (extraction-required scoring is complete, including transaction extraction; may arrive 30 seconds or more after Link completion).</p>
+         * <p>The type of user event that occurred. For Trust Index Link session models, use <code>PROTECT_RUN_FINISH</code> as the trigger to call <code>/protect/compute</code>. If transaction extraction is required, <code>PROTECT_RUN_FINISH</code> may arrive 30 seconds or more after Link completion. <code>LINK_COMPLETE</code> is deprecated and still delivered for eligible Link sessions. It signals that Link finished, but scoring inputs may still be pending. Do not use it as a scoring trigger.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

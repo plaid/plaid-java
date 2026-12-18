@@ -163,6 +163,9 @@ public final class AccountSubtype {
 
     public static final AccountSubtype RETIREMENT = new AccountSubtype(Value.RETIREMENT, "retirement");
 
+    public static final AccountSubtype BUY_NOW_PAY_LATER =
+            new AccountSubtype(Value.BUY_NOW_PAY_LATER, "buy now pay later");
+
     public static final AccountSubtype ISA = new AccountSubtype(Value.ISA, "isa");
 
     public static final AccountSubtype COMMERCIAL_LINE_OF_CREDIT =
@@ -360,6 +363,8 @@ public final class AccountSubtype {
                 return visitor.visitFhsa();
             case RETIREMENT:
                 return visitor.visitRetirement();
+            case BUY_NOW_PAY_LATER:
+                return visitor.visitBuyNowPayLater();
             case ISA:
                 return visitor.visitIsa();
             case COMMERCIAL_LINE_OF_CREDIT:
@@ -533,6 +538,8 @@ public final class AccountSubtype {
                 return FHSA;
             case "retirement":
                 return RETIREMENT;
+            case "buy now pay later":
+                return BUY_NOW_PAY_LATER;
             case "isa":
                 return ISA;
             case "commercial line of credit":
@@ -578,6 +585,8 @@ public final class AccountSubtype {
         BROKERAGE,
 
         BUSINESS,
+
+        BUY_NOW_PAY_LATER,
 
         CASH_ISA,
 
@@ -746,6 +755,8 @@ public final class AccountSubtype {
         T visitBrokerage();
 
         T visitBusiness();
+
+        T visitBuyNowPayLater();
 
         T visitCashIsa();
 

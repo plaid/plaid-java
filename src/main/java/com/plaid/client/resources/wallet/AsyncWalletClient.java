@@ -10,12 +10,16 @@ import com.plaid.client.core.pagination.SyncPagingIterable;
 import com.plaid.client.resources.wallet.requests.WalletCreateRequest;
 import com.plaid.client.resources.wallet.requests.WalletGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletListRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationCreateRequest;
+import com.plaid.client.resources.wallet.requests.WalletPayeeVerificationGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionExecuteRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionGetRequest;
 import com.plaid.client.resources.wallet.requests.WalletTransactionListRequest;
 import com.plaid.client.types.Wallet;
 import com.plaid.client.types.WalletCreateResponse;
 import com.plaid.client.types.WalletGetResponse;
+import com.plaid.client.types.WalletPayeeVerificationCreateResponse;
+import com.plaid.client.types.WalletPayeeVerificationGetResponse;
 import com.plaid.client.types.WalletTransaction;
 import com.plaid.client.types.WalletTransactionExecuteResponse;
 import com.plaid.client.types.WalletTransactionGetResponse;
@@ -248,6 +252,74 @@ public class AsyncWalletClient {
                 this.rawClient.listTransactions(request, requestOptions);
         CompletableFuture<SyncPagingIterable<WalletTransaction>> future =
                 rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+     * <p>The check does not create a payout or move any funds. To use the result for a later payout, pass the returned <code>payee_verification_id</code> to <code>/wallet/transaction/execute</code>.</p>
+     */
+    public CompletableFuture<WalletPayeeVerificationCreateResponse> createPayeeVerification(
+            WalletPayeeVerificationCreateRequest request) {
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationCreateResponse>> rawFuture =
+                this.rawClient.createPayeeVerification(request);
+        CompletableFuture<WalletPayeeVerificationCreateResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+     * <p>The check does not create a payout or move any funds. To use the result for a later payout, pass the returned <code>payee_verification_id</code> to <code>/wallet/transaction/execute</code>.</p>
+     */
+    public CompletableFuture<WalletPayeeVerificationCreateResponse> createPayeeVerification(
+            WalletPayeeVerificationCreateRequest request, RequestOptions requestOptions) {
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationCreateResponse>> rawFuture =
+                this.rawClient.createPayeeVerification(request, requestOptions);
+        CompletableFuture<WalletPayeeVerificationCreateResponse> future =
+                rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Fetch a payee verification that was created with <code>/wallet/payee/verification/create</code>. This returns the stored check and does not run a new one.
+     */
+    public CompletableFuture<WalletPayeeVerificationGetResponse> getPayeeVerification(
+            WalletPayeeVerificationGetRequest request) {
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationGetResponse>> rawFuture =
+                this.rawClient.getPayeeVerification(request);
+        CompletableFuture<WalletPayeeVerificationGetResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Fetch a payee verification that was created with <code>/wallet/payee/verification/create</code>. This returns the stored check and does not run a new one.
+     */
+    public CompletableFuture<WalletPayeeVerificationGetResponse> getPayeeVerification(
+            WalletPayeeVerificationGetRequest request, RequestOptions requestOptions) {
+        CompletableFuture<PlaidClientHttpResponse<WalletPayeeVerificationGetResponse>> rawFuture =
+                this.rawClient.getPayeeVerification(request, requestOptions);
+        CompletableFuture<WalletPayeeVerificationGetResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

@@ -95,7 +95,7 @@ public final class LinkTokenCreateRequestCraOptionsBaseReport {
     /**
      * @return When set to <code>true</code>, this option excludes account transaction records from the Base Report before it is stored. In the <code>/cra/check_report/base_report/get</code> response, each account's <code>transactions</code> field remains present as an empty array. This option does not affect insight calculations.
      * <p>Omitting this option or setting it to <code>null</code> or <code>false</code> preserves existing behavior. These values do not override any client configuration that excludes transactions.</p>
-     * <p>Requests with <code>exclude_transactions</code> set to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error if they also request GSE or Home Lending reports. A Base Report created with this option set to <code>true</code> cannot be used to generate those reports later.</p>
+     * <p>Requests with <code>exclude_transactions</code> set to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error if they also request GSE or Home Lending reports. A Base Report created with this option set to <code>true</code> cannot be used to generate those reports later. Requests that set both <code>exclude_transactions</code> and <code>include_investments</code> to <code>true</code> are also rejected with an <code>INVALID_FIELD</code> error.</p>
      */
     @JsonIgnore
     public Optional<Boolean> getExcludeTransactions() {
@@ -317,7 +317,7 @@ public final class LinkTokenCreateRequestCraOptionsBaseReport {
         /**
          * <p>When set to <code>true</code>, this option excludes account transaction records from the Base Report before it is stored. In the <code>/cra/check_report/base_report/get</code> response, each account's <code>transactions</code> field remains present as an empty array. This option does not affect insight calculations.</p>
          * <p>Omitting this option or setting it to <code>null</code> or <code>false</code> preserves existing behavior. These values do not override any client configuration that excludes transactions.</p>
-         * <p>Requests with <code>exclude_transactions</code> set to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error if they also request GSE or Home Lending reports. A Base Report created with this option set to <code>true</code> cannot be used to generate those reports later.</p>
+         * <p>Requests with <code>exclude_transactions</code> set to <code>true</code> are rejected with an <code>INVALID_FIELD</code> error if they also request GSE or Home Lending reports. A Base Report created with this option set to <code>true</code> cannot be used to generate those reports later. Requests that set both <code>exclude_transactions</code> and <code>include_investments</code> to <code>true</code> are also rejected with an <code>INVALID_FIELD</code> error.</p>
          */
         @JsonSetter(value = "exclude_transactions", nulls = Nulls.SKIP)
         public Builder excludeTransactions(Optional<Boolean> excludeTransactions) {

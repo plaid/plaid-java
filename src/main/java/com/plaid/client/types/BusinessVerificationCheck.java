@@ -32,8 +32,6 @@ public final class BusinessVerificationCheck {
 
     private final BusinessAddressMatch address;
 
-    private final BusinessFieldMatchSummary website;
-
     private final BusinessTinMatch tin;
 
     private final BusinessFieldMatchSummary officers;
@@ -49,7 +47,6 @@ public final class BusinessVerificationCheck {
             Optional<Integer> score,
             BusinessFieldMatchSummary name,
             BusinessAddressMatch address,
-            BusinessFieldMatchSummary website,
             BusinessTinMatch tin,
             BusinessFieldMatchSummary officers,
             BusinessFieldMatchSummary registeredAgent,
@@ -59,7 +56,6 @@ public final class BusinessVerificationCheck {
         this.score = score;
         this.name = name;
         this.address = address;
-        this.website = website;
         this.tin = tin;
         this.officers = officers;
         this.registeredAgent = registeredAgent;
@@ -73,7 +69,7 @@ public final class BusinessVerificationCheck {
     }
 
     /**
-     * @return A score from 0 to 100 indicating confidence in the business identity assessment. <code>null</code> when no score is available, including when industry classification succeeds without a business search result.
+     * @return Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. <code>null</code> means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result.
      */
     @JsonIgnore
     public Optional<Integer> getScore() {
@@ -91,11 +87,6 @@ public final class BusinessVerificationCheck {
     @JsonProperty("address")
     public BusinessAddressMatch getAddress() {
         return address;
-    }
-
-    @JsonProperty("website")
-    public BusinessFieldMatchSummary getWebsite() {
-        return website;
     }
 
     @JsonProperty("tin")
@@ -140,7 +131,6 @@ public final class BusinessVerificationCheck {
                 && score.equals(other.score)
                 && name.equals(other.name)
                 && address.equals(other.address)
-                && website.equals(other.website)
                 && tin.equals(other.tin)
                 && officers.equals(other.officers)
                 && registeredAgent.equals(other.registeredAgent)
@@ -154,7 +144,6 @@ public final class BusinessVerificationCheck {
                 this.score,
                 this.name,
                 this.address,
-                this.website,
                 this.tin,
                 this.officers,
                 this.registeredAgent,
@@ -181,11 +170,7 @@ public final class BusinessVerificationCheck {
     }
 
     public interface AddressStage {
-        WebsiteStage address(@NotNull BusinessAddressMatch address);
-    }
-
-    public interface WebsiteStage {
-        TinStage website(@NotNull BusinessFieldMatchSummary website);
+        TinStage address(@NotNull BusinessAddressMatch address);
     }
 
     public interface TinStage {
@@ -212,7 +197,7 @@ public final class BusinessVerificationCheck {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>A score from 0 to 100 indicating confidence in the business identity assessment. <code>null</code> when no score is available, including when industry classification succeeds without a business search result.</p>
+         * <p>Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. <code>null</code> means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result.</p>
          */
         _FinalStage score(Optional<Integer> score);
 
@@ -226,7 +211,6 @@ public final class BusinessVerificationCheck {
             implements StatusStage,
                     NameStage,
                     AddressStage,
-                    WebsiteStage,
                     TinStage,
                     OfficersStage,
                     RegisteredAgentStage,
@@ -237,8 +221,6 @@ public final class BusinessVerificationCheck {
         private BusinessFieldMatchSummary name;
 
         private BusinessAddressMatch address;
-
-        private BusinessFieldMatchSummary website;
 
         private BusinessTinMatch tin;
 
@@ -260,7 +242,6 @@ public final class BusinessVerificationCheck {
             score(other.getScore());
             name(other.getName());
             address(other.getAddress());
-            website(other.getWebsite());
             tin(other.getTin());
             officers(other.getOfficers());
             registeredAgent(other.getRegisteredAgent());
@@ -284,15 +265,8 @@ public final class BusinessVerificationCheck {
 
         @java.lang.Override
         @JsonSetter("address")
-        public WebsiteStage address(@NotNull BusinessAddressMatch address) {
+        public TinStage address(@NotNull BusinessAddressMatch address) {
             this.address = Objects.requireNonNull(address, "address must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("website")
-        public TinStage website(@NotNull BusinessFieldMatchSummary website) {
-            this.website = Objects.requireNonNull(website, "website must not be null");
             return this;
         }
 
@@ -325,7 +299,7 @@ public final class BusinessVerificationCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating confidence in the business identity assessment. <code>null</code> when no score is available, including when industry classification succeeds without a business search result.</p>
+         * <p>Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. <code>null</code> means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -341,7 +315,7 @@ public final class BusinessVerificationCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating confidence in the business identity assessment. <code>null</code> when no score is available, including when industry classification succeeds without a business search result.</p>
+         * <p>Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. <code>null</code> means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -351,7 +325,7 @@ public final class BusinessVerificationCheck {
         }
 
         /**
-         * <p>A score from 0 to 100 indicating confidence in the business identity assessment. <code>null</code> when no score is available, including when industry classification succeeds without a business search result.</p>
+         * <p>Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. <code>null</code> means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "score", nulls = Nulls.SKIP)
@@ -367,7 +341,6 @@ public final class BusinessVerificationCheck {
                     score,
                     name,
                     address,
-                    website,
                     tin,
                     officers,
                     registeredAgent,
@@ -381,7 +354,6 @@ public final class BusinessVerificationCheck {
                     || key.equalsIgnoreCase("score")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("address")
-                    || key.equalsIgnoreCase("website")
                     || key.equalsIgnoreCase("tin")
                     || key.equalsIgnoreCase("officers")
                     || key.equalsIgnoreCase("registered_agent")

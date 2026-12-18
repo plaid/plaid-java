@@ -3,10 +3,8 @@
  */
 package com.plaid.client.types;
 
-import java.util.Optional;
-
 public interface IAddress {
     AddressData getData();
 
-    Optional<Boolean> getPrimary();
+    boolean getPrimary();
 }

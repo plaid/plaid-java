@@ -158,7 +158,7 @@ public final class TransferLedgerEvent {
     }
 
     /**
-     * @return The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, or <code>manual_adjustment</code>.
+     * @return The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, <code>manual_adjustment</code>, or <code>reinitiation</code>. <code>reinitiation</code> events come from Plaid reinitiating a returned transfer.
      */
     @JsonProperty("type")
     public String getType() {
@@ -287,7 +287,7 @@ public final class TransferLedgerEvent {
 
     public interface TypeStage {
         /**
-         * <p>The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, or <code>manual_adjustment</code>.</p>
+         * <p>The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, <code>manual_adjustment</code>, or <code>reinitiation</code>. <code>reinitiation</code> events come from Plaid reinitiating a returned transfer.</p>
          */
         TimestampStage type(@NotNull String type);
     }
@@ -454,7 +454,7 @@ public final class TransferLedgerEvent {
         }
 
         /**
-         * <p>The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, or <code>manual_adjustment</code>.</p>
+         * <p>The type of ledger event. One of <code>transfer</code>, <code>refund</code>, <code>deposit</code>, <code>withdrawal</code>, <code>distribution</code>, <code>manual_adjustment</code>, or <code>reinitiation</code>. <code>reinitiation</code> events come from Plaid reinitiating a returned transfer.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

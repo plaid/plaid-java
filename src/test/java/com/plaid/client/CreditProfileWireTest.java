@@ -45,7 +45,7 @@ public class CreditProfileWireTest {
                 new MockResponse()
                         .setResponseCode(200)
                         .setBody(
-                                "{\"report\":{\"date_retrieved\":\"2024-01-15T10:30:00Z\",\"inquiry_type\":\"SOFT_INQUIRY\",\"client_report_id\":\"loan-app-12345\",\"lend_scores\":[{\"score\":null,\"reason_codes\":[\"reason_codes\"],\"variant\":\"variant\",\"error_reason\":null}],\"cashflow_insights_attributes\":{\"key\":\"value\"},\"network_insights_attributes\":{\"key\":\"value\"},\"metadata\":null},\"request_id\":\"eYupqX1mZkEuQRx\",\"user_id\":\"usr_123456abcdef\",\"warnings\":[{\"warning_type\":\"warning_type\",\"warning_code\":\"IDENTITY_UNAVAILABLE\",\"cause\":{\"item_id\":\"item_id\"}}]}"));
+                                "{\"report\":{\"date_retrieved\":\"2024-01-15T10:30:00Z\",\"inquiry_type\":\"SOFT_INQUIRY\",\"client_report_id\":\"loan-app-12345\",\"lend_scores\":[{\"score\":null,\"reason_codes\":[\"reason_codes\"],\"variant\":\"variant\",\"error_reason\":null,\"error_code\":null}],\"cashflow_insights_attributes\":{\"key\":\"value\"},\"network_insights_attributes\":{\"key\":\"value\"},\"metadata\":null},\"request_id\":\"eYupqX1mZkEuQRx\",\"user_id\":\"usr_123456abcdef\",\"warnings\":[{\"warning_type\":\"warning_type\",\"warning_code\":\"IDENTITY_UNAVAILABLE\",\"cause\":{\"item_id\":\"item_id\"}}]}"));
         CraCreditProfileReportGetResponse response = client.credit()
                 .profile()
                 .getReport(CraCreditProfileReportGetRequest.builder()
@@ -113,7 +113,8 @@ public class CreditProfileWireTest {
                 + "          \"reason_codes\"\n"
                 + "        ],\n"
                 + "        \"variant\": \"variant\",\n"
-                + "        \"error_reason\": null\n"
+                + "        \"error_reason\": null,\n"
+                + "        \"error_code\": null\n"
                 + "      }\n"
                 + "    ],\n"
                 + "    \"cashflow_insights_attributes\": {\n"

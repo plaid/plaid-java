@@ -40,6 +40,8 @@ public final class UserCustomPassword {
 
     private final Optional<String> forceError;
 
+    private final Optional<SandboxForceProductError> forceProductError;
+
     private final Map<String, Object> additionalProperties;
 
     private UserCustomPassword(
@@ -51,6 +53,7 @@ public final class UserCustomPassword {
             Optional<Mfa> mfa,
             Optional<String> recaptcha,
             Optional<String> forceError,
+            Optional<SandboxForceProductError> forceProductError,
             Map<String, Object> additionalProperties) {
         this.version = version;
         this.seed = seed;
@@ -60,6 +63,7 @@ public final class UserCustomPassword {
         this.mfa = mfa;
         this.recaptcha = recaptcha;
         this.forceError = forceError;
+        this.forceProductError = forceProductError;
         this.additionalProperties = additionalProperties;
     }
 
@@ -142,6 +146,11 @@ public final class UserCustomPassword {
         return forceError;
     }
 
+    @JsonProperty("force_product_error")
+    public Optional<SandboxForceProductError> getForceProductError() {
+        return forceProductError;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("version")
     private Optional<Integer> _getVersion() {
@@ -167,7 +176,8 @@ public final class UserCustomPassword {
                 && overrideAccounts.equals(other.overrideAccounts)
                 && mfa.equals(other.mfa)
                 && recaptcha.equals(other.recaptcha)
-                && forceError.equals(other.forceError);
+                && forceError.equals(other.forceError)
+                && forceProductError.equals(other.forceProductError);
     }
 
     @java.lang.Override
@@ -180,7 +190,8 @@ public final class UserCustomPassword {
                 this.overrideAccounts,
                 this.mfa,
                 this.recaptcha,
-                this.forceError);
+                this.forceError,
+                this.forceProductError);
     }
 
     @java.lang.Override
@@ -210,6 +221,8 @@ public final class UserCustomPassword {
 
         private Optional<String> forceError = Optional.empty();
 
+        private Optional<SandboxForceProductError> forceProductError = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -223,6 +236,7 @@ public final class UserCustomPassword {
             mfa(other.getMfa());
             recaptcha(other.getRecaptcha());
             forceError(other.getForceError());
+            forceProductError(other.getForceProductError());
             return this;
         }
 
@@ -361,6 +375,17 @@ public final class UserCustomPassword {
             return this;
         }
 
+        @JsonSetter(value = "force_product_error", nulls = Nulls.SKIP)
+        public Builder forceProductError(Optional<SandboxForceProductError> forceProductError) {
+            this.forceProductError = forceProductError;
+            return this;
+        }
+
+        public Builder forceProductError(SandboxForceProductError forceProductError) {
+            this.forceProductError = Optional.ofNullable(forceProductError);
+            return this;
+        }
+
         public UserCustomPassword build() {
             return new UserCustomPassword(
                     version,
@@ -371,6 +396,7 @@ public final class UserCustomPassword {
                     mfa,
                     recaptcha,
                     forceError,
+                    forceProductError,
                     additionalProperties);
         }
 
@@ -383,7 +409,8 @@ public final class UserCustomPassword {
                     || key.equalsIgnoreCase("override_accounts")
                     || key.equalsIgnoreCase("mfa")
                     || key.equalsIgnoreCase("recaptcha")
-                    || key.equalsIgnoreCase("force_error")) {
+                    || key.equalsIgnoreCase("force_error")
+                    || key.equalsIgnoreCase("force_product_error")) {
                 return;
             }
             this.additionalProperties.put(key, value);
