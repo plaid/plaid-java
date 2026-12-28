@@ -4,7 +4,7 @@ src/test/java/com/plaid/client/legacy/
 gradle.properties
 src/test/java/com/plaid/client/custom/
 
-# Maintained by Plaid in the internal SDK mirror, as in plaid-go, plaid-node and plaid-ruby.
+# Maintained in this repo, not generated.
 README.md
 CHANGELOG.md
 MIGRATION.md

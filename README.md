@@ -47,7 +47,7 @@ All users are strongly recommended to use a recent version of the library, as ol
 
 ### Basic Usage Examples
 
-For more examples of basic usage, see the [test suites](https://github.com/plaid/plaid-java/tree/master/src/test/java/com/plaid/client/integration), [Quickstart](https://github.com/plaid/quickstart/tree/master/java/src/main/java/com/plaid/quickstart), or [API Reference documentation](https://plaid.com/docs/api/).
+For more examples of basic usage, see the [test suites](https://github.com/plaid/plaid-java/tree/master/src/test/java/com/plaid/client/legacy/integration), [Quickstart](https://github.com/plaid/quickstart/tree/master/java/src/main/java/com/plaid/quickstart), or [API Reference documentation](https://plaid.com/docs/api/).
 
 The examples in this README use the bundled previous SDK, which uses [Retrofit](https://github.com/square/retrofit) and [OkHttp](https://github.com/square/okhttp). Import it from `com.plaid.client.legacy`. For the new SDK, see the [migration guide](MIGRATION.md).
 
@@ -98,14 +98,15 @@ plaidClient
     });
 
 // Decoding an unsuccessful response
+String errorBody = response.errorBody().string();
 try {
   Gson gson = new Gson();
-  PlaidError error = gson.fromJson(response.errorBody().string(), PlaidError.class);
+  PlaidError error = gson.fromJson(errorBody, PlaidError.class);
 } catch (Exception e) {
   throw new Exception(
     String.format(
       "Failed converting from API Response Error Body to Error %s",
-      response.errorBody().string()
+      errorBody
     )
   );
 }
@@ -139,7 +140,7 @@ To move to the new SDK in version 49, see the [Java SDK Migration Guide](MIGRATI
 
 ### 9.0.0 or later to latest
 
-Migrating from a version released on or after August 2021 to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-java/blob/master/CHANGELOG.md) and search for "Breaking changes in this version". Breaking changes are annotated at the top of each major version header.
+Migrating from a version released on or after August 2021 to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-java/blob/master/CHANGELOG.md) and search for "Breaking".
 
 ### Pre-9.0.0 to latest
 

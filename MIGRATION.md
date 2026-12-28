@@ -67,7 +67,7 @@ import com.plaid.client.legacy.request.PlaidApi;
 To make that change across a source tree, run this from its root:
 
 ```bash
-grep -rlZ --include='*.java' --include='*.kt' 'com\.plaid\.client\.' . | xargs -0 perl -pi -e 's/\bcom\.plaid\.client\.(?=(ApiClient|JSON|ServerConfiguration|ServerVariable|StringUtil|CollectionFormats|auth|model|request)\b)/com.plaid.client.legacy./g'
+grep -rl --null --include='*.java' --include='*.kt' 'com\.plaid\.client\.' . | xargs -0 perl -pi -e 's/\bcom\.plaid\.client\.(?=(ApiClient|JSON|ServerConfiguration|ServerVariable|StringUtil|CollectionFormats|auth|model|request)\b)/com.plaid.client.legacy./g'
 ```
 
 The previous SDK otherwise behaves as it did. Update fully qualified class names in strings too, such as those in configuration files or reflection, and in Gson type adapters you registered for Plaid models.
